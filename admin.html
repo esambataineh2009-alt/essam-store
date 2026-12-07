@@ -192,6 +192,37 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
         <div id="adminProducts"></div>
       </section>
 
+<section class="panel" id="categoriesPanel">
+    <h2>🗂️ إدارة الأصناف</h2>
+
+    <form id="categoryForm" class="product-form">
+        <input
+            id="categoryName"
+            name="name"
+            placeholder="اسم الصنف"
+            required
+        >
+
+        <label for="categoryImage">📷 صورة الصنف</label>
+        <input
+            id="categoryImage"
+            type="file"
+            accept="image/*"
+        >
+
+        <div id="categoryImagePreview"></div>
+
+        <button type="submit">إضافة الصنف</button>
+        <p id="categoryMsg"></p>
+    </form>
+
+    <hr>
+
+    <h2>الأصناف الحالية</h2>
+    <div id="adminCategories"></div>
+</section>
+
+
     </section>
   </div>
 </main>
