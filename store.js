@@ -21,8 +21,25 @@ return `<article class="product">${p.image_url?`<img src="${esc(p.image_url)}" a
 }
 
 
+function addToCart(id){
+const p=allProducts.find(x=>x.id===id);
+if(!p)return;
+const input=document.getElementById('qty-'+id);
+const qty=Number(input?.value);
+if(!Number.isInteger(qty)||qty<1){
+alert('أدخل كمية صحيحة لا تقل عن 1.');
+return;
+}
+cart[id]=(cart[id]||0)+qty;
+renderCart();
+input.value='1';
+}
 
-function addToCart(id){const p=allProducts.find(x=>x.id===id);if(!p)return;const input=document.getElementById('qty-'+id);const qty=Number(input?.value);const stock=Math.max(0,Number(p.stock||0));if(!Number.isInteger(qty)||qty<1){alert('أدخل كمية صحيحة لا تقل عن 1.');return}if(stock<1){alert('هذا المنتج غير متوفر حاليًا.');return}if((cart[id]||0)+qty>stock){alert('الكمية المطلوبة أكبر من المتوفر. المتوفر المتبقي: '+Math.max(0,stock-(cart[id]||0)));return}cart[id]=(cart[id]||0)+qty;renderCart();input.value='1'}
+
+
+
+
+
 function renderCart(){const rows=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>{const p=allProducts.find(x=>x.id===Number(id));return p?`<div class="cartline"><span>${esc(p.name)} × ${n}</span><span>${money(p.price*n)} د.أ <button type="button" onclick="changeQty(${id},-1)">−</button><button type="button" onclick="changeQty(${id},1)">+</button></span></div>`:''}).join('');document.getElementById('cart').innerHTML=rows||'<p class="muted">السلة فارغة.</p>';const total=Object.entries(cart).reduce((s,[id,n])=>{const p=allProducts.find(x=>x.id===Number(id));return s+(p?Number(p.price)*n:0)},0);document.getElementById('total').textContent=money(total)}
 function changeQty(id,d){const p=allProducts.find(x=>x.id===Number(id));if(!p)return;const next=Math.max(0,(cart[id]||0)+d);const stock=Math.max(0,Number(p.stock||0));if(next>stock){alert('لا يمكن تجاوز الكمية المتوفرة ('+stock+').');return}cart[id]=next;renderCart()}
 document.getElementById('search').addEventListener('input',renderProducts);document.getElementById('category').addEventListener('change',renderProducts);
