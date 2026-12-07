@@ -131,3 +131,17 @@
         min-height: 155px;
     }
 }
+.admin-stats .stat-card:nth-child(1) {
+    border-bottom: 5px solid #1674d1;
+    background: linear-gradient(145deg, #fff, #edf6ff);
+}
+
+.admin-stats .stat-card:nth-child(2) {
+    border-bottom: 5px solid #16a36a;
+    background: linear-gradient(145deg, #fff, #edfff5);
+}
+
+.admin-stats .stat-card:nth-child(3) {
+    border-bottom: 5px solid #e5a000;
+    background: linear-gradient(145deg, #fff, #fff8e5);
+}
