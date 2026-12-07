@@ -2,7 +2,29 @@ const sb=window.supabase.createClient(STORE_CONFIG.SUPABASE_URL,STORE_CONFIG.SUP
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money=n=>Number(n||0).toFixed(2);
 const loginPanel=document.getElementById('loginPanel'),dash=document.getElementById('dashboard');
-async function checkSession(){const {data:{session}}=await sb.auth.getSession();if(session){loginPanel.hidden=true;dash.hidden=false;await loadAll()}else{loginPanel.hidden=false;dash.hidden=true}}
+
+
+
+
+
+async function checkSession(){
+    const {data:{session}} = await sb.auth.getSession();
+
+    console.log('ADMIN SESSION:', session);
+    console.log('ADMIN EMAIL:', session?.user?.email);
+
+    if(session){
+        loginPanel.hidden=true;
+        dash.hidden=false;
+        await loadAll();
+    }else{
+        loginPanel.hidden=false;
+        dash.hidden=true;
+    }
+}
+
+
+
 document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});document.getElementById('loginMsg').textContent=error?error.message:'تم الدخول';if(!error)checkSession()});
 document.getElementById('logout').addEventListener('click',async()=>{await sb.auth.signOut();checkSession()});
 document.getElementById('refresh').addEventListener('click',loadAll);
