@@ -131,12 +131,18 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
         <button id="logout" class="secondary">تسجيل خروج</button>
       </div>
 
+
+
+
+
       <div class="admin-stats">
         <div class="stat-card">
           <span>📦</span>
           <strong>إدارة المنتجات</strong>
           <small>إضافة وتعديل وإخفاء المنتجات</small>
         </div>
+
+
         <div class="stat-card">
           <span>🛒</span>
           <strong>إدارة الطلبات</strong>
@@ -148,6 +154,38 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
           <small>مراجعة إجمالي الطلبات</small>
         </div>
       </div>
+
+
+
+
+<div class="admin-stats">
+
+    <div class="stat-card" onclick="goToPanel('productsPanel')">
+        <span>📦</span>
+        <strong>إدارة المنتجات</strong>
+        <small>إضافة وتعديل وإخفاء المنتجات</small>
+    </div>
+
+    <div class="stat-card" onclick="goToPanel('ordersPanel')">
+        <span>🛒</span>
+        <strong>إدارة الطلبات</strong>
+        <small>متابعة طلبات الزبائن</small>
+    </div>
+
+    <div class="stat-card" onclick="goToPanel('categoriesPanel')">
+        <span>🗂️</span>
+        <strong>إدارة الأصناف</strong>
+        <small>إضافة وتعديل صور الأصناف</small>
+    </div>
+
+    <div class="stat-card" onclick="goToPanel('ordersPanel')">
+        <span>💰</span>
+        <strong>متابعة المبيعات</strong>
+        <small>مراجعة إجمالي الطلبات</small>
+    </div>
+
+</div>
+
 
       <section class="panel" id="ordersPanel">
         <div class="admin-head">
