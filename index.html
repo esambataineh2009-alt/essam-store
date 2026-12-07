@@ -1,27 +1,154 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#082b5c">
 <title>توزيعات عصام البطاينه للأدوات الكهربائية والإنارة</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
+
 <body>
-<header class="top"><div class="brand">💡 توزيعات عصام البطاينه <small>للأدوات الكهربائية والإنارة</small></div><a class="admin-link" href="admin.html">دخول الإدارة</a></header>
-<section class="hero"><h1>كل ما تحتاجه من أدوات كهربائية وإنارة</h1><p>تصفح المنتجات وأرسل طلبك بسهولة إلى توزيعات عصام البطاينه.</p></section>
-<main class="wrap">
-<div class="toolbar"><input id="search" placeholder="ابحث عن منتج أو صنف…"><select id="category"><option value="">كل الأصناف</option></select></div>
-<div id="products" class="products"><p>جارٍ تحميل المنتجات…</p></div>
-</main>
-<aside class="cartbox"><h2>🛒 سلة الطلب</h2><div id="cart"></div><div class="total">المجموع: <strong id="total">0.00</strong> د.أ</div>
+
+<div class="announcement">
+<span>⚡ جودة عالية .. وأسعار منافسة</span>
+<span>تسوق بسهولة واطلب احتياجاتك مباشرة</span>
+</div>
+
+<header class="site-header">
+<a class="brand" href="#home">
+<span class="brand-mark">⚡</span>
+<span>
+<strong>توزيعات عصام البطاينه</strong>
+<small>للأدوات الكهربائية والإنارة</small>
+</span>
+</a>
+
+<nav class="main-nav">
+<a class="active" href="#home">الرئيسية</a>
+<a href="#products-section">المنتجات</a>
+<a href="#why-us">مميزاتنا</a>
+<a href="#order-area">اطلب الآن</a>
+</nav>
+
+<a class="admin-link" href="admin.html">دخول الإدارة <span>↗</span></a>
+</header>
+
+<section class="hero" id="home">
+<div class="hero-copy">
+<span class="eyebrow">كل احتياجاتك بمكان واحد</span>
+<h1>نوّر بيتك.. وجهّز شغلك<br><em>بأفضل الأدوات الكهربائية</em></h1>
+<p>تشكيلة واسعة من مستلزمات الكهرباء والإنارة بجودة تثق فيها وأسعار تناسبك.</p>
+<a class="hero-button" href="#products-section">تصفح المنتجات <b>←</b></a>
+</div>
+
+<div class="hero-art" aria-hidden="true">
+<div class="glow"></div>
+<div class="bulb">💡</div>
+<div class="cable">〰</div>
+<div class="plug">🔌</div>
+<div class="hero-stamp">جودة<br>تستحقها</div>
+</div>
+
+<div class="hero-lines"></div>
+</section>
+
+<main class="page-wrap">
+
+<section class="benefits" id="why-us">
+<div><b>✓</b><span><strong>جودة مضمونة</strong><small>منتجات مختارة بعناية</small></span></div>
+<div><b>₫</b><span><strong>أسعار منافسة</strong><small>قيمة أفضل لمشترياتك</small></span></div>
+<div><b>⚡</b><span><strong>طلب سهل وسريع</strong><small>اطلب من مكانك</small></span></div>
+<div><b>☎</b><span><strong>خدمة ومتابعة</strong><small>نهتم بطلبك</small></span></div>
+</section>
+
+<section class="section-heading" id="products-section">
+<div>
+<span class="eyebrow dark">اختَر اللي بناسبك</span>
+<h2>تسوّق منتجاتنا</h2>
+<p>ابحث عن المنتج أو اختر الصنف المناسب</p>
+</div>
+<span class="heading-star">✦</span>
+</section>
+
+<div class="toolbar">
+<label class="search-wrap">
+<span>⌕</span>
+<input id="search" placeholder="ابحث عن منتج أو صنف…" aria-label="ابحث عن منتج">
+</label>
+
+<label class="category-wrap">
+<span>الصنف</span>
+<select id="category">
+<option value="">كل الأصناف</option>
+</select>
+</label>
+</div>
+
+<div class="shop-layout">
+
+<section class="catalog">
+<div class="catalog-title">
+<h3>أحدث المنتجات</h3>
+<span>تصفح واختر الكمية المطلوبة</span>
+</div>
+
+<div id="products" class="products">
+<p>جارٍ تحميل المنتجات…</p>
+</div>
+</section>
+
+<aside class="cartbox" id="order-area">
+
+<div class="cart-heading">
+<span class="cart-icon">🛒</span>
+<div>
+<h2>سلة مشترياتك</h2>
+<small>راجع طلبك قبل الإرسال</small>
+</div>
+</div>
+
+<div id="cart"></div>
+
+<div class="total">
+<span>المجموع الكلي</span>
+<strong><b id="total">0.00</b> د.أ</strong>
+</div>
+
 <form id="orderForm">
+<h3>بيانات الطلب</h3>
+
 <input name="shop_name" placeholder="اسم المحل / الزبون التجاري" required>
 <input name="customer_name" placeholder="اسم الشخص المسؤول" required>
 <input name="phone" type="tel" placeholder="رقم الهاتف" required>
 <input name="address" placeholder="المنطقة أو عنوان التوصيل">
-<textarea name="notes" placeholder="ملاحظات إضافية"></textarea>
-<button type="submit">إرسال الطلب</button><p id="message" role="status"></p>
-</form></aside>
-<footer>© توزيعات عصام البطاينه للأدوات الكهربائية والإنارة</footer>
-<script src="config.js"></script><script src="store.js"></script>
-</body></html>
+<textarea name="notes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
+
+<button type="submit">إرسال الطلب <span>←</span></button>
+<p id="message" role="status"></p>
+</form>
+
+<p class="secure-note">🔒 بياناتك تستخدم لمتابعة طلبك فقط</p>
+</aside>
+
+</div>
+</main>
+
+<footer>
+<div class="footer-brand">⚡ توزيعات عصام البطاينه</div>
+<p>للأدوات الكهربائية والإنارة</p>
+<small>© جميع الحقوق محفوظة</small>
+</footer>
+
+<script src="config.js"></script>
+<script src="store.js"></script>
+
+</body>
+</html>
