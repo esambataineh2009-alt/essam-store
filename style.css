@@ -163,3 +163,43 @@
 .admin-stats .stat-card:nth-child(3) span {
     background: #fff3d6;
 }
+
+/* تحسين المسافات والمظهر */
+.admin-stats .stat-card {
+    cursor: default;
+}
+
+.admin-stats .stat-card strong {
+    margin-top: 5px;
+    letter-spacing: .2px;
+}
+
+.admin-stats .stat-card small {
+    line-height: 1.8;
+}
+
+.welcome-box {
+    padding: 25px;
+    border-radius: 18px;
+    background: linear-gradient(120deg, #082b5c, #14549b);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    box-shadow: 0 8px 25px #082b5c20;
+}
+
+.welcome-box p {
+    color: #dceaff;
+}
+
+.welcome-icon {
+    font-size: 55px;
+}
+
+@media(max-width:600px) {
+    .welcome-box {
+        flex-wrap: wrap;
+    }
+}
