@@ -419,3 +419,43 @@
     background: #c62828;
     color: white;
 }
+
+
+/* تصميم إدارة الأصناف */
+#categoriesPanel {
+    border-top: 4px solid #ffbf18;
+}
+
+#categoriesPanel #adminCategories {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 13px;
+    margin-top: 15px;
+}
+
+#categoriesPanel #adminCategories .cartline {
+    background: #f8faff;
+    border: 1px solid #e0e9f5;
+    border-radius: 13px;
+    padding: 14px;
+}
+
+#categoriesPanel #adminCategories img {
+    width: 65px !important;
+    height: 60px !important;
+    object-fit: contain;
+    background: white;
+    border-radius: 9px;
+    padding: 4px;
+}
+
+#categoriesPanel #adminCategories .small-btn {
+    border-radius: 8px;
+    margin: 3px;
+}
+
+@media(max-width:600px) {
+    #categoriesPanel #adminCategories {
+        grid-template-columns: 1fr;
+    }
+}
