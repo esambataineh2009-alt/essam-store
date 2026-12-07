@@ -510,3 +510,27 @@
     object-fit: contain;
     border-radius: 10px;
 }
+/* ألوان أزرار إدارة الأصناف */
+#categoriesPanel .small-btn {
+    min-width: 85px;
+    padding: 10px 12px !important;
+    margin: 4px;
+    border-radius: 9px;
+    font-weight: 800;
+    transition: 0.2s;
+}
+
+#categoriesPanel .small-btn:first-child {
+    background: #e5f1ff;
+    color: #1262ad;
+}
+
+#categoriesPanel .small-btn:nth-child(2) {
+    background: #fff4d6;
+    color: #946500;
+}
+
+#categoriesPanel .small-btn:last-child {
+    background: #ffe8e8;
+    color: #c62828;
+}
