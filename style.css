@@ -145,3 +145,21 @@
     border-bottom: 5px solid #e5a000;
     background: linear-gradient(145deg, #fff, #fff8e5);
 }
+
+.admin-stats .stat-card span {
+    width: 85px;
+    height: 85px;
+    display: grid;
+    place-items: center;
+    border-radius: 22px;
+    background: #e8f2ff;
+    font-size: 48px;
+}
+
+.admin-stats .stat-card:nth-child(2) span {
+    background: #e5f9ee;
+}
+
+.admin-stats .stat-card:nth-child(3) span {
+    background: #fff3d6;
+}
