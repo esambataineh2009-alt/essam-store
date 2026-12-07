@@ -49,4 +49,149 @@ async function deleteProduct(id) {
   alert('تم حذف المنتج بنجاح');
   await loadProducts();
 }
+
+// إدارة الأصناف
+const categoryImageInput = document.getElementById('categoryImage');
+
+categoryImageInput.addEventListener('change', () => {
+    const file = categoryImageInput.files?.[0];
+    const preview = document.getElementById('categoryImagePreview');
+
+    if (!file) {
+        preview.innerHTML = '';
+        return;
+    }
+
+    if (!file.type.startsWith('image/')) {
+        alert('اختَر ملف صورة فقط');
+        categoryImageInput.value = '';
+        preview.innerHTML = '';
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert('حجم الصورة يجب ألا يتجاوز 5 ميغابايت');
+        categoryImageInput.value = '';
+        preview.innerHTML = '';
+        return;
+    }
+
+    preview.innerHTML = `<img src="${URL.createObjectURL(file)}"
+        style="max-width:180px;max-height:150px;object-fit:contain;border-radius:10px">`;
+});
+
+async function loadCategoriesAdmin() {
+    const host = document.getElementById('adminCategories');
+
+    const { data, error } = await sb
+        .from('categories')
+        .select('*')
+        .order('name');
+
+    if (error) {
+        host.textContent = 'تعذر تحميل الأصناف: ' + error.message;
+        return;
+    }
+
+    host.innerHTML = (data || []).map(c => `
+        <div class="cartline">
+            <span>
+                ${c.image_url
+                    ? `<img src="${esc(c.image_url)}" style="width:55px;height:45px;object-fit:contain;vertical-align:middle">`
+                    : '📦'}
+                ${esc(c.name)}
+            </span>
+            <span>
+                <button class="small-btn" onclick="editCategory(${c.id})">تعديل الاسم</button>
+                <button class="small-btn" onclick="deleteCategory(${c.id})">حذف</button>
+            </span>
+        </div>
+    `).join('') || 'لا توجد أصناف حالياً.';
+}
+
+document.getElementById('categoryForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const name = document.getElementById('categoryName').value.trim();
+    const file = categoryImageInput.files?.[0];
+    const msg = document.getElementById('categoryMsg');
+
+    if (!name) return;
+
+    msg.textContent = 'جارٍ إضافة الصنف...';
+
+    let imageUrl = null;
+
+    if (file) {
+        const ext = (file.name.split('.').pop() || 'jpg')
+            .toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+
+        const path = `categories/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+
+        const { error: uploadError } = await sb.storage
+            .from('product-images')
+            .upload(path, file, {
+                cacheControl: '3600',
+                upsert: false,
+                contentType: file.type
+            });
+
+        if (uploadError) {
+            msg.textContent = 'تعذر رفع الصورة: ' + uploadError.message;
+            return;
+        }
+
+        imageUrl = sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+    }
+
+    const { error } = await sb.from('categories').insert({
+        name,
+        image_url: imageUrl
+    });
+
+    if (error) {
+        msg.textContent = 'تعذرت إضافة الصنف: ' + error.message;
+        return;
+    }
+
+    msg.textContent = 'تمت إضافة الصنف بنجاح';
+    e.target.reset();
+    document.getElementById('categoryImagePreview').innerHTML = '';
+
+    await loadCategoriesAdmin();
+});
+
+async function editCategory(id) {
+    const { data } = await sb.from('categories').select('*').eq('id', id).single();
+    if (!data) return;
+
+    const newName = prompt('اكتب اسم الصنف الجديد:', data.name);
+    if (newName === null || !newName.trim()) return;
+
+    const { error } = await sb.from('categories')
+        .update({ name: newName.trim() })
+        .eq('id', id);
+
+    if (error) {
+        alert('تعذر تعديل الصنف: ' + error.message);
+        return;
+    }
+
+    alert('تم تعديل اسم الصنف');
+    await loadCategoriesAdmin();
+}
+
+async function deleteCategory(id) {
+    if (!confirm('هل تريد حذف هذا الصنف؟')) return;
+
+    const { error } = await sb.from('categories').delete().eq('id', id);
+
+    if (error) {
+        alert('تعذر حذف الصنف: ' + error.message);
+        return;
+    }
+
+    alert('تم حذف الصنف');
+    await loadCategoriesAdmin();
+}
 checkSession();
