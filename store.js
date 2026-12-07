@@ -57,11 +57,22 @@ function renderCategories() {
         : '<p>لا توجد أصناف حالياً</p>';
 }
 
+
+
+
+
 function selectCategory(name) {
-    document.getElementById('category').value = name;
+    const sel = document.getElementById('category');
+
+    // الضغط على التصنيف المحدد مرة ثانية يعرض كل المنتجات
+    sel.value = sel.value === name ? '' : name;
+
     renderCategories();
     renderProducts();
 }
+
+
+
 
 
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
