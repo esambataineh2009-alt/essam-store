@@ -203,3 +203,51 @@
         flex-wrap: wrap;
     }
 }
+
+
+/* تصميم أقسام لوحة الإدارة */
+#dashboard .panel {
+    background: #fff;
+    padding: 25px;
+    margin-top: 25px;
+    border: 1px solid #e5ebf4;
+    border-radius: 18px;
+    box-shadow: 0 6px 22px #082b5c0c;
+}
+
+#dashboard .panel h2 {
+    color: #082b5c;
+    font-size: 21px;
+    font-weight: 900;
+    margin: 0 0 20px;
+}
+
+.admin-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+}
+
+.admin-head button {
+    padding: 11px 18px;
+    border-radius: 10px;
+    background: #082b5c;
+    color: white;
+    border: none;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+@media(max-width:600px) {
+    #dashboard .panel {
+        padding: 15px;
+    }
+
+    .admin-head {
+        align-items: stretch;
+        flex-direction: column;
+    }
+}
