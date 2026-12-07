@@ -185,8 +185,13 @@ categoryImageInput.addEventListener('change', () => {
         style="max-width:180px;max-height:150px;object-fit:contain;border-radius:10px">`;
 });
 
+
+
+ 
+
 async function loadCategoriesAdmin() {
     const host = document.getElementById('adminCategories');
+    const select = document.getElementById('productCategory');
 
     const { data, error } = await sb
         .from('categories')
@@ -198,7 +203,28 @@ async function loadCategoriesAdmin() {
         return;
     }
 
-    host.innerHTML = (data || []).map(c => `
+    const categories = data || [];
+
+    // تحديث قائمة تصنيف المنتج
+    if (select) {
+        const oldValue = select.value;
+
+        select.innerHTML = `
+            <option value="">اختر تصنيف المنتج</option>
+            ${categories.map(c => `
+                <option value="${esc(c.name)}">
+                    ${esc(c.name)}
+                </option>
+            `).join('')}
+        `;
+
+        if (categories.some(c => c.name === oldValue)) {
+            select.value = oldValue;
+        }
+    }
+
+    // عرض الأصناف في لوحة الإدارة
+    host.innerHTML = categories.map(c => `
         <div class="cartline">
             <span>
                 ${c.image_url
