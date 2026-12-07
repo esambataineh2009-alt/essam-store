@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>توزيعات عصام البطاينه للأدوات الكهربائية والإنارة</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<header class="top"><div class="brand">💡 توزيعات عصام البطاينه <small>للأدوات الكهربائية والإنارة</small></div><a class="admin-link" href="admin.html">دخول الإدارة</a></header>
+<section class="hero"><h1>كل ما تحتاجه من أدوات كهربائية وإنارة</h1><p>تصفح المنتجات وأرسل طلبك بسهولة إلى توزيعات عصام البطاينه.</p></section>
+<main class="wrap">
+<div class="toolbar"><input id="search" placeholder="ابحث عن منتج أو صنف…"><select id="category"><option value="">كل الأصناف</option></select></div>
+<div id="products" class="products"><p>جارٍ تحميل المنتجات…</p></div>
+</main>
+<aside class="cartbox"><h2>🛒 سلة الطلب</h2><div id="cart"></div><div class="total">المجموع: <strong id="total">0.00</strong> د.أ</div>
+<form id="orderForm">
+<input name="shop_name" placeholder="اسم المحل / الزبون التجاري" required>
+<input name="customer_name" placeholder="اسم الشخص المسؤول" required>
+<input name="phone" type="tel" placeholder="رقم الهاتف" required>
+<input name="address" placeholder="المنطقة أو عنوان التوصيل">
+<textarea name="notes" placeholder="ملاحظات إضافية"></textarea>
+<button type="submit">إرسال الطلب</button><p id="message" role="status"></p>
+</form></aside>
+<footer>© توزيعات عصام البطاينه للأدوات الكهربائية والإنارة</footer>
+<script src="config.js"></script><script src="store.js"></script>
+</body></html>

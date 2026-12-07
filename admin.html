@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة — توزيعات عصام البطاينه</title><link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
+<body><header class="top"><div class="brand">🔐 لوحة الإدارة <small>توزيعات عصام البطاينه</small></div><a href="index.html" class="admin-link">واجهة المتجر</a></header>
+<main class="wrap admin">
+<section id="loginPanel" class="panel"><h1>تسجيل دخول المدير</h1><form id="loginForm"><input type="email" name="email" placeholder="البريد الإلكتروني" required><input type="password" name="password" placeholder="كلمة المرور" required><button>دخول</button><p id="loginMsg"></p></form></section>
+<section id="dashboard" hidden>
+<div class="admin-head"><h1>إدارة المتجر</h1><button id="logout" class="secondary">تسجيل خروج</button></div>
+<section class="panel"><h2>إضافة منتج</h2><form id="productForm" class="product-form"><input name="name" placeholder="اسم المنتج" required><input name="price" type="number" min="0" step=".01" placeholder="السعر بالدينار" required><input name="stock" type="number" min="0" step="1" placeholder="الكمية المتوفرة" value="0"><input name="category" placeholder="الصنف"><label class="image-picker" style="display:block;padding:12px;background:#f3c928;color:#171912;border-radius:9px;text-align:center;font-weight:bold;cursor:pointer">اختيار صورة المنتج من الهاتف<input name="product_image" type="file" accept="image/*" id="productImage" hidden></label><div id="imagePreview" style="margin:8px 0"></div><input name="image_url" type="url" placeholder="أو ضع رابط صورة (اختياري)"><textarea name="description" placeholder="وصف المنتج"></textarea><button>إضافة المنتج</button><p id="productMsg"></p></form></section>
+<section class="panel"><div class="admin-head"><h2>الطلبات</h2><button id="refresh" class="secondary">تحديث</button></div><div id="orders">جارٍ تحميل الطلبات…</div></section>
+<section class="panel"><h2>المنتجات الحالية</h2><div id="adminProducts"></div></section>
+</section></main><script src="config.js"></script><script src="admin.js"></script></body></html>
