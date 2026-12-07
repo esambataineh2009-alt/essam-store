@@ -308,3 +308,24 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* معاينة صورة المنتج */
+#imagePreview {
+    width: 100%;
+    min-height: 130px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f5f8fd;
+    border: 2px dashed #b9cce5;
+    border-radius: 15px;
+}
+
+#imagePreview img {
+    max-width: 220px !important;
+    max-height: 200px !important;
+    border-radius: 12px;
+    object-fit: contain;
+    box-shadow: 0 5px 18px #082b5c18;
+}
