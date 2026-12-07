@@ -490,3 +490,23 @@
     border-radius: 10px;
     font-weight: 800;
 }
+
+/* شكل معاينة صورة الصنف */
+#categoriesPanel #categoryImagePreview {
+    margin-top: 10px;
+    padding: 15px;
+    min-height: 100px;
+    background: white;
+    border: 2px dashed #cbd8e8;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#categoriesPanel #categoryImagePreview img {
+    width: 180px !important;
+    height: 140px !important;
+    object-fit: contain;
+    border-radius: 10px;
+}
