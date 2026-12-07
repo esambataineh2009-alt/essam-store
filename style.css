@@ -459,3 +459,34 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* تحسين نموذج إضافة الصنف */
+#categoriesPanel #categoryForm {
+    background: #f8faff;
+    border: 1px solid #e0e9f5;
+    border-radius: 15px;
+    padding: 20px;
+    display: grid;
+    gap: 13px;
+}
+
+#categoriesPanel #categoryForm #categoryName {
+    width: 100%;
+    min-height: 48px;
+    border-radius: 10px;
+    padding: 12px;
+}
+
+#categoriesPanel #categoryForm #categoryImage {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    border: 1px dashed #b8c9df;
+    border-radius: 10px;
+}
+
+#categoriesPanel #categoryForm button {
+    min-height: 48px;
+    border-radius: 10px;
+    font-weight: 800;
+}
