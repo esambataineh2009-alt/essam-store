@@ -48,7 +48,15 @@ input.value='1';
 
 
 function renderCart(){const rows=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>{const p=allProducts.find(x=>x.id===Number(id));return p?`<div class="cartline"><span>${esc(p.name)} × ${n}</span><span>${money(p.price*n)} د.أ <button type="button" onclick="changeQty(${id},-1)">−</button><button type="button" onclick="changeQty(${id},1)">+</button></span></div>`:''}).join('');document.getElementById('cart').innerHTML=rows||'<p class="muted">السلة فارغة.</p>';const total=Object.entries(cart).reduce((s,[id,n])=>{const p=allProducts.find(x=>x.id===Number(id));return s+(p?Number(p.price)*n:0)},0);document.getElementById('total').textContent=money(total)}
-function changeQty(id,d){const p=allProducts.find(x=>x.id===Number(id));if(!p)return;const next=Math.max(0,(cart[id]||0)+d);const stock=Math.max(0,Number(p.stock||0));if(next>stock){alert('لا يمكن تجاوز الكمية المتوفرة ('+stock+').');return}cart[id]=next;renderCart()}
+
+function changeQty(id,d){
+const next=Math.max(0,(cart[id]||0)+d);
+cart[id]=next;
+renderCart();
+}
+
+
+
 document.getElementById('search').addEventListener('input',renderProducts);document.getElementById('category').addEventListener('change',renderProducts);
 document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('message');const items=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>({p:allProducts.find(x=>x.id===Number(id)),qty:n})).filter(x=>x.p);if(!items.length){msg.textContent='أضف منتجات إلى السلة أولًا.';return}const f=new FormData(e.target);msg.textContent='جارٍ إرسال الطلب…';const rpcItems=items.map(x=>({product_id:x.p.id,quantity:x.qty}));const {data:orderId,error}=await sb.rpc('submit_store_order',{p_shop_name:f.get('shop_name'),p_customer_name:f.get('customer_name'),p_phone:f.get('phone'),p_address:f.get('address')||'',p_notes:f.get('notes')||'',p_items:rpcItems});if(error){msg.textContent='لم ينجح إرسال الطلب: '+error.message;return}cart={};renderCart();e.target.reset();msg.textContent='تم إرسال طلبك بنجاح! رقم الطلب: '+orderId});
 loadProducts();renderCart();
