@@ -80,18 +80,13 @@ categoryImageInput.addEventListener('change', () => {
         style="max-width:180px;max-height:150px;object-fit:contain;border-radius:10px">`;
 });
 
-async function loadCategoriesAdmin() {
-    const host = document.getElementById('adminCategories');
 
-    const { data, error } = await sb
-        .from('categories')
-        .select('*')
-        .order('name');
 
-    if (error) {
-        host.textContent = 'تعذر تحميل الأصناف: ' + error.message;
-        return;
+
+
+
     }
+
 
     host.innerHTML = (data || []).map(c => `
         <div class="cartline">
@@ -179,6 +174,64 @@ async function editCategory(id) {
 
     alert('تم تعديل اسم الصنف');
     await loadCategoriesAdmin();
+}
+
+
+async function changeCategoryImage(id) {
+    const input = document.createElement('input');
+    input.type = 'file';
+    input.accept = 'image/*';
+
+    input.onchange = async () => {
+        const file = input.files[0];
+        if (!file) return;
+
+        if (!file.type.startsWith('image/')) {
+            alert('اختَر صورة فقط');
+            return;
+        }
+
+        if (file.size > 5 * 1024 * 1024) {
+            alert('حجم الصورة يجب ألا يتجاوز 5 ميغابايت');
+            return;
+        }
+
+        const ext = (file.name.split('.').pop() || 'jpg')
+            .toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+
+        const path = `categories/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+
+        const { error: uploadError } = await sb.storage
+            .from('product-images')
+            .upload(path, file, {
+                cacheControl: '3600',
+                upsert: false,
+                contentType: file.type
+            });
+
+        if (uploadError) {
+            alert('تعذر رفع الصورة: ' + uploadError.message);
+            return;
+        }
+
+        const imageUrl = sb.storage
+            .from('product-images')
+            .getPublicUrl(path).data.publicUrl;
+
+        const { error } = await sb.from('categories')
+            .update({ image_url: imageUrl })
+            .eq('id', id);
+
+        if (error) {
+            alert('تعذر تحديث الصورة: ' + error.message);
+            return;
+        }
+
+        alert('تم تغيير صورة الصنف بنجاح');
+        await loadCategoriesAdmin();
+    };
+
+    input.click();
 }
 
 async function deleteCategory(id) {
