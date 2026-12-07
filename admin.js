@@ -16,5 +16,26 @@ if(file){const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^
 const payload={name:f.get('name'),price:Number(f.get('price')),stock:Number(f.get('stock')||0),category:f.get('category')||null,image_url:imageUrl,description:f.get('description')||null,is_active:true};const {error}=await sb.from('products').insert(payload);msg.textContent=error?'تعذر الإضافة: '+error.message:'تمت إضافة المنتج';if(!error){e.target.reset();document.getElementById('imagePreview').innerHTML='';loadProducts()}});
 async function loadProducts(){const host=document.getElementById('adminProducts');const {data,error}=await sb.from('products').select('*').order('created_at',{ascending:false});if(error){host.textContent='تعذر تحميل المنتجات: '+error.message;return}host.innerHTML=(data||[]).map(p=>`<div class="cartline"><span>${esc(p.name)} — ${money(p.price)} د.أ ${p.is_active?'':'(غير فعال)'}</span><span><button class="small-btn" onclick="toggleProduct(${p.id},${!p.is_active})">${p.is_active?'إخفاء':'إظهار'}</button><button class="small-btn" onclick="deleteProduct(${p.id})">حذف</button></span></div>`).join('')||'لا توجد منتجات.'}
 async function toggleProduct(id,is_active){const {error}=await sb.from('products').update({is_active}).eq('id',id);if(error)alert(error.message);else loadProducts()}
-async function deleteProduct(id){if(!confirm('متأكد من حذف المنتج؟'))return;const {error}=await sb.from('products').delete().eq('id',id);if(error)alert(error.message);else loadProducts()}
+async function deleteProduct(id) {
+  if (!confirm('هل أنت متأكد من حذف هذا المنتج نهائياً؟')) return;
+
+  const { data, error } = await sb
+    .from('products')
+    .delete()
+    .eq('id', id)
+    .select();
+
+  if (error) {
+    alert('فشل حذف المنتج: ' + error.message);
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    alert('لم يتم حذف المنتج. قد لا تملك صلاحية الحذف.');
+    return;
+  }
+
+  alert('تم حذف المنتج بنجاح');
+  await loadProducts();
+}
 checkSession();
