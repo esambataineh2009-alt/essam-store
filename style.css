@@ -646,3 +646,13 @@
     background: #eeeeee;
     color: #555555;
 }
+
+.stat-card {
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #082b5c20;
+}
