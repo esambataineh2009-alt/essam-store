@@ -1,8 +1,8 @@
+
 {
   "name": "falling-wood-c3f9",
   "compatibility_date": "2026-12-07",
   "assets": {
-    "directory": ".",
-    "binding": "ASSETS"
+    "directory": "."
   }
 }
