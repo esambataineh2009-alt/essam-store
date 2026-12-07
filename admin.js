@@ -41,7 +41,79 @@ async function loadAll(){
 }
 
 
-async function loadOrders(){const host=document.getElementById('orders');host.textContent='جارٍ تحميل الطلبات…';const {data,error}=await sb.from('orders').select('*,order_items(*)').order('created_at',{ascending:false});if(error){host.textContent='تعذر تحميل الطلبات: '+error.message;return}host.innerHTML=(data||[]).length?(data||[]).map(o=>`<article class="order"><div class="admin-head"><h3>طلب #${o.id} — ${esc(o.shop_name)}</h3><span class="status">${esc(o.status)}</span></div><p>الاسم: ${esc(o.customer_name)} | الهاتف: ${esc(o.phone)} | العنوان: ${esc(o.address||'—')}</p><p>التاريخ: ${new Date(o.created_at).toLocaleString('ar-JO')}</p><div class="order-items">${(o.order_items||[]).map(i=>`${esc(i.product_name)} × ${i.quantity} — ${money(i.subtotal)} د.أ`).join('<br>')}</div><p><b>المجموع: ${money(o.total)} د.أ</b></p><label>حالة الطلب</label><select onchange="updateStatus(${o.id},this.value)"><option value="new" ${o.status==='new'?'selected':''}>جديد</option><option value="processing" ${o.status==='processing'?'selected':''}>قيد التجهيز</option><option value="completed" ${o.status==='completed'?'selected':''}>مكتمل</option><option value="cancelled" ${o.status==='cancelled'?'selected':''}>ملغي</option></select></article>`).join(''):'لا توجد طلبات حتى الآن.'}
+
+
+
+
+
+
+async function loadOrders() {
+    const host = document.getElementById('orders');
+    host.textContent = 'جارٍ تحميل الطلبات…';
+
+    const { data, error } = await sb
+        .from('orders')
+        .select('*,order_items(*)')
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        host.textContent = 'تعذر تحميل الطلبات: ' + error.message;
+        return;
+    }
+
+    host.innerHTML = (data || []).length
+        ? (data || []).map(o => {
+            const labels = {
+                new: 'جديد',
+                processing: 'قيد التجهيز',
+                completed: 'مكتمل',
+                cancelled: 'ملغي'
+            };
+
+            const statusClass = labels[o.status] ? o.status : 'unknown';
+            const statusLabel = labels[o.status] || esc(o.status);
+
+            return `
+                <article class="order">
+                    <div class="admin-head">
+                        <h3>طلب #${o.id} — ${esc(o.shop_name)}</h3>
+                        <span class="status status-${statusClass}">
+                            ${statusLabel}
+                        </span>
+                    </div>
+
+                    <p>الاسم: ${esc(o.customer_name)} | الهاتف: ${esc(o.phone)} | العنوان: ${esc(o.address || '—')}</p>
+
+                    <p>التاريخ: ${new Date(o.created_at).toLocaleString('ar-JO')}</p>
+
+                    <div class="order-items">
+                        ${(o.order_items || []).map(i =>
+                            `${esc(i.product_name)} × ${i.quantity} — ${money(i.subtotal)} د.أ`
+                        ).join('<br>')}
+                    </div>
+
+                    <p><b>المجموع: ${money(o.total)} د.أ</b></p>
+
+                    <label>حالة الطلب</label>
+
+                    <select onchange="updateStatus(${o.id},this.value)">
+                        <option value="new" ${o.status === 'new' ? 'selected' : ''}>جديد</option>
+                        <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>قيد التجهيز</option>
+                        <option value="completed" ${o.status === 'completed' ? 'selected' : ''}>مكتمل</option>
+                        <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>ملغي</option>
+                    </select>
+                </article>
+            `;
+        }).join('')
+        : 'لا توجد طلبات حتى الآن.';
+}
+
+
+
+
+
+
+
 async function updateStatus(id,status){const {error}=await sb.from('orders').update({status}).eq('id',id);if(error)alert('تعذر تغيير الحالة: '+error.message);else loadOrders()}
 const imageInput=document.getElementById('productImage');
 imageInput.addEventListener('change',()=>{const file=imageInput.files?.[0],preview=document.getElementById('imagePreview');if(!file){preview.innerHTML='';return}if(!file.type.startsWith('image/')){alert('اختَر ملف صورة فقط');imageInput.value='';preview.innerHTML='';return}if(file.size>5*1024*1024){alert('حجم الصورة يجب ألا يتجاوز 5 ميغابايت');imageInput.value='';preview.innerHTML='';return}preview.innerHTML=`<img src="${URL.createObjectURL(file)}" alt="معاينة الصورة" style="max-width:180px;max-height:180px;border-radius:10px;object-fit:contain">`});
