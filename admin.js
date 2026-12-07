@@ -6,7 +6,18 @@ async function checkSession(){const {data:{session}}=await sb.auth.getSession();
 document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});document.getElementById('loginMsg').textContent=error?error.message:'تم الدخول';if(!error)checkSession()});
 document.getElementById('logout').addEventListener('click',async()=>{await sb.auth.signOut();checkSession()});
 document.getElementById('refresh').addEventListener('click',loadAll);
-async function loadAll(){await Promise.all([loadOrders(),loadProducts()])}
+
+
+
+async function loadAll(){
+    await Promise.all([
+        loadOrders(),
+        loadProducts(),
+        loadCategoriesAdmin()
+    ]);
+}
+
+
 async function loadOrders(){const host=document.getElementById('orders');host.textContent='جارٍ تحميل الطلبات…';const {data,error}=await sb.from('orders').select('*,order_items(*)').order('created_at',{ascending:false});if(error){host.textContent='تعذر تحميل الطلبات: '+error.message;return}host.innerHTML=(data||[]).length?(data||[]).map(o=>`<article class="order"><div class="admin-head"><h3>طلب #${o.id} — ${esc(o.shop_name)}</h3><span class="status">${esc(o.status)}</span></div><p>الاسم: ${esc(o.customer_name)} | الهاتف: ${esc(o.phone)} | العنوان: ${esc(o.address||'—')}</p><p>التاريخ: ${new Date(o.created_at).toLocaleString('ar-JO')}</p><div class="order-items">${(o.order_items||[]).map(i=>`${esc(i.product_name)} × ${i.quantity} — ${money(i.subtotal)} د.أ`).join('<br>')}</div><p><b>المجموع: ${money(o.total)} د.أ</b></p><label>حالة الطلب</label><select onchange="updateStatus(${o.id},this.value)"><option value="new" ${o.status==='new'?'selected':''}>جديد</option><option value="processing" ${o.status==='processing'?'selected':''}>قيد التجهيز</option><option value="completed" ${o.status==='completed'?'selected':''}>مكتمل</option><option value="cancelled" ${o.status==='cancelled'?'selected':''}>ملغي</option></select></article>`).join(''):'لا توجد طلبات حتى الآن.'}
 async function updateStatus(id,status){const {error}=await sb.from('orders').update({status}).eq('id',id);if(error)alert('تعذر تغيير الحالة: '+error.message);else loadOrders()}
 const imageInput=document.getElementById('productImage');
