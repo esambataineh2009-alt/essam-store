@@ -62,13 +62,34 @@ function renderCategories() {
 
 
 function selectCategory(name) {
-    const sel = document.getElementById('category');
+    document.getElementById('category').value = name;
 
-    // الضغط على التصنيف المحدد مرة ثانية يعرض كل المنتجات
-    sel.value = sel.value === name ? '' : name;
+    document.getElementById('categoriesPage').hidden = true;
+    document.getElementById('categoryProductsPage').hidden = false;
+
+    document.getElementById('selectedCategoryTitle').textContent = name;
+
+    renderProducts();
+
+    document.getElementById('categoryProductsPage').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+
+function backToCategories() {
+    document.getElementById('category').value = '';
+
+    document.getElementById('categoryProductsPage').hidden = true;
+    document.getElementById('categoriesPage').hidden = false;
 
     renderCategories();
     renderProducts();
+
+    document.getElementById('categoriesPage').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
 }
 
 
