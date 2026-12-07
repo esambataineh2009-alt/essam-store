@@ -1,14 +1,186 @@
+
 <!doctype html>
 <html lang="ar" dir="rtl">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>لوحة الإدارة — توزيعات عصام البطاينه</title><link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script></head>
-<body><header class="top"><div class="brand">🔐 لوحة الإدارة <small>توزيعات عصام البطاينه</small></div><a href="index.html" class="admin-link">واجهة المتجر</a></header>
-<main class="wrap admin">
-<section id="loginPanel" class="panel"><h1>تسجيل دخول المدير</h1><form id="loginForm"><input type="email" name="email" placeholder="البريد الإلكتروني" required><input type="password" name="password" placeholder="كلمة المرور" required><button>دخول</button><p id="loginMsg"></p></form></section>
-<section id="dashboard" hidden>
-<div class="admin-head"><h1>إدارة المتجر</h1><button id="logout" class="secondary">تسجيل خروج</button></div>
-<section class="panel"><h2>إضافة منتج</h2><form id="productForm" class="product-form"><input name="name" placeholder="اسم المنتج" required><input name="price" type="number" min="0" step=".01" placeholder="السعر بالدينار" required><input name="stock" type="number" min="0" step="1" placeholder="الكمية المتوفرة" value="0"><input name="category" placeholder="الصنف"><label class="image-picker" style="display:block;padding:12px;background:#f3c928;color:#171912;border-radius:9px;text-align:center;font-weight:bold;cursor:pointer">اختيار صورة المنتج من الهاتف<input name="product_image" type="file" accept="image/*" id="productImage" hidden></label><div id="imagePreview" style="margin:8px 0"></div><input name="image_url" type="url" placeholder="أو ضع رابط صورة (اختياري)"><textarea name="description" placeholder="وصف المنتج"></textarea><button>إضافة المنتج</button><p id="productMsg"></p></form></section>
-<section class="panel"><div class="admin-head"><h2>الطلبات</h2><button id="refresh" class="secondary">تحديث</button></div><div id="orders">جارٍ تحميل الطلبات…</div></section>
-<section class="panel"><h2>المنتجات الحالية</h2><div id="adminProducts"></div></section>
-</section></main><script src="config.js"></script><script src="admin.js"></script></body></html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة الإدارة - توزيعات عصام البطاينه</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+[hidden]{display:none!important}
+body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,sans-serif}
+.admin-top{background:linear-gradient(110deg,#061f43,#0d3b78);color:white;padding:20px 4%;display:flex;align-items:center;justify-content:space-between;gap:15px;box-shadow:0 5px 20px #092c5b25}
+.admin-brand{font-size:21px;font-weight:900}
+.admin-brand small{display:block;color:#ffbf18;font-size:13px}
+.admin-top a{color:#082b5c;background:#ffbf18;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:900}
+.admin-layout{max-width:1500px;margin:25px auto;padding:0 18px;display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px}
+.admin-sidebar{background:linear-gradient(180deg,#082b5c,#061f43);color:white;border-radius:18px;padding:20px 13px;align-self:start;position:sticky;top:15px}
+.sidebar-title{padding:8px 12px 20px;border-bottom:1px solid #ffffff25;margin-bottom:12px}
+.sidebar-title strong{display:block;font-size:18px}
+.sidebar-title small{color:#ffbf18}
+.sidebar-link{display:block;color:#e8f0fc;text-decoration:none;padding:13px 12px;margin:5px 0;border-radius:10px;font-weight:800}
+.sidebar-link:hover,.sidebar-link.active{background:#ffbf18;color:#082b5c}
+.admin-main{min-width:0}
+.welcome-box{background:linear-gradient(110deg,#0b3974,#061f43);color:#fff;border-radius:17px;padding:23px;margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.welcome-box h1{font-size:24px;margin:0 0 5px}
+.welcome-box p{margin:0;color:#d5e1f2;font-size:13px}
+.welcome-icon{font-size:48px}
+.admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.stat-card{background:white;border:1px solid #e0e8f3;border-radius:14px;padding:17px;box-shadow:0 5px 15px #092c5b0b}
+.stat-card span{font-size:25px}
+.stat-card strong{display:block;font-size:15px;margin-top:7px}
+.stat-card small{color:#718096}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.admin-head h1,.admin-head h2{margin:0}
+.panel{background:#fff;border:1px solid #e1e9f4;border-radius:16px;padding:20px;margin-bottom:18px;box-shadow:0 5px 18px #092c5b0b}
+.panel h2{font-size:19px;margin:0 0 16px;color:#082b5c}
+.product-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.product-form input,.product-form textarea,.panel input,.panel select{width:100%;box-sizing:border-box;padding:12px;border:1px solid #dce5f0;border-radius:9px;font:inherit;background:#fbfcff}
+.product-form textarea{grid-column:1/-1;min-height:75px}
+.product-form button,.panel button{border:0;border-radius:9px;padding:11px 16px;background:#082b5c;color:white;font:inherit;font-weight:800;cursor:pointer}
+.product-form button{background:#ffbf18;color:#082b5c}
+.secondary{background:#eaf1fb!important;color:#082b5c!important}
+.order{border:1px solid #e0e8f3;border-right:4px solid #ffbf18;border-radius:12px;padding:15px;margin:12px 0;background:#fbfcff}
+.order h3{margin:0}
+.order p{font-size:13px;line-height:1.9}
+.order select{max-width:220px;padding:9px;border:1px solid #dce5f0;border-radius:8px}
+.status{display:inline-block;background:#fff2c9;color:#825d00;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:900}
+.cartline{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px;border-bottom:1px solid #e9eef5;flex-wrap:wrap}
+.small-btn{padding:7px 10px!important;margin:3px;font-size:12px!important}
+#loginPanel{max-width:440px;margin:55px auto;padding:25px}
+#loginPanel h1{color:#082b5c}
+#loginForm{display:grid;gap:12px}
+#loginForm input{box-sizing:border-box;width:100%;padding:12px;border:1px solid #dce5f0;border-radius:9px;font:inherit}
+#loginForm button{background:#ffbf18;color:#082b5c}
+#loginMsg,#productMsg{font-size:13px;font-weight:800}
+.admin-footer{text-align:center;color:#718096;padding:20px;font-size:12px}
+@media(max-width:850px){
+.admin-layout{grid-template-columns:1fr}
+.admin-sidebar{position:static;display:flex;flex-wrap:wrap;gap:5px;padding:12px}
+.sidebar-title{width:100%;padding:5px 10px 12px}
+.sidebar-link{padding:9px 11px;font-size:12px}
+}
+@media(max-width:550px){
+.admin-top{padding:14px 4%}
+.admin-brand{font-size:16px}
+.admin-brand small{font-size:11px}
+.admin-layout{padding:0 10px;margin:14px auto}
+.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat-card{padding:12px}
+.stat-card strong{font-size:13px}
+.welcome-box{padding:17px}
+.welcome-box h1{font-size:19px}
+.welcome-icon{font-size:35px}
+.panel{padding:14px}
+.product-form{grid-template-columns:1fr}
+.product-form textarea{grid-column:auto}
+}
+</style>
+</head>
+
+<body>
+<header class="admin-top">
+  <div class="admin-brand">
+    💡 توزيعات عصام البطاينه
+    <small>للأدوات الكهربائية والإنارة</small>
+  </div>
+  <a href="index.html">واجهة المتجر ↗</a>
+</header>
+
+<main class="admin-layout">
+
+  <aside class="admin-sidebar">
+    <div class="sidebar-title">
+      <strong>⚡ لوحة المسؤول</strong>
+      <small>إدارة المتجر</small>
+    </div>
+    <a class="sidebar-link active" href="#dashboard">🏠 لوحة التحكم</a>
+    <a class="sidebar-link" href="#ordersPanel">📋 الطلبات</a>
+    <a class="sidebar-link" href="#productPanel">➕ إضافة منتج</a>
+    <a class="sidebar-link" href="#productsPanel">📦 المنتجات</a>
+    <a class="sidebar-link" href="index.html">🛒 عرض المتجر</a>
+  </aside>
+
+  <div class="admin-main">
+
+    <section id="loginPanel" class="panel">
+      <h1>🔐 تسجيل دخول المدير</h1>
+      <p>أهلاً بك في لوحة إدارة توزيعات عصام البطاينه</p>
+      <form id="loginForm">
+        <input type="email" name="email" placeholder="البريد الإلكتروني" required>
+        <input type="password" name="password" placeholder="كلمة المرور" required>
+        <button type="submit">تسجيل الدخول</button>
+        <p id="loginMsg"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" hidden>
+
+      <div class="welcome-box">
+        <div>
+          <h1>مرحباً بك في لوحة الإدارة 👋</h1>
+          <p>من هنا يمكنك متابعة الطلبات وإدارة منتجات متجرك بسهولة.</p>
+        </div>
+        <div class="welcome-icon">⚡</div>
+        <button id="logout" class="secondary">تسجيل خروج</button>
+      </div>
+
+      <div class="admin-stats">
+        <div class="stat-card">
+          <span>📦</span>
+          <strong>إدارة المنتجات</strong>
+          <small>إضافة وتعديل وإخفاء المنتجات</small>
+        </div>
+        <div class="stat-card">
+          <span>🛒</span>
+          <strong>إدارة الطلبات</strong>
+          <small>متابعة طلبات الزبائن</small>
+        </div>
+        <div class="stat-card">
+          <span>💰</span>
+          <strong>متابعة المبيعات</strong>
+          <small>مراجعة إجمالي الطلبات</small>
+        </div>
+      </div>
+
+      <section class="panel" id="ordersPanel">
+        <div class="admin-head">
+          <h2>📋 أحدث الطلبات</h2>
+          <button id="refresh" class="secondary">🔄 تحديث الطلبات</button>
+        </div>
+        <div id="orders">جارٍ تحميل الطلبات…</div>
+      </section>
+
+      <section class="panel" id="productPanel">
+        <h2>➕ إضافة منتج جديد</h2>
+        <form id="productForm" class="product-form">
+          <input name="name" placeholder="اسم المنتج" required>
+          <input name="price" type="number" min="0" step=".01" placeholder="السعر بالدينار" required>
+          <input name="stock" type="number" min="0" step="1" placeholder="الكمية المتوفرة" value="0">
+          <input name="category" placeholder="الصنف">
+          <input name="image_url" type="url" placeholder="رابط صورة المنتج (اختياري)">
+          <textarea name="description" placeholder="وصف المنتج"></textarea>
+          <button type="submit">إضافة المنتج</button>
+          <p id="productMsg"></p>
+        </form>
+      </section>
+
+      <section class="panel" id="productsPanel">
+        <h2>📦 المنتجات الحالية</h2>
+        <div id="adminProducts"></div>
+      </section>
+
+    </section>
+  </div>
+</main>
+
+<footer class="admin-footer">
+  © توزيعات عصام البطاينه للأدوات الكهربائية والإنارة
+</footer>
+
+<script src="config.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
