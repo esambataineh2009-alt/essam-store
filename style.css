@@ -350,3 +350,42 @@
     font-weight: 800;
     text-align: center;
 }
+
+
+/* تصميم المنتجات الحالية */
+#productsPanel #adminProducts {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 14px;
+}
+
+#productsPanel #adminProducts .cartline {
+    background: #f8faff;
+    border: 1px solid #e0e9f5;
+    border-radius: 14px;
+    padding: 17px;
+    min-height: 85px;
+    box-shadow: 0 4px 12px #082b5c08;
+}
+
+#productsPanel #adminProducts .cartline > span:first-child {
+    font-weight: 800;
+    color: #082b5c;
+    line-height: 1.8;
+}
+
+#productsPanel #adminProducts .small-btn {
+    border-radius: 8px;
+    padding: 9px 12px !important;
+}
+
+#productsPanel #adminProducts .small-btn:last-child {
+    background: #ffe8e8;
+    color: #c62828;
+}
+
+@media(max-width:600px) {
+    #productsPanel #adminProducts {
+        grid-template-columns: 1fr;
+    }
+}
