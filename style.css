@@ -251,3 +251,60 @@
         flex-direction: column;
     }
 }
+/* تصميم نموذج إضافة منتج */
+#productPanel .product-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+#productPanel .product-form input,
+#productPanel .product-form textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #dce5f0;
+    border-radius: 11px;
+    background: #f8faff;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+#productPanel .product-form input:focus,
+#productPanel .product-form textarea:focus {
+    border-color: #1674d1;
+    background: #fff;
+}
+
+#productPanel .product-form textarea {
+    grid-column: 1 / -1;
+    min-height: 110px;
+    resize: vertical;
+}
+
+#productPanel .product-form label,
+#productPanel .product-form #imagePreview {
+    grid-column: 1 / -1;
+}
+
+#productPanel .product-form button {
+    padding: 14px;
+    border: none;
+    border-radius: 11px;
+    background: #082b5c;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 900;
+    cursor: pointer;
+}
+
+#productPanel .product-form button:hover {
+    background: #14549b;
+}
+
+@media(max-width:600px) {
+    #productPanel .product-form {
+        grid-template-columns: 1fr;
+    }
+}
