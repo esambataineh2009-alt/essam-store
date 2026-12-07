@@ -11,7 +11,8 @@ async function checkSession(){
     const {data:{session}} = await sb.auth.getSession();
 
     console.log('ADMIN SESSION:', session);
-    console.log('ADMIN EMAIL:', session?.user?.email);
+
+    alert('بريد المسؤول: ' + session?.user?.email);
 
     if(session){
         loginPanel.hidden=true;
