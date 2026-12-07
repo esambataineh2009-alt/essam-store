@@ -367,3 +367,14 @@ async function deleteCategory(id) {
     await loadCategoriesAdmin();
 }
 checkSession();
+
+function goToPanel(id) {
+    const panel = document.getElementById(id);
+
+    if (panel) {
+        panel.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+    }
+}
