@@ -616,3 +616,33 @@
         font-size: 16px;
     }
 }
+
+/* ألوان حالات الطلبات */
+#orders .status-new {
+    background: #e5f1ff;
+    color: #1262ad;
+    border: 1px solid #b8d8ff;
+}
+
+#orders .status-processing {
+    background: #fff1d6;
+    color: #a66500;
+    border: 1px solid #ffda91;
+}
+
+#orders .status-completed {
+    background: #dcfce7;
+    color: #15803d;
+    border: 1px solid #a7f3c0;
+}
+
+#orders .status-cancelled {
+    background: #ffe4e4;
+    color: #c62828;
+    border: 1px solid #ffcaca;
+}
+
+#orders .status-unknown {
+    background: #eeeeee;
+    color: #555555;
+}
