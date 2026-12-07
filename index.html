@@ -80,12 +80,24 @@
 
 
 
-<div class="categories-section">
+
+<div class="categories-section" id="categoriesPage">
     <h2>تصفح حسب الصنف</h2>
     <div id="categories" class="categories-grid">
         <p>جارٍ تحميل الأصناف...</p>
     </div>
 </div>
+
+<div id="categoryProductsPage" hidden>
+    <button type="button" onclick="backToCategories()" class="secondary">
+        ← رجوع للتصنيفات
+    </button>
+    <h2 id="selectedCategoryTitle"></h2>
+</div>
+
+
+
+
 
 <div class="toolbar">
     <label class="search-wrap">
