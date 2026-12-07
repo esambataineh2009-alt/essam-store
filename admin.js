@@ -50,6 +50,16 @@ async function deleteProduct(id) {
   await loadProducts();
 }
 
+
+
+
+
+
+
+
+
+    
+    
 // إدارة الأصناف
 const categoryImageInput = document.getElementById('categoryImage');
 
@@ -80,13 +90,18 @@ categoryImageInput.addEventListener('change', () => {
         style="max-width:180px;max-height:150px;object-fit:contain;border-radius:10px">`;
 });
 
+async function loadCategoriesAdmin() {
+    const host = document.getElementById('adminCategories');
 
+    const { data, error } = await sb
+        .from('categories')
+        .select('*')
+        .order('name');
 
-
-
-
+    if (error) {
+        host.textContent = 'تعذر تحميل الأصناف: ' + error.message;
+        return;
     }
-
 
     host.innerHTML = (data || []).map(c => `
         <div class="cartline">
@@ -97,12 +112,21 @@ categoryImageInput.addEventListener('change', () => {
                 ${esc(c.name)}
             </span>
             <span>
+                <button class="small-btn" onclick="changeCategoryImage(${c.id})">تغيير الصورة</button>
                 <button class="small-btn" onclick="editCategory(${c.id})">تعديل الاسم</button>
                 <button class="small-btn" onclick="deleteCategory(${c.id})">حذف</button>
             </span>
         </div>
     `).join('') || 'لا توجد أصناف حالياً.';
 }
+
+    
+               
+
+
+
+
+
 
 document.getElementById('categoryForm').addEventListener('submit', async e => {
     e.preventDefault();
