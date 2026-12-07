@@ -14,7 +14,56 @@ async function loadProducts(){
 
 }
 
-function fillCategories(){const sel=document.getElementById('category');const values=[...new Set(allProducts.map(p=>p.category).filter(Boolean))];sel.innerHTML='<option value="">كل الأصناف</option>'+values.map(v=>`<option>${esc(v)}</option>`).join('')}
+let allCategories = [];
+
+async function loadCategories() {
+    const { data, error } = await sb
+        .from('categories')
+        .select('*')
+        .order('name');
+
+    const host = document.getElementById('categories');
+
+    if (error) {
+        host.innerHTML = '<p>تعذر تحميل الأصناف</p>';
+        return;
+    }
+
+    allCategories = data || [];
+
+    const sel = document.getElementById('category');
+    sel.innerHTML = '<option value="">كل الأصناف</option>' +
+        allCategories.map(c =>
+            `<option value="${esc(c.name)}">${esc(c.name)}</option>`
+        ).join('');
+
+    renderCategories();
+}
+
+function renderCategories() {
+    const host = document.getElementById('categories');
+    const selected = document.getElementById('category').value;
+
+    host.innerHTML = allCategories.length
+        ? allCategories.map(c => `
+            <div class="category-card ${selected === c.name ? 'active' : ''}"
+                 onclick="selectCategory('${esc(c.name).replace(/'/g, '&#39;')}')">
+                ${c.image_url
+                    ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}">`
+                    : '<div style="font-size:45px;padding:25px">📦</div>'}
+                <h3>${esc(c.name)}</h3>
+            </div>
+        `).join('')
+        : '<p>لا توجد أصناف حالياً</p>';
+}
+
+function selectCategory(name) {
+    document.getElementById('category').value = name;
+    renderCategories();
+    renderProducts();
+}
+
+
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 
 
