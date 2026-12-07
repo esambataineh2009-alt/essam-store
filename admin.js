@@ -12,7 +12,7 @@ async function checkSession(){
 
     console.log('ADMIN SESSION:', session);
 
-    alert('بريد المسؤول: ' + session?.user?.email);
+    
 
     if(session){
         loginPanel.hidden=true;
