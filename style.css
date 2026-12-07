@@ -389,3 +389,33 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* أزرار إدارة المنتجات */
+#productsPanel .small-btn {
+    min-width: 75px;
+    padding: 9px 13px !important;
+    border-radius: 9px;
+    font-weight: 800;
+    transition: .2s;
+}
+
+#productsPanel .small-btn:first-child {
+    background: #e5f1ff;
+    color: #1262ad;
+}
+
+#productsPanel .small-btn:first-child:hover {
+    background: #1262ad;
+    color: white;
+}
+
+#productsPanel .small-btn:last-child {
+    background: #ffe8e8;
+    color: #c62828;
+}
+
+#productsPanel .small-btn:last-child:hover {
+    background: #c62828;
+    color: white;
+}
