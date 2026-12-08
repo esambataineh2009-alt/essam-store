@@ -253,55 +253,67 @@ function changeQty(id, delta) {
 
 
 
+  
 function renderCart(){
 
     const rows = Object.entries(cart)
-    .filter(([id, n]) => Number(n) > 0)
-    .map(([id, n]) => {
+        .filter(([id, n]) => Number(n) > 0)
+        .map(([id, n]) => {
 
-        const p = allProducts.find(x => x.id === Number(id));
+            const p = allProducts.find(x => x.id === Number(id));
 
-        return p ? `
-            <div class="cartline">
-                <span>${esc(p.name)} × ${n}</span>
-                <span>
-                    ${money(p.price * n)} د.أ
-                    <button type="button" onclick="changeQty(${id},-1)">−</button>
-                    <button type="button" onclick="changeQty(${id},1)">+</button>
-                </span>
-            </div>
-        ` : '';
+            if (!p) return '';
 
-    }).join('');
+            const discount = Number(p.discount_percent || 0);
+            const final = finalPrice(p);
+
+            return `
+                <div class="cartline">
+
+                    <span>${esc(p.name)} × ${n}</span>
+
+                    <span>
+                        ${discount > 0 ? `
+                            <span style="text-decoration:line-through;color:#888">
+                                ${money(p.price * n)}
+                            </span>
+                        ` : ''}
+
+                        <b style="color:#16a34a">
+                            ${money(final * n)} د.أ
+                        </b>
+
+                        <button type="button" onclick="changeQty(${id},-1)">−</button>
+                        <button type="button" onclick="changeQty(${id},1)">+</button>
+                    </span>
+
+                </div>
+            `;
+        }).join('');
 
     document.getElementById('cart').innerHTML =
         rows || '<p class="muted">السلة فارغة.</p>';
 
-    // حساب المجموع الكلي
     const total = Object.entries(cart).reduce((s, [id, n]) => {
 
         const p = allProducts.find(x => x.id === Number(id));
 
-        return s + (p ? Number(p.price) * Number(n) : 0);
+        return s + (p ? finalPrice(p) * Number(n) : 0);
 
     }, 0);
 
     document.getElementById('total').textContent = money(total);
 
-    // حساب عدد القطع في السلة
     const count = Object.values(cart).reduce((sum, qty) => {
         return sum + Number(qty);
     }, 0);
 
-    // تحديث الرقم على أيقونة السلة الثابتة
     const badge = document.getElementById('floatingCartCount');
 
     if (badge) {
         badge.textContent = String(count);
     }
-
 }
-
 
 
 
