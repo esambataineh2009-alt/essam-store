@@ -183,6 +183,10 @@ async function loadProducts(){
 
 async function saveProductPrice(id){
 
+
+
+alert('زر الحفظ يعمل');
+
     const price = Number(document.getElementById(`price-${id}`).value);
     const discount = Number(document.getElementById(`discount-${id}`).value);
 
