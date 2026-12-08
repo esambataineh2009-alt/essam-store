@@ -140,7 +140,22 @@ alert('✅ تم إضافة السلعة إلى السلة بنجاح 🛒');
 
 
 
+function changeQty(id, delta) {
 
+    id = Number(id);
+
+    if (!cart[id]) return;
+
+    const newQty = Number(cart[id]) + Number(delta);
+
+    if (newQty <= 0) {
+        delete cart[id];
+    } else {
+        cart[id] = newQty;
+    }
+
+    renderCart();
+}
 
 
 
