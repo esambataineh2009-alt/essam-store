@@ -216,7 +216,31 @@ function renderCart(){
 
 
 document.getElementById('search').addEventListener('input',renderProducts);document.getElementById('category').addEventListener('change',renderProducts);
-document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('message');const items=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>({p:allProducts.find(x=>x.id===Number(id)),qty:n})).filter(x=>x.p);if(!items.length){msg.textContent='أضف منتجات إلى السلة أولًا.';return}const f=new FormData(e.target);msg.textContent='جارٍ إرسال الطلب…';const rpcItems=items.map(x=>({product_id:x.p.id,quantity:x.qty}));const {data:orderId,error}=await sb.rpc('submit_store_order',{p_shop_name:f.get('shop_name'),p_customer_name:f.get('customer_name'),p_phone:f.get('phone'),p_address:f.get('address')||'',p_notes:f.get('notes')||'',p_items:rpcItems});if(error){msg.textContent='لم ينجح إرسال الطلب: '+error.message;return}cart={};renderCart();e.target.reset();msg.textContent='تم إرسال طلبك بنجاح! رقم الطلب: '+orderId});
+document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('message');const items=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>({p:allProducts.find(x=>x.id===Number(id)),qty:n})).filter(x=>x.p);if(!items.length){msg.textContent='أضف منتجات إلى السلة أولًا.';return}const f=new FormData(e.target);msg.textContent='جارٍ إرسال الطلب…';const rpcItems=items.map(x=>({product_id:x.p.id,quantity:x.qty}));const {data:orderId,error}=await sb.rpc('submit_store_order',{p_shop_name:f.get('shop_name'),p_customer_name:f.get('customer_name'),p_phone:f.get('phone'),p_address:f.get('address')||'',p_notes:f.get('notes')||'',p_items:rpcItems});if(error){msg.textContent='لم ينجح إرسال الطلب: '+error.message;return}cart={};renderCart();e.target.reset();
+
+
+
+msg.innerHTML = `
+<div style="
+background:#e8f8ee;
+color:#16763b;
+padding:16px;
+border-radius:12px;
+text-align:center;
+font-weight:800;
+font-size:17px;
+margin-top:12px;
+">
+✅ تم إرسال طلبك بنجاح!
+<br>
+<small style="font-size:14px;font-weight:600">
+رقم طلبك: ${orderId}
+<br>
+شكراً لثقتك بنا ❤️
+</small>
+</div>
+`;
+
 
 
 loadProducts();
