@@ -380,7 +380,29 @@ async function changeCategoryImage(id) {
 }
 
 
+async function deleteCategory(id) {
+    if (!confirm('هل تريد حذف هذا التصنيف نهائياً؟')) return;
 
+    const { data, error } = await sb
+        .from('categories')
+        .delete()
+        .eq('id', id)
+        .select('id');
+
+    if (error) {
+        alert('تعذر حذف التصنيف: ' + error.message);
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        alert('لم يتم الحذف. تحقق من صلاحيات Supabase.');
+        return;
+    }
+
+    alert('تم حذف التصنيف بنجاح');
+
+    await loadCategoriesAdmin();
+}
 
 
 
