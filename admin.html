@@ -121,74 +121,69 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
     </section>
 
     <section id="dashboard" hidden>
+
+
+
+
+
+
+
+
 <div id="homePanel">
-      <div class="welcome-box">
+
+    <div class="welcome-box">
         <div>
-          <h1>مرحباً بك في لوحة الإدارة 👋</h1>
-          <p>من هنا يمكنك متابعة الطلبات وإدارة منتجات متجرك بسهولة.</p>
+            <h1>مرحباً بك في لوحة الإدارة 👋</h1>
+            <p>من هنا يمكنك متابعة الطلبات وإدارة منتجات متجرك بسهولة.</p>
         </div>
         <div class="welcome-icon">⚡</div>
         <button id="logout" class="secondary">تسجيل خروج</button>
-      </div>
+    </div>
 
+    <div class="admin-stats">
 
-
-
-
-      <div class="admin-stats">
-        <div class="stat-card">
-          <span>📦</span>
-          <strong>إدارة المنتجات</strong>
-          <small>إضافة وتعديل وإخفاء المنتجات</small>
+        <div class="stat-card" onclick="goToPanel('productsPanel')">
+            <span>📦</span>
+            <strong>إدارة المنتجات</strong>
+            <small>إضافة وتعديل وإخفاء المنتجات</small>
         </div>
 
-
-
-
-
-<div class="stat-card" onclick="goToPanel('productsPanel'); document.getElementById('productPanel').hidden=false;">
-
-
-
-
-
-
-        <div class="stat-card">
-          <span>💰</span>
-          <strong>متابعة المبيعات</strong>
-          <small>مراجعة إجمالي الطلبات</small>
+        <div class="stat-card" onclick="goToPanel('ordersPanel')">
+            <span>🛒</span>
+            <strong>إدارة الطلبات</strong>
+            <small>متابعة طلبات الزبائن</small>
         </div>
-      </div>
 
+        <div class="stat-card" onclick="goToPanel('categoriesPanel')">
+            <span>🗂️</span>
+            <strong>إدارة الأصناف</strong>
+            <small>إضافة وتعديل صور الأصناف</small>
+        </div>
 
+        <div class="stat-card" onclick="goToPanel('ordersPanel')">
+            <span>💰</span>
+            <strong>متابعة المبيعات</strong>
+            <small>مراجعة إجمالي الطلبات</small>
+        </div>
+
+    </div>
 </div>
-<div class="admin-stats">
 
-    <div class="stat-card" onclick="goToPanel('productsPanel')">
-        <span>📦</span>
-        <strong>إدارة المنتجات</strong>
-        <small>إضافة وتعديل وإخفاء المنتجات</small>
-    </div>
 
-    <div class="stat-card" onclick="goToPanel('ordersPanel')">
-        <span>🛒</span>
-        <strong>إدارة الطلبات</strong>
-        <small>متابعة طلبات الزبائن</small>
-    </div>
 
-    <div class="stat-card" onclick="goToPanel('categoriesPanel')">
-        <span>🗂️</span>
-        <strong>إدارة الأصناف</strong>
-        <small>إضافة وتعديل صور الأصناف</small>
-    </div>
 
-    <div class="stat-card" onclick="goToPanel('ordersPanel')">
-        <span>💰</span>
-        <strong>متابعة المبيعات</strong>
-        <small>مراجعة إجمالي الطلبات</small>
-    </div>
 
-</div>
+
+      
+
+
+
+
+
+
+
+
+
 
 
       <section class="panel" id="ordersPanel">
