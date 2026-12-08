@@ -656,3 +656,44 @@
     transform: translateY(-5px);
     box-shadow: 0 8px 20px #082b5c20;
 }
+
+
+/* أيقونة سلة المشتريات الثابتة */
+.floating-cart {
+    position: fixed;
+    bottom: 22px;
+    right: 20px;
+    width: 55px;
+    height: 55px;
+    background: #082b5c;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    font-size: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.25);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floating-cart span {
+    position: absolute;
+    top: -5px;
+    left: -5px;
+    background: #f59e0b;
+    color: #082b5c;
+    min-width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floating-cart:hover {
+    transform: scale(1.08);
+}
