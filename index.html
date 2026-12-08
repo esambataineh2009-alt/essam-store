@@ -194,5 +194,18 @@
 <script src="config.js"></script>
 <script src="store.js"></script>
 
+
+
+<script>
+if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+            .then(() => console.log('تم تشغيل التطبيق بنجاح'))
+            .catch(error => console.error('خطأ:', error));
+    });
+}
+</script>
+
+
 </body>
 </html>
