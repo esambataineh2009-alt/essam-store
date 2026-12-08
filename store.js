@@ -115,19 +115,27 @@ return `<article class="product">${p.image_url?`<img src="${esc(p.image_url)}" a
 
 
 
+
+
 function addToCart(id){
 const p=allProducts.find(x=>x.id===id);
 if(!p)return;
+
 const input=document.getElementById('qty-'+id);
 const qty=Number(input?.value);
+
 if(!Number.isInteger(qty)||qty<1){
 alert('أدخل كمية صحيحة لا تقل عن 1.');
 return;
 }
+
 cart[id]=(cart[id]||0)+qty;
 renderCart();
 input.value='1';
+
+alert('✅ تم إضافة السلعة إلى السلة بنجاح 🛒');
 }
+
 
 
 
