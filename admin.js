@@ -118,7 +118,106 @@ imageInput.addEventListener('change',()=>{const file=imageInput.files?.[0],previ
 document.getElementById('productForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),msg=document.getElementById('productMsg'),file=imageInput.files?.[0];msg.textContent='جارٍ إضافة المنتج…';let imageUrl=f.get('image_url')||null;
 if(file){const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg',path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;const {error:uploadError}=await sb.storage.from('product-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(uploadError){msg.textContent='تعذر رفع الصورة: '+uploadError.message+' (تأكد من إعداد Storage)';return}imageUrl=sb.storage.from('product-images').getPublicUrl(path).data.publicUrl}
 const payload={name:f.get('name'),price:Number(f.get('price')),stock:Number(f.get('stock')||0),category:f.get('category')||null,image_url:imageUrl,description:f.get('description')||null,is_active:true};const {error}=await sb.from('products').insert(payload);msg.textContent=error?'تعذر الإضافة: '+error.message:'تمت إضافة المنتج';if(!error){e.target.reset();document.getElementById('imagePreview').innerHTML='';loadProducts()}});
-async function loadProducts(){const host=document.getElementById('adminProducts');const {data,error}=await sb.from('products').select('*').order('created_at',{ascending:false});if(error){host.textContent='تعذر تحميل المنتجات: '+error.message;return}host.innerHTML=(data||[]).map(p=>`<div class="cartline"><span>${esc(p.name)} — ${money(p.price)} د.أ ${p.is_active?'':'(غير فعال)'}</span><span><button class="small-btn" onclick="toggleProduct(${p.id},${!p.is_active})">${p.is_active?'إخفاء':'إظهار'}</button><button class="small-btn" onclick="deleteProduct(${p.id})">حذف</button></span></div>`).join('')||'لا توجد منتجات.'}
+
+
+
+
+
+async function loadProducts(){
+    const host = document.getElementById('adminProducts');
+
+    const {data,error} = await sb
+        .from('products')
+        .select('*')
+        .order('created_at',{ascending:false});
+
+    if(error){
+        host.textContent = 'تعذر تحميل المنتجات: ' + error.message;
+        return;
+    }
+
+    host.innerHTML = (data || []).map(p => `
+        <div class="cartline" style="display:block;margin-bottom:15px;padding:12px">
+
+            <h3>${esc(p.name)}</h3>
+
+            <label>السعر الأصلي (د.أ)</label>
+            <input type="number"
+                id="price-${p.id}"
+                value="${p.price}"
+                min="0"
+                step="0.01">
+
+            <label>نسبة الخصم (%)</label>
+            <input type="number"
+                id="discount-${p.id}"
+                value="${p.discount_percent || 0}"
+                min="0"
+                max="100"
+                step="1">
+
+            <p id="final-${p.id}">
+                السعر بعد الخصم:
+                ${money(p.price * (1 - (p.discount_percent || 0) / 100))} د.أ
+            </p>
+
+            <button class="small-btn"
+                onclick="saveProductPrice(${p.id})">
+                حفظ السعر والخصم
+            </button>
+
+            <button class="small-btn"
+                onclick="toggleProduct(${p.id},${!p.is_active})">
+                ${p.is_active?'إخفاء':'إظهار'}
+            </button>
+
+            <button class="small-btn"
+                onclick="deleteProduct(${p.id})">
+                حذف
+            </button>
+
+        </div>
+    `).join('') || 'لا توجد منتجات.';
+}
+
+
+async function saveProductPrice(id){
+
+    const price = Number(document.getElementById(`price-${id}`).value);
+    const discount = Number(document.getElementById(`discount-${id}`).value);
+
+    if(!Number.isFinite(price) || price < 0){
+        alert('أدخل سعراً صحيحاً');
+        return;
+    }
+
+    if(!Number.isFinite(discount) || discount < 0 || discount > 100){
+        alert('الخصم يجب أن يكون بين 0 و100');
+        return;
+    }
+
+    const {error} = await sb
+        .from('products')
+        .update({
+            price: price,
+            discount_percent: discount
+        })
+        .eq('id',id);
+
+    if(error){
+        alert('تعذر حفظ السعر والخصم: ' + error.message);
+        return;
+    }
+
+    alert('تم حفظ السعر والخصم بنجاح ❤️');
+
+    await loadProducts();
+}
+
+
+
+
+
 async function toggleProduct(id,is_active){const {error}=await sb.from('products').update({is_active}).eq('id',id);if(error)alert(error.message);else loadProducts()}
 async function deleteProduct(id) {
   if (!confirm('هل أنت متأكد من حذف هذا المنتج نهائياً؟')) return;
@@ -182,6 +281,8 @@ categoryImageInput.addEventListener('change', () => {
     preview.innerHTML = `<img src="${URL.createObjectURL(file)}"
         style="max-width:180px;max-height:150px;object-fit:contain;border-radius:10px">`;
 });
+
+
 
 
 
