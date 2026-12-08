@@ -241,10 +241,15 @@ margin-top:12px;
 </div>
 `;
 
+
+
 setTimeout(() => {
     msg.innerHTML = '';
 }, 5000);
 
+}); // إغلاق حدث إرسال الطلب
+
+// تحميل البيانات عند فتح الموقع
 loadProducts();
 loadCategories();
 renderCart();
