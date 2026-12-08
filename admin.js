@@ -402,7 +402,16 @@ async function deleteCategory(id) {
     await loadCategoriesAdmin();
 }
 
+function goToPanel(panelId) {
+    document.getElementById('homePanel').hidden = true;
 
+    document.getElementById('ordersPanel').hidden = true;
+    document.getElementById('productPanel').hidden = true;
+    document.getElementById('productsPanel').hidden = true;
+    document.getElementById('categoriesPanel').hidden = true;
+
+    document.getElementById(panelId).hidden = false;
+}
 
         
         
