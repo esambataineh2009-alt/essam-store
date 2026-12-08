@@ -386,5 +386,4 @@ async function changeCategoryImage(id) {
 
         
         
-    }
-}
+    
