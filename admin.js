@@ -379,28 +379,12 @@ async function changeCategoryImage(id) {
     input.click();
 }
 
-async function deleteCategory(id) {
-    if (!confirm('هل تريد حذف هذا الصنف؟')) return;
 
-    const { error } = await sb.from('categories').delete().eq('id', id);
 
-    if (error) {
-        alert('تعذر حذف الصنف: ' + error.message);
-        return;
-    }
 
-    alert('تم حذف الصنف');
-    await loadCategoriesAdmin();
-}
-checkSession();
 
-function goToPanel(id) {
-    const panel = document.getElementById(id);
 
-    if (panel) {
-        panel.scrollIntoView({
-            behavior: 'smooth',
-            block: 'start'
-        });
+        
+        
     }
 }
