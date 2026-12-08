@@ -402,17 +402,33 @@ async function deleteCategory(id) {
     await loadCategoriesAdmin();
 }
 
-function goToPanel(panelId) {
-    document.getElementById('homePanel').hidden = true;
 
-    document.getElementById('ordersPanel').hidden = true;
-    document.getElementById('productPanel').hidden = true;
-    document.getElementById('productsPanel').hidden = true;
-    document.getElementById('categoriesPanel').hidden = true;
 
-    document.getElementById(panelId).hidden = false;
+
+
+
+    
+        function goToPanel(panelId) {
+    const ids = [
+        'homePanel',
+        'ordersPanel',
+        'productPanel',
+        'productsPanel',
+        'categoriesPanel'
+    ];
+
+    ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.hidden = true;
+    });
+
+    if (panelId === 'productsPanel') {
+        document.getElementById('productPanel').hidden = false;
+        document.getElementById('productsPanel').hidden = false;
+    } else {
+        const el = document.getElementById(panelId);
+        if (el) el.hidden = false;
+    }
 }
-
-        
         
     
