@@ -110,6 +110,8 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
   <div class="admin-main">
 
     <section id="loginPanel" class="panel">
+
+
       <h1>🔐 تسجيل دخول المدير</h1>
       <p>أهلاً بك في لوحة إدارة توزيعات عصام البطاينه</p>
       <form id="loginForm">
@@ -119,6 +121,10 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
         <p id="loginMsg"></p>
       </form>
     </section>
+
+
+
+
 
     <section id="dashboard" hidden>
 
@@ -187,7 +193,9 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 
 <section class="panel" id="ordersPanel" hidden>
 
-
+<button type="button" class="secondary" onclick="goToPanel('homePanel')">
+    🏠 رجوع للرئيسية
+</button>
         <div class="admin-head">
           <h2>📋 أحدث الطلبات</h2>
           <button id="refresh" class="secondary">🔄 تحديث الطلبات</button>
@@ -197,7 +205,9 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 
      <section class="panel" id="productPanel" hidden>
 
-
+<button type="button" class="secondary" onclick="goToPanel('homePanel')">
+    🏠 رجوع للرئيسية
+</button>
 
         <h2>➕ إضافة منتج جديد</h2>
         <form id="productForm" class="product-form">
@@ -230,7 +240,9 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 
       <section class="panel" id="productsPanel" hidden>
 
-
+<button type="button" class="secondary" onclick="goToPanel('homePanel')">
+    🏠 رجوع للرئيسية
+</button>
 
         <h2>📦 المنتجات الحالية</h2>
         <div id="adminProducts"></div>
@@ -238,6 +250,9 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 
 <section class="panel" id="categoriesPanel" hidden>
 
+<button type="button" class="secondary" onclick="goToPanel('homePanel')">
+    🏠 رجوع للرئيسية
+</button>
     <h2>🗂️ إدارة الأصناف</h2>
 
     <form id="categoryForm" class="product-form">
