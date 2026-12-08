@@ -241,7 +241,9 @@ margin-top:12px;
 </div>
 `;
 
-
+setTimeout(() => {
+    msg.innerHTML = '';
+}, 5000);
 
 loadProducts();
 loadCategories();
