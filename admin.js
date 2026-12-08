@@ -10,9 +10,7 @@ const loginPanel=document.getElementById('loginPanel'),dash=document.getElementB
 async function checkSession(){
     const {data:{session}} = await sb.auth.getSession();
 
-    console.log('ADMIN EMAIL:', session?.user?.email);
-
-    
+    alert(session?.user?.email || 'لا يوجد إيميل داخل الجلسة');
 
     if(session){
         loginPanel.hidden=true;
