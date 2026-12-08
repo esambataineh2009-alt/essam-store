@@ -10,7 +10,7 @@ const loginPanel=document.getElementById('loginPanel'),dash=document.getElementB
 async function checkSession(){
     const {data:{session}} = await sb.auth.getSession();
 
-    console.log('ADMIN SESSION:', session);
+    console.log('ADMIN EMAIL:', session?.user?.email);
 
     
 
