@@ -1,6 +1,19 @@
 const sb = window.supabase.createClient(STORE_CONFIG.SUPABASE_URL, STORE_CONFIG.SUPABASE_PUBLISHABLE_KEY);
 let allProducts=[], cart={};
 const money=n=>Number(n||0).toFixed(2);
+
+
+
+
+function finalPrice(p){
+    const price = Number(p.price || 0);
+    const discount = Number(p.discount_percent || 0);
+
+    return price * (1 - discount / 100);
+}
+
+
+
 async function loadProducts(){
  const {data,error}=await sb.from('products').select('*').eq('is_active',true).order('name');
  const host=document.getElementById('products');
