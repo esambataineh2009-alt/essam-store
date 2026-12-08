@@ -114,14 +114,94 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 
 
 
-function renderProducts(){
-const q=document.getElementById('search').value.toLowerCase(),cat=document.getElementById('category').value;
-const list=allProducts.filter(p=>(p.name+' '+(p.description||'')).toLowerCase().includes(q)&&(!cat||p.category===cat));
-document.getElementById('products').innerHTML=list.length?list.map(p=>{
-return `<article class="product">${p.image_url?`<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`:''}<h3>${esc(p.name)}</h3><p class="muted">${esc(p.description||p.category||'')}</p><div class="price">${money(p.price)} د.أ</div><label class="quantity-label" for="qty-${p.id}">الكمية المطلوبة</label><input class="quantity-input" id="qty-${p.id}" type="number" min="1" step="1" value="1"><button onclick="addToCart(${p.id})">أضف للسلة</button></article>`
-}).join(''):'<p>لا توجد منتجات مطابقة. المدير يستطيع إضافة المنتجات من لوحة الإدارة.</p>'
-}
 
+function renderProducts(){
+
+    const q = document.getElementById('search').value.toLowerCase();
+    const cat = document.getElementById('category').value;
+
+    const list = allProducts.filter(p =>
+        (p.name + ' ' + (p.description || '')).toLowerCase().includes(q)
+        && (!cat || p.category === cat)
+    );
+
+    document.getElementById('products').innerHTML = list.length
+        ? list.map(p => {
+
+            const discount = Number(p.discount_percent || 0);
+            const final = finalPrice(p);
+
+            return `
+            <article class="product">
+
+                ${p.image_url
+                    ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
+                    : ''
+                }
+
+                <h3>${esc(p.name)}</h3>
+
+                <p class="muted">
+                    ${esc(p.description || p.category || '')}
+                </p>
+
+                <div class="price">
+
+                    ${discount > 0 ? `
+                        <span style="
+                            text-decoration:line-through;
+                            color:#888;
+                            font-size:14px;
+                        ">
+                            ${money(p.price)} د.أ
+                        </span>
+
+                        <span style="
+                            background:#dc2626;
+                            color:white;
+                            padding:4px 8px;
+                            border-radius:6px;
+                            font-size:13px;
+                            margin:5px;
+                        ">
+                            خصم ${discount}%
+                        </span>
+
+                        <div style="
+                            color:#16a34a;
+                            font-size:22px;
+                            font-weight:bold;
+                        ">
+                            ${money(final)} د.أ
+                        </div>
+                    ` : `
+                        ${money(p.price)} د.أ
+                    `}
+
+                </div>
+
+                <label class="quantity-label" for="qty-${p.id}">
+                    الكمية المطلوبة
+                </label>
+
+                <input
+                    class="quantity-input"
+                    id="qty-${p.id}"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                >
+
+                <button onclick="addToCart(${p.id})">
+                    أضف للسلة
+                </button>
+
+            </article>
+            `;
+        }).join('')
+        : '<p>لا توجد منتجات مطابقة.</p>';
+}
 
 
 
