@@ -873,7 +873,16 @@ async function loadCustomerOrders() {
 <strong>المجموع: ${money(order.total)} د.أ</strong>
 
 ${['new', 'pending'].includes(order.status) ? `
-    <button onclick="editCustomerOrder(${order.id})">
+
+
+
+
+
+    <button type="button" onclick="editCustomerOrder(${order.id})">
+
+
+
+
         ✏️ تعديل الطلب
     </button>
 ` : ''}
@@ -929,6 +938,11 @@ async function editCustomerOrder(orderId) {
                         >
                         <button type="button"
                             onclick="this.parentElement.remove()">
+
+
+
+
+
                             حذف
                         </button>
                     </div>
