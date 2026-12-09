@@ -851,7 +851,13 @@ async function loadCustomerOrders() {
     };
 
     container.innerHTML = orders.map(order => `
-        <div class="customer-order">
+
+
+
+        <div class="customer-order" id="customer-order-${order.id}">
+
+
+
             <h4>طلب رقم #${order.id}</h4>
             <p>التاريخ: ${new Date(order.created_at).toLocaleDateString('ar-JO')}</p>
             <p>المحل: ${order.shop_name || ''}</p>
