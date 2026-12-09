@@ -697,3 +697,113 @@
 .floating-cart:hover {
     transform: scale(1.08);
 }
+
+
+
+/* ===== تنسيق صفحة حسابي ===== */
+
+.account-section {
+    margin: 50px 0;
+    padding: 30px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(8, 43, 92, 0.06);
+}
+
+.account-box {
+    max-width: 500px;
+    margin: 25px auto 0;
+    padding: 25px;
+    background: var(--paper);
+    border-radius: 16px;
+    border: 1px solid var(--line);
+}
+
+.account-box h3 {
+    color: var(--navy);
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.account-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.account-box input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 15px;
+    background: #fff;
+    outline: none;
+}
+
+.account-box input:focus {
+    border-color: var(--navy2);
+    box-shadow: 0 0 0 3px rgba(13, 59, 120, 0.08);
+}
+
+.account-box button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: var(--navy);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.account-box button:hover {
+    background: var(--navy2);
+    transform: translateY(-1px);
+}
+
+.account-box p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+#accountMessage {
+    text-align: center;
+    font-weight: 700;
+    margin-top: 18px;
+    overflow-wrap: anywhere;
+}
+
+#accountProfile {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+}
+
+#accountProfile p {
+    padding: 10px;
+    background: var(--paper);
+    border-radius: 8px;
+    color: var(--ink);
+}
+
+@media (max-width: 600px) {
+    .account-section {
+        padding: 18px;
+        margin: 30px 0;
+    }
+
+    .account-box {
+        padding: 18px;
+    }
+}
+
+
