@@ -822,7 +822,13 @@ async function loadCustomerOrders() {
 
     const { data: orders, error } = await sb
         .from('orders')
-        .select('id, shop_name, total, status, created_at, order_items(product_name, quantity, price, subtotal)')
+
+
+
+       .select('id, shop_name, total, status, created_at, order_items(product_id, product_name, quantity, price, subtotal)')
+
+
+
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
