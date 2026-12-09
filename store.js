@@ -515,14 +515,31 @@ async function downloadInvoice(orderId, customer, items) {
 
         <h2 style="text-align:center;margin:25px">فاتورة طلب</h2>
 
-        <div style="background:#eef3ff;padding:18px;line-height:2">
-            رقم الطلب: ${esc(orderId)}<br>
-            التاريخ: ${new Date().toLocaleDateString('ar-JO')}<br>
-            اسم المحل: ${esc(customer.shop_name)}<br>
-            اسم المسؤول: ${esc(customer.customer_name)}<br>
-            الهاتف: ${esc(customer.phone)}<br>
-            العنوان: ${esc(customer.address || 'غير محدد')}
-        </div>
+        <div
+
+
+
+ <div style="
+    background:#eef3ff;
+    padding:22px;
+    border-radius:12px;
+    line-height:2.2;
+    border-right:6px solid #ffcc00;
+    margin-top:20px;
+">
+    <h3 style="color:#082b5c;margin-top:0">📋 بيانات الطلب</h3>
+
+    <b>رقم الطلب:</b> ${esc(orderId)}<br>
+    <b>تاريخ الطلب:</b> ${new Date().toLocaleDateString('ar-JO')}<br>
+    <b>اسم المحل:</b> ${esc(customer.shop_name)}<br>
+    <b>اسم المسؤول:</b> ${esc(customer.customer_name)}<br>
+    <b>رقم الهاتف:</b> ${esc(customer.phone)}<br>
+    <b>العنوان:</b> ${esc(customer.address || 'غير محدد')}
+</div>
+
+
+
+
 
         <table style="width:100%;border-collapse:collapse;margin-top:25px;text-align:center">
             <thead>
