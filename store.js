@@ -738,7 +738,7 @@ document.getElementById('customerSignupForm').addEventListener('submit', async e
 document.getElementById('customerLoginForm').addEventListener('submit', async e => {
 
 
-alert('تم الضغط على تسجيل الدخول');
+
 
 
     e.preventDefault();
