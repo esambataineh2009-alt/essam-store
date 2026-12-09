@@ -968,6 +968,101 @@ async function editCustomerOrder(orderId) {
 }
 
 
+
+function addProductToEdit(orderId) {
+    const select = document.getElementById('add-product-' + orderId);
+    const qtyInput = document.getElementById('add-qty-' + orderId);
+
+    const productId = Number(select.value);
+    const qty = Number(qtyInput.value);
+
+    if (!productId || !Number.isInteger(qty) || qty < 1) {
+        alert('اختر منتجاً وأدخل كمية صحيحة.');
+        return;
+    }
+
+    const product = allProducts.find(p => p.id === productId);
+
+    if (!product) {
+        alert('المنتج غير متوفر.');
+        return;
+    }
+
+    const host = document.getElementById('edit-items-' + orderId);
+
+    const existing = host.querySelector(
+        `[data-product-id="${productId}"]`
+    );
+
+    if (existing) {
+        existing.value = Number(existing.value) + qty;
+    } else {
+        host.insertAdjacentHTML('beforeend', `
+            <div class="edit-order-row" style="margin:10px 0">
+                <span>${esc(product.name)}</span>
+                <input
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="${qty}"
+                    data-product-id="${productId}"
+                    class="edit-order-qty"
+                >
+                <button type="button"
+                    onclick="this.parentElement.remove()">
+                    حذف
+                </button>
+            </div>
+        `);
+    }
+
+    select.value = '';
+    qtyInput.value = '1';
+}
+
+
+async function saveCustomerOrder(orderId) {
+    const host = document.getElementById('edit-items-' + orderId);
+
+    const inputs = host.querySelectorAll('.edit-order-qty');
+
+    const items = [];
+
+    for (const input of inputs) {
+        const quantity = Number(input.value);
+        const productId = Number(input.dataset.productId);
+
+        if (!Number.isInteger(quantity) || quantity < 1) {
+            alert('تأكد من صحة الكميات.');
+            return;
+        }
+
+        items.push({
+            product_id: productId,
+            quantity: quantity
+        });
+    }
+
+    if (!items.length) {
+        alert('يجب أن يحتوي الطلب على منتج واحد على الأقل.');
+        return;
+    }
+
+    const { error } = await sb.rpc('update_store_order_items', {
+        p_order_id: orderId,
+        p_items: items
+    });
+
+    if (error) {
+        alert('تعذر حفظ التعديلات: ' + error.message);
+        return;
+    }
+
+    alert('✅ تم تعديل الطلب بنجاح!');
+    await loadCustomerOrders();
+}
+
+
 document.getElementById('updateProfileForm').addEventListener('submit', async e => {
     e.preventDefault();
 
