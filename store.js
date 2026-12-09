@@ -501,6 +501,10 @@ async function downloadInvoice(orderId, customer, items) {
 
     document.body.appendChild(invoice);
 
+await new Promise(resolve => setTimeout(resolve, 1000));
+
+
+
     try {
         await html2pdf().set({
             margin: 8,
