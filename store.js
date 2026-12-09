@@ -541,16 +541,84 @@ async function downloadInvoice(orderId, customer, items) {
 
 
 
-        <table style="width:100%;border-collapse:collapse;margin-top:25px;text-align:center">
+        
+<table style="
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    margin-top:25px;
+    text-align:center;
+    font-size:15px;
+    overflow:hidden;
+    border-radius:10px;
+">
+    <thead>
+        <tr style="background:#082b5c;color:white">
+            <th style="padding:14px 8px">المنتج</th>
+            <th style="padding:14px 5px">الكمية</th>
+            <th style="padding:14px 5px">السعر الأصلي</th>
+            <th style="padding:14px 5px">الخصم</th>
+            <th style="padding:14px 5px">بعد الخصم</th>
+            <th style="padding:14px 5px">الإجمالي</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        ${items.map((x, i) => `
+            <tr style="
+                background:${i % 2 === 0 ? '#f1f5fb' : '#ffffff'};
+                color:#10264a;
+            ">
+                <td style="padding:14px 7px;border-bottom:1px solid #dce4ef;font-weight:bold">
+                    ${esc(x.p.name)}
+                </td>
+
+                <td style="padding:14px 5px;border-bottom:1px solid #dce4ef">
+                    ${x.qty}
+                </td>
+
+                <td style="padding:14px 5px;border-bottom:1px solid #dce4ef">
+                    ${money(x.p.price)}
+                </td>
+
+                <td style="padding:14px 5px;border-bottom:1px solid #dce4ef;color:#dc2626">
+                    ${Number(x.p.discount_percent || 0)}%
+                </td>
+
+                <td style="padding:14px 5px;border-bottom:1px solid #dce4ef;color:#16833b;font-weight:bold">
+                    ${money(finalPrice(x.p))}
+                </td>
+
+                <td style="padding:14px 5px;border-bottom:1px solid #dce4ef;color:#082b5c;font-weight:bold">
+                    ${money(finalPrice(x.p) * x.qty)} د.أ
+                </td>
+            </tr>
+        `).join('')}
+    </tbody>
+</table>
+
+
+
+
+
             <thead>
-                <tr style="background:#082b5c;color:white">
+                <tr
+
+
+ style="background:#082b5c;color:white">
                     <th style="padding:12px">المنتج</th>
                     <th>الكمية</th>
                     <th>السعر</th>
                     <th>الخصم</th>
                     <th>الإجمالي</th>
                 </tr>
+
+
+
+
             </thead>
+
+
             <tbody>
                 ${items.map(x => `
                     <tr>
