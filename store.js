@@ -94,7 +94,75 @@ function renderCategories() {
 
 
 
+function selectOffers() {
+    document.getElementById('categoriesPage').hidden = true;
+    document.getElementById('categoryProductsPage').hidden = false;
 
+    document.getElementById('category').value = '';
+
+    document.getElementById('selectedCategoryTitle').textContent = '🔥 العروض والخصومات';
+
+    const q = document.getElementById('search').value.toLowerCase();
+
+    const offers = allProducts.filter(p =>
+        Number(p.discount_percent || 0) > 0 &&
+        (p.name + ' ' + (p.description || '')).toLowerCase().includes(q)
+    );
+
+    document.getElementById('products').innerHTML = offers.length
+        ? offers.map(p => {
+            const discount = Number(p.discount_percent || 0);
+            const final = finalPrice(p);
+
+            return `
+                <article class="product">
+                    ${p.image_url
+                        ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
+                        : ''
+                    }
+
+                    <span style="background:#dc2626;color:white;padding:5px 10px;border-radius:8px">
+                        🔥 خصم ${discount}%
+                    </span>
+
+                    <h3>${esc(p.name)}</h3>
+
+                    <p class="muted">${esc(p.description || p.category || '')}</p>
+
+                    <div class="price">
+                        <span style="text-decoration:line-through;color:#888">
+                            ${money(p.price)} د.أ
+                        </span>
+
+                        <div style="color:#16a34a;font-size:22px;font-weight:bold">
+                            ${money(final)} د.أ
+                        </div>
+                    </div>
+
+                    <label class="quantity-label" for="qty-${p.id}">
+                        الكمية المطلوبة
+                    </label>
+
+                    <input class="quantity-input"
+                           id="qty-${p.id}"
+                           type="number"
+                           min="1"
+                           step="1"
+                           value="1">
+
+                    <button onclick="addToCart(${p.id})">
+                        أضف للسلة 🛒
+                    </button>
+                </article>
+            `;
+        }).join('')
+        : '<p>لا توجد عروض حالياً.</p>';
+
+    document.getElementById('categoryProductsPage').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
 
 
 
