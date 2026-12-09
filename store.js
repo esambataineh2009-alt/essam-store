@@ -1,4 +1,8 @@
 const sb = window.supabase.createClient(STORE_CONFIG.SUPABASE_URL, STORE_CONFIG.SUPABASE_PUBLISHABLE_KEY);
+
+
+alert('ملف المتجر يعمل');
+
 let allProducts=[], cart={};
 const money=n=>Number(n||0).toFixed(2);
 
