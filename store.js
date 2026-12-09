@@ -720,21 +720,13 @@ document.getElementById('customerSignupForm').addEventListener('submit', async e
         return;
     }
 
-    if (data.user) {
-        const { error: profileError } = await sb
-            .from('customer_profiles')
-            .upsert({
-                id: data.user.id,
-                full_name: name,
-                phone: phone
-            });
 
-        if (profileError) {
-            accountMessage.textContent =
-                'تم إنشاء الحساب، لكن تعذر حفظ البيانات: ' + profileError.message;
-            return;
-        }
-    }
+
+
+
+
+
+
 
     accountMessage.textContent =
         'تم إنشاء الحساب! افحص بريدك الإلكتروني لتأكيد الحساب إذا طُلب منك ذلك.';
