@@ -798,7 +798,31 @@ document.getElementById('customerLoginForm').addEventListener('submit', async e 
 
 
 
+document.getElementById('updateProfileForm').addEventListener('submit', async e => {
+    e.preventDefault();
 
+    const name = document.getElementById('profileNameInput').value.trim();
+    const phone = document.getElementById('profilePhoneInput').value.trim();
+
+    accountMessage.textContent = 'جارٍ حفظ التعديلات...';
+
+    const { data: { user } } = await sb.auth.getUser();
+
+    const { error } = await sb
+        .from('customer_profiles')
+        .update({
+            full_name: name,
+            phone: phone
+        })
+        .eq('id', user.id);
+
+    if (error) {
+        accountMessage.textContent = 'تعذر حفظ التعديلات: ' + error.message;
+        return;
+    }
+
+    accountMessage.textContent = '✅ تم تحديث بياناتك بنجاح!';
+});
 
 
 
