@@ -860,7 +860,19 @@ async function loadCustomerOrders() {
             ${(order.order_items || []).map(item => `
                 <p>${item.product_name} × ${item.quantity} — ${money(item.subtotal)} د.أ</p>
             `).join('')}
-            <strong>المجموع: ${money(order.total)} د.أ</strong>
+
+
+
+        
+<strong>المجموع: ${money(order.total)} د.أ</strong>
+
+${['new', 'pending'].includes(order.status) ? `
+    <button onclick="editCustomerOrder(${order.id})">
+        ✏️ تعديل الطلب
+    </button>
+` : ''}
+
+
         </div>
     `).join('');
 }
