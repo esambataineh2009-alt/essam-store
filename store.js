@@ -417,6 +417,107 @@ function renderCart(){
 
 
 
+async function downloadInvoice(orderId, customer, items) {
+    if (!window.html2pdf) {
+        alert('تعذر تحميل أداة إنشاء الفاتورة. يرجى المحاولة مرة أخرى.');
+        return;
+    }
+
+    const subtotal = items.reduce(
+        (sum, x) => sum + Number(x.p.price || 0) * x.qty, 0
+    );
+
+    const total = items.reduce(
+        (sum, x) => sum + finalPrice(x.p) * x.qty, 0
+    );
+
+    const discountTotal = subtotal - total;
+
+    const invoice = document.createElement('div');
+
+    invoice.dir = 'rtl';
+    invoice.style.cssText = `
+        width: 750px;
+        padding: 30px;
+        background: white;
+        color: #10264a;
+        font-family: Cairo, sans-serif;
+        box-sizing: border-box;
+    `;
+
+    invoice.innerHTML = `
+        <div style="background:#082b5c;color:white;padding:25px;border-radius:12px;text-align:center">
+            <h1 style="margin:0">⚡ توزيعات عصام البطاينه</h1>
+            <h3 style="color:#ffd21c;margin:8px 0">للأدوات الكهربائية والإنارة</h3>
+            <p>جودة مضمونة .. وأسعار منافسة</p>
+        </div>
+
+        <h2 style="text-align:center;margin:25px">فاتورة طلب</h2>
+
+        <div style="background:#eef3ff;padding:18px;border-radius:10px;line-height:2">
+            <b>رقم الطلب:</b> ${esc(orderId)}<br>
+            <b>تاريخ الطلب:</b> ${new Date().toLocaleDateString('ar-JO')}<br>
+            <b>اسم المحل:</b> ${esc(customer.shop_name)}<br>
+            <b>اسم المسؤول:</b> ${esc(customer.customer_name)}<br>
+            <b>رقم الهاتف:</b> ${esc(customer.phone)}<br>
+            <b>العنوان:</b> ${esc(customer.address || 'غير محدد')}
+        </div>
+
+        <table style="width:100%;border-collapse:collapse;margin-top:25px;text-align:center">
+            <thead>
+                <tr style="background:#082b5c;color:white">
+                    <th style="padding:12px">المنتج</th>
+                    <th>الكمية</th>
+                    <th>السعر الأصلي</th>
+                    <th>الخصم</th>
+                    <th>السعر بعد الخصم</th>
+                </tr>
+            </thead>
+            <tbody>
+                ${items.map(x => `
+                    <tr>
+                        <td style="padding:12px;border:1px solid #ddd">${esc(x.p.name)}</td>
+                        <td style="border:1px solid #ddd">${x.qty}</td>
+                        <td style="border:1px solid #ddd">${money(x.p.price)} د.أ</td>
+                        <td style="border:1px solid #ddd">${Number(x.p.discount_percent || 0)}%</td>
+                        <td style="border:1px solid #ddd">${money(finalPrice(x.p) * x.qty)} د.أ</td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
+
+        <div style="margin-top:25px;background:#eef3ff;padding:20px;border-radius:10px;line-height:2">
+            المجموع قبل الخصم: ${money(subtotal)} د.أ<br>
+            قيمة الخصم: ${money(discountTotal)} د.أ
+            <h2 style="color:#16833b;margin-bottom:0">
+                المجموع النهائي: ${money(total)} د.أ
+            </h2>
+        </div>
+
+        <h2 style="text-align:center;color:#082b5c;margin-top:30px">
+            شكراً لثقتكم بنا ❤️
+        </h2>
+    `;
+
+    document.body.appendChild(invoice);
+
+    try {
+        await html2pdf().set({
+            margin: 8,
+            filename: `invoice-${orderId}.pdf`,
+            image: { type: 'jpeg', quality: 0.98 },
+            html2canvas: { scale: 2, useCORS: true },
+            jsPDF: {
+                unit: 'mm',
+                format: 'a4',
+                orientation: 'portrait'
+            }
+        }).from(invoice).save();
+    } finally {
+        invoice.remove();
+    }
+}
+
 
 
 document.getElementById('search').addEventListener('input',renderProducts);document.getElementById('category').addEventListener('change',renderProducts);
