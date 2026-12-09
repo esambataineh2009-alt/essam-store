@@ -505,16 +505,13 @@ async function downloadInvoice(orderId, customer, items) {
 
 
 
-            <h1>⚡ توزيعات عصام البطاينه</h1>
-            <h3 style="color:#ffd21c">للأدوات الكهربائية والإنارة</h3>
-
-<p style="font-size:20px;font-weight:bold">
-    📞 0781399164
-</p>
+            
 
 
-            <p>جودة مضمونة .. وأسعار منافسة</p>
-        </div>
+
+
+
+
 
         <h2 style="text-align:center;margin:25px">فاتورة طلب</h2>
 
