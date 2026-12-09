@@ -463,44 +463,13 @@ async function downloadInvoice(orderId, customer, items) {
         box-sizing:border-box;
     `;
 
-    invoice.innerHTML = `
 
 
-        <div style="
-    background:linear-gradient(135deg,#061b45,#0b3978);
-    color:white;
-    padding:25px 15px;
-    border-radius:15px;
-    text-align:center;
-    border-bottom:6px solid #ffcc00;
-">
-    <div style="font-size:55px;margin-bottom:8px">💡⚡</div>
 
-    <h1 style="margin:0;font-size:30px;color:white">
-        توزيعات عصام البطاينه
-    </h1>
 
-    <h3 style="color:#ffcc00;margin:12px 0">
-        للأدوات الكهربائية والإنارة
-    </h3>
-
-    <div style="
-        background:#ffcc00;
-        color:#082b5c;
-        padding:10px;
-        border-radius:30px;
-        font-size:23px;
-        font-weight:bold;
-        display:inline-block;
-    ">
-        📞 0781399164
-    </div>
-
-    <p style="margin-bottom:0">
-        جودة مضمونة • أسعار منافسة
-    </p>
-</div>
-
+     
+    
+   
 
 
 
@@ -511,137 +480,73 @@ async function downloadInvoice(orderId, customer, items) {
 
 
 
-
-
-        <h2 style="text-align:center;margin:25px">فاتورة طلب</h2>
-
-        <div
-
-
-
- <div style="
-    background:#eef3ff;
-    padding:22px;
-    border-radius:12px;
-    line-height:2.2;
-    border-right:6px solid #ffcc00;
-    margin-top:20px;
-">
-    <h3 style="color:#082b5c;margin-top:0">📋 بيانات الطلب</h3>
-
-    <b>رقم الطلب:</b> ${esc(orderId)}<br>
-    <b>تاريخ الطلب:</b> ${new Date().toLocaleDateString('ar-JO')}<br>
-    <b>اسم المحل:</b> ${esc(customer.shop_name)}<br>
-    <b>اسم المسؤول:</b> ${esc(customer.customer_name)}<br>
-    <b>رقم الهاتف:</b> ${esc(customer.phone)}<br>
-    <b>العنوان:</b> ${esc(customer.address || 'غير محدد')}
-</div>
-
-
-
-
-
-        
-<table style="
-    width:100%;
-    border-collapse:separate;
-    border-spacing:0;
-    margin-top:25px;
-    text-align:center;
-    font-size:15px;
-    overflow:hidden;
-    border-radius:10px;
-">
-    <thead>
-        <tr style="background:#082b5c;color:white">
-            <th style="padding:14px 8px">المنتج</th>
-            <th style="padding:14px 5px">الكمية</th>
-            <th style="padding:14px 5px">السعر الأصلي</th>
-            <th style="padding:14px 5px">الخصم</th>
-            <th style="padding:14px 5px">بعد الخصم</th>
-            <th style="padding:14px 5px">الإجمالي</th>
-        </tr>
-    </thead>
-
-    <tbody>
-        ${items.map((x, i) => `
-            <tr style="
-                background:${i % 2 === 0 ? '#f1f5fb' : '#ffffff'};
-                color:#10264a;
-            ">
-                <td style="padding:14px 7px;border-bottom:1px solid #dce4ef;font-weight:bold">
-                    ${esc(x.p.name)}
-                </td>
-
-                <td style="padding:14px 5px;border-bottom:1px solid #dce4ef">
-                    ${x.qty}
-                </td>
-
-                <td style="padding:14px 5px;border-bottom:1px solid #dce4ef">
-                    ${money(x.p.price)}
-                </td>
-
-                <td style="padding:14px 5px;border-bottom:1px solid #dce4ef;color:#dc2626">
-                    ${Number(x.p.discount_percent || 0)}%
-                </td>
-
-                <td style="padding:14px 5px;border-bottom:1px solid #dce4ef;color:#16833b;font-weight:bold">
-                    ${money(finalPrice(x.p))}
-                </td>
-
-                <td style="padding:14px 5px;border-bottom:1px solid #dce4ef;color:#082b5c;font-weight:bold">
-                    ${money(finalPrice(x.p) * x.qty)} د.أ
-                </td>
-            </tr>
-        `).join('')}
-    </tbody>
-</table>
-
-
-
-
-
-            <thead>
-                <tr
-
-
- style="background:#082b5c;color:white">
-                    <th style="padding:12px">المنتج</th>
-                    <th>الكمية</th>
-                    <th>السعر</th>
-                    <th>الخصم</th>
-                    <th>الإجمالي</th>
-                </tr>
-
-
-
-
-            </thead>
-
-
-            <tbody>
-                ${items.map(x => `
-                    <tr>
-                        <td style="padding:12px;border:1px solid #ddd">${esc(x.p.name)}</td>
-                        <td style="border:1px solid #ddd">${x.qty}</td>
-                        <td style="border:1px solid #ddd">${money(x.p.price)}</td>
-                        <td style="border:1px solid #ddd">${Number(x.p.discount_percent || 0)}%</td>
-                        <td style="border:1px solid #ddd">${money(finalPrice(x.p) * x.qty)} د.أ</td>
-                    </tr>
-                `).join('')}
-            </tbody>
-        </table>
-
-        <div style="margin-top:25px;background:#eef3ff;padding:20px;line-height:2">
-            المجموع قبل الخصم: ${money(subtotal)} د.أ<br>
-            قيمة الخصم: ${money(discount)} د.أ
-            <h2 style="color:#16833b">المجموع النهائي: ${money(total)} د.أ</h2>
+invoice.innerHTML = `
+    <div style="background:linear-gradient(135deg,#061b45,#0b3978);color:white;padding:25px 15px;border-radius:15px;text-align:center;border-bottom:6px solid #ffcc00">
+        <div style="font-size:55px">💡⚡</div>
+        <h1 style="margin:0;font-size:30px">توزيعات عصام البطاينه</h1>
+        <h3 style="color:#ffcc00">للأدوات الكهربائية والإنارة</h3>
+        <div style="background:#ffcc00;color:#082b5c;padding:10px;border-radius:30px;font-size:23px;font-weight:bold;display:inline-block">
+            📞 0781399164
         </div>
+        <p>جودة مضمونة • أسعار منافسة</p>
+    </div>
 
-        <h2 style="text-align:center;color:#082b5c;margin-top:30px">
-            شكراً لثقتكم بنا ❤️
-        </h2>
-    `;
+    <h2 style="text-align:center;margin:25px">🧾 فاتورة طلب</h2>
+
+    <div style="background:#eef3ff;padding:22px;border-radius:12px;line-height:2.2;border-right:6px solid #ffcc00;margin-top:20px">
+        <h3 style="color:#082b5c;margin-top:0">📋 بيانات الطلب</h3>
+        <b>رقم الطلب:</b> ${esc(orderId)}<br>
+        <b>تاريخ الطلب:</b> ${new Date().toLocaleDateString('ar-JO')}<br>
+        <b>اسم المحل:</b> ${esc(customer.shop_name)}<br>
+        <b>اسم المسؤول:</b> ${esc(customer.customer_name)}<br>
+        <b>رقم الهاتف:</b> ${esc(customer.phone)}<br>
+        <b>العنوان:</b> ${esc(customer.address || 'غير محدد')}
+    </div>
+
+    <h3 style="color:#082b5c;margin-top:25px">🛒 تفاصيل المنتجات</h3>
+
+    <table style="width:100%;border-collapse:collapse;margin-top:12px;text-align:center;font-size:14px">
+        <thead>
+            <tr style="background:#082b5c;color:white">
+                <th style="padding:12px 5px">المنتج</th>
+                <th style="padding:12px 5px">الكمية</th>
+                <th style="padding:12px 5px">السعر الأصلي</th>
+                <th style="padding:12px 5px">الخصم</th>
+                <th style="padding:12px 5px">بعد الخصم</th>
+                <th style="padding:12px 5px">الإجمالي</th>
+            </tr>
+        </thead>
+        <tbody>
+            ${items.map((x, i) => `
+                <tr style="background:${i % 2 === 0 ? '#f1f5fb' : '#ffffff'};color:#10264a">
+                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;font-weight:bold">${esc(x.p.name)}</td>
+                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef">${x.qty}</td>
+                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef">${money(x.p.price)}</td>
+                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;color:#dc2626">${Number(x.p.discount_percent || 0)}%</td>
+                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;color:#16833b;font-weight:bold">${money(finalPrice(x.p))}</td>
+                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;font-weight:bold">${money(finalPrice(x.p) * x.qty)} د.أ</td>
+                </tr>
+            `).join('')}
+        </tbody>
+    </table>
+
+    <div style="margin-top:25px;background:#eef3ff;padding:22px;border-radius:12px;line-height:2.2;border-right:6px solid #16833b">
+        المجموع قبل الخصم: ${money(subtotal)} د.أ<br>
+        قيمة الخصم: ${money(discount)} د.أ
+        <h2 style="color:#16833b;margin-bottom:0">المجموع النهائي: ${money(total)} د.أ</h2>
+    </div>
+
+    <h2 style="text-align:center;color:#082b5c;margin-top:30px">شكراً لثقتكم بنا ❤️</h2>
+`;
+
+
+
+
+
+
+
+
+
 
     const preview = document.createElement('div');
     preview.id = 'invoicePreview';
