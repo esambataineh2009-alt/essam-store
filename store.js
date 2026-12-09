@@ -753,7 +753,14 @@ document.getElementById('customerLoginForm').addEventListener('submit', async e 
     await loadCustomerProfile();
 });
 
-async function loadCustomerProfile() {
+
+
+
+
+
+
+
+    async function loadCustomerProfile() {
     const { data: { user }, error: userError } = await sb.auth.getUser();
 
     if (userError || !user) {
@@ -776,17 +783,24 @@ async function loadCustomerProfile() {
     accountSignup.hidden = true;
     accountProfile.hidden = false;
 
-    document.getElementById('profileName').textContent =
-        'الاسم: ' + (data.full_name || '');
+    document.getElementById('profileNameInput').value =
+        data.full_name || '';
 
     document.getElementById('profileEmail').textContent =
         'البريد الإلكتروني: ' + (user.email || '');
 
-    document.getElementById('profilePhone').textContent =
-        'رقم الهاتف: ' + (data.phone || '');
+    document.getElementById('profilePhoneInput').value =
+        data.phone || '';
 
     accountMessage.textContent = '';
 }
+
+
+
+
+
+
+
 
 document.getElementById('logoutBtn').onclick = async () => {
     const { error } = await sb.auth.signOut();
