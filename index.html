@@ -197,6 +197,82 @@
 </aside>
 
 </div>
+
+
+
+<!-- قسم حسابي -->
+<section class="account-section" id="accountSection">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow dark">👤 حساب الزبون</span>
+            <h2>حسابي</h2>
+            <p>سجّل دخولك لمتابعة بياناتك وطلباتك</p>
+        </div>
+    </div>
+
+    <div class="account-box">
+        <div id="accountLogin">
+            <h3>تسجيل الدخول</h3>
+
+            <form id="customerLoginForm">
+                <input type="email" id="loginEmail"
+                       placeholder="البريد الإلكتروني" required>
+
+                <input type="password" id="loginPassword"
+                       placeholder="كلمة المرور" required>
+
+                <button type="submit">دخول إلى حسابي</button>
+            </form>
+
+            <p>ما عندك حساب؟</p>
+            <button type="button" id="showSignup">
+                إنشاء حساب جديد
+            </button>
+        </div>
+
+        <div id="accountSignup" hidden>
+            <h3>إنشاء حساب جديد</h3>
+
+            <form id="customerSignupForm">
+                <input type="text" id="signupName"
+                       placeholder="الاسم الكامل" required>
+
+                <input type="tel" id="signupPhone"
+                       placeholder="رقم الهاتف" required>
+
+                <input type="email" id="signupEmail"
+                       placeholder="البريد الإلكتروني" required>
+
+                <input type="password" id="signupPassword"
+                       placeholder="كلمة المرور (6 أحرف على الأقل)"
+                       minlength="6" required>
+
+                <button type="submit">إنشاء الحساب</button>
+            </form>
+
+            <button type="button" id="showLogin">
+                عندك حساب؟ تسجيل الدخول
+            </button>
+        </div>
+
+        <div id="accountProfile" hidden>
+            <h3>أهلًا بك في حسابك 👋</h3>
+
+            <p id="profileName"></p>
+            <p id="profileEmail"></p>
+            <p id="profilePhone"></p>
+
+            <button type="button" id="logoutBtn">
+                تسجيل الخروج
+            </button>
+        </div>
+
+        <p id="accountMessage" role="status"></p>
+    </div>
+</section>
+
+
+
 </main>
 
 <footer>
