@@ -255,20 +255,32 @@
             </button>
         </div>
 
+
+
+
         <div id="accountProfile" hidden>
-            <h3>أهلًا بك في حسابك 👋</h3>
+    <h3>أهلًا بك في حسابك 👋</h3>
 
-            <p id="profileName"></p>
-            <p id="profileEmail"></p>
-            <p id="profilePhone"></p>
+    <p id="profileEmail"></p>
 
-            <button type="button" id="logoutBtn">
-                تسجيل الخروج
-            </button>
-        </div>
+    <form id="updateProfileForm">
+        <input type="text" id="profileNameInput"
+               placeholder="الاسم الكامل" required>
 
-        <p id="accountMessage" role="status"></p>
-    </div>
+        <input type="tel" id="profilePhoneInput"
+               placeholder="رقم الهاتف" required>
+
+        <button type="submit">حفظ التعديلات</button>
+    </form>
+
+    <button type="button" id="logoutBtn">
+        تسجيل الخروج
+    </button>
+</div>
+
+
+
+
 </section>
 
 
