@@ -801,11 +801,11 @@ document.getElementById('customerLoginForm').addEventListener('submit', async e 
 document.getElementById('profilePhoneInput').value =
     data.phone || '';
 
-
+await loadCustomerOrders();
 
 accountMessage.textContent = '';
 
-
+}
 
 
 async function loadCustomerOrders() {
