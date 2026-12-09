@@ -884,7 +884,88 @@ ${['new', 'pending'].includes(order.status) ? `
 }
 
 
+async function editCustomerOrder(orderId) {
+    const container = document.getElementById('customer-order-' + orderId);
 
+    const { data: order, error } = await sb
+        .from('orders')
+        .select('id, status, order_items(product_id, product_name, quantity)')
+        .eq('id', orderId)
+        .single();
+
+    if (error || !order) {
+        alert('تعذر تحميل الطلب.');
+        return;
+    }
+
+    if (!['new', 'pending'].includes(order.status)) {
+        alert('لا يمكن تعديل هذا الطلب.');
+        return;
+    }
+
+    const productsOptions = allProducts
+        .filter(p => p.is_active)
+        .map(p => `
+            <option value="${p.id}">
+                ${esc(p.name)} — ${money(finalPrice(p))} د.أ
+            </option>
+        `).join('');
+
+    container.insertAdjacentHTML('beforeend', `
+        <div class="edit-order-box">
+            <h4>✏️ تعديل المنتجات والكميات</h4>
+
+            <div id="edit-items-${orderId}">
+                ${order.order_items.map(item => `
+                    <div class="edit-order-row" style="margin:10px 0">
+                        <span>${esc(item.product_name)}</span>
+                        <input
+                            type="number"
+                            min="1"
+                            step="1"
+                            value="${item.quantity}"
+                            data-product-id="${item.product_id}"
+                            class="edit-order-qty"
+                        >
+                        <button type="button"
+                            onclick="this.parentElement.remove()">
+                            حذف
+                        </button>
+                    </div>
+                `).join('')}
+            </div>
+
+            <select id="add-product-${orderId}">
+                <option value="">اختر منتجاً لإضافته</option>
+                ${productsOptions}
+            </select>
+
+            <input
+                type="number"
+                id="add-qty-${orderId}"
+                min="1"
+                step="1"
+                value="1"
+                placeholder="الكمية"
+            >
+
+            <button type="button"
+                onclick="addProductToEdit(${orderId})">
+                إضافة منتج
+            </button>
+
+            <button type="button"
+                onclick="saveCustomerOrder(${orderId})">
+                💾 حفظ التعديلات
+            </button>
+
+            <button type="button"
+                onclick="this.parentElement.remove()">
+                إلغاء
+            </button>
+        </div>
+    `);
+}
 
 
 document.getElementById('updateProfileForm').addEventListener('submit', async e => {
