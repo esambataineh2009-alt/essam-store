@@ -672,3 +672,157 @@ setTimeout(() => {
 loadProducts();
 loadCategories();
 renderCart();
+
+
+
+/* ===== حسابي - تسجيل الدخول وإنشاء الحساب ===== */
+
+const accountLogin = document.getElementById('accountLogin');
+const accountSignup = document.getElementById('accountSignup');
+const accountProfile = document.getElementById('accountProfile');
+const accountMessage = document.getElementById('accountMessage');
+
+document.getElementById('showSignup').onclick = () => {
+    accountLogin.hidden = true;
+    accountSignup.hidden = false;
+    accountMessage.textContent = '';
+};
+
+document.getElementById('showLogin').onclick = () => {
+    accountSignup.hidden = true;
+    accountLogin.hidden = false;
+    accountMessage.textContent = '';
+};
+
+document.getElementById('customerSignupForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const name = document.getElementById('signupName').value.trim();
+    const phone = document.getElementById('signupPhone').value.trim();
+    const email = document.getElementById('signupEmail').value.trim();
+    const password = document.getElementById('signupPassword').value;
+
+    accountMessage.textContent = 'جارٍ إنشاء الحساب...';
+
+    const { data, error } = await sb.auth.signUp({
+        email,
+        password,
+        options: {
+            data: {
+                full_name: name,
+                phone: phone
+            }
+        }
+    });
+
+    if (error) {
+        accountMessage.textContent = 'تعذر إنشاء الحساب: ' + error.message;
+        return;
+    }
+
+    if (data.user) {
+        const { error: profileError } = await sb
+            .from('customer_profiles')
+            .upsert({
+                id: data.user.id,
+                full_name: name,
+                phone: phone
+            });
+
+        if (profileError) {
+            accountMessage.textContent =
+                'تم إنشاء الحساب، لكن تعذر حفظ البيانات: ' + profileError.message;
+            return;
+        }
+    }
+
+    accountMessage.textContent =
+        'تم إنشاء الحساب! افحص بريدك الإلكتروني لتأكيد الحساب إذا طُلب منك ذلك.';
+});
+
+document.getElementById('customerLoginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const email = document.getElementById('loginEmail').value.trim();
+    const password = document.getElementById('loginPassword').value;
+
+    accountMessage.textContent = 'جارٍ تسجيل الدخول...';
+
+    const { error } = await sb.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        accountMessage.textContent = 'تعذر تسجيل الدخول: ' + error.message;
+        return;
+    }
+
+    await loadCustomerProfile();
+});
+
+async function loadCustomerProfile() {
+    const { data: { user }, error: userError } = await sb.auth.getUser();
+
+    if (userError || !user) {
+        accountMessage.textContent = 'يرجى تسجيل الدخول.';
+        return;
+    }
+
+    const { data, error } = await sb
+        .from('customer_profiles')
+        .select('*')
+        .eq('id', user.id)
+        .single();
+
+    if (error) {
+        accountMessage.textContent = 'تعذر تحميل بيانات الحساب: ' + error.message;
+        return;
+    }
+
+    accountLogin.hidden = true;
+    accountSignup.hidden = true;
+    accountProfile.hidden = false;
+
+    document.getElementById('profileName').textContent =
+        'الاسم: ' + (data.full_name || '');
+
+    document.getElementById('profileEmail').textContent =
+        'البريد الإلكتروني: ' + (user.email || '');
+
+    document.getElementById('profilePhone').textContent =
+        'رقم الهاتف: ' + (data.phone || '');
+
+    accountMessage.textContent = '';
+}
+
+document.getElementById('logoutBtn').onclick = async () => {
+    const { error } = await sb.auth.signOut();
+
+    if (error) {
+        accountMessage.textContent = 'تعذر تسجيل الخروج: ' + error.message;
+        return;
+    }
+
+    accountProfile.hidden = true;
+    accountSignup.hidden = true;
+    accountLogin.hidden = false;
+
+    accountMessage.textContent = 'تم تسجيل الخروج بنجاح.';
+};
+
+sb.auth.onAuthStateChange((event, session) => {
+    if (session && event === 'SIGNED_IN') {
+        setTimeout(() => loadCustomerProfile(), 0);
+    }
+});
+
+(async () => {
+    const { data: { session } } = await sb.auth.getSession();
+
+    if (session) {
+        await loadCustomerProfile();
+    }
+})();
+
+
