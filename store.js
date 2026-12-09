@@ -797,12 +797,13 @@ alert('تم الضغط على تسجيل الدخول');
     document.getElementById('profileEmail').textContent =
         'البريد الإلكتروني: ' + (user.email || '');
 
-    document.getElementById('profilePhoneInput').value =
-        data.phone || '';
+    
+document.getElementById('profilePhoneInput').value =
+    data.phone || '';
 
-    accountMessage.textContent = '';
-}
+await loadCustomerOrders();
 
+accountMessage.textContent = '';
 
 
 
@@ -866,7 +867,10 @@ document.getElementById('updateProfileForm').addEventListener('submit', async e 
     e.preventDefault();
 
     const name = document.getElementById('profileNameInput').value.trim();
-    const phone = document.getElementById('profilePhoneInput').value.trim();
+    const phone =
+
+
+ document.getElementById('profilePhoneInput').value.trim();
 
     accountMessage.textContent = 'جارٍ حفظ التعديلات...';
 
