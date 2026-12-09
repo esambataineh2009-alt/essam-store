@@ -417,50 +417,68 @@ function renderCart(){
 
 
 
+
+
+
+
+
+
+
+
+
+
 async function downloadInvoice(orderId, customer, items) {
-    if (!window.html2pdf) {
-        alert('تعذر تحميل أداة إنشاء الفاتورة. يرجى المحاولة مرة أخرى.');
-        return;
+
+    // تحميل أداة تحويل الفاتورة إلى صورة
+    if (!window.html2canvas) {
+        await new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+            script.onload = resolve;
+            script.onerror = reject;
+            document.head.appendChild(script);
+        });
     }
 
     const subtotal = items.reduce(
-        (sum, x) => sum + Number(x.p.price || 0) * x.qty, 0
+        (s, x) => s + Number(x.p.price || 0) * x.qty, 0
     );
 
     const total = items.reduce(
-        (sum, x) => sum + finalPrice(x.p) * x.qty, 0
+        (s, x) => s + finalPrice(x.p) * x.qty, 0
     );
 
-    const discountTotal = subtotal - total;
+    const discount = subtotal - total;
 
     const invoice = document.createElement('div');
 
     invoice.dir = 'rtl';
     invoice.style.cssText = `
-        width: 750px;
-        padding: 30px;
-        background: white;
-        color: #10264a;
-        font-family: Cairo, sans-serif;
-        box-sizing: border-box;
+        width:750px;
+        max-width:100%;
+        padding:30px;
+        background:white;
+        color:#10264a;
+        font-family:Arial,sans-serif;
+        box-sizing:border-box;
     `;
 
     invoice.innerHTML = `
-        <div style="background:#082b5c;color:white;padding:25px;border-radius:12px;text-align:center">
-            <h1 style="margin:0">⚡ توزيعات عصام البطاينه</h1>
-            <h3 style="color:#ffd21c;margin:8px 0">للأدوات الكهربائية والإنارة</h3>
+        <div style="background:#082b5c;color:white;padding:25px;text-align:center;border-radius:12px">
+            <h1>⚡ توزيعات عصام البطاينه</h1>
+            <h3 style="color:#ffd21c">للأدوات الكهربائية والإنارة</h3>
             <p>جودة مضمونة .. وأسعار منافسة</p>
         </div>
 
         <h2 style="text-align:center;margin:25px">فاتورة طلب</h2>
 
-        <div style="background:#eef3ff;padding:18px;border-radius:10px;line-height:2">
-            <b>رقم الطلب:</b> ${esc(orderId)}<br>
-            <b>تاريخ الطلب:</b> ${new Date().toLocaleDateString('ar-JO')}<br>
-            <b>اسم المحل:</b> ${esc(customer.shop_name)}<br>
-            <b>اسم المسؤول:</b> ${esc(customer.customer_name)}<br>
-            <b>رقم الهاتف:</b> ${esc(customer.phone)}<br>
-            <b>العنوان:</b> ${esc(customer.address || 'غير محدد')}
+        <div style="background:#eef3ff;padding:18px;line-height:2">
+            رقم الطلب: ${esc(orderId)}<br>
+            التاريخ: ${new Date().toLocaleDateString('ar-JO')}<br>
+            اسم المحل: ${esc(customer.shop_name)}<br>
+            اسم المسؤول: ${esc(customer.customer_name)}<br>
+            الهاتف: ${esc(customer.phone)}<br>
+            العنوان: ${esc(customer.address || 'غير محدد')}
         </div>
 
         <table style="width:100%;border-collapse:collapse;margin-top:25px;text-align:center">
@@ -468,9 +486,9 @@ async function downloadInvoice(orderId, customer, items) {
                 <tr style="background:#082b5c;color:white">
                     <th style="padding:12px">المنتج</th>
                     <th>الكمية</th>
-                    <th>السعر الأصلي</th>
+                    <th>السعر</th>
                     <th>الخصم</th>
-                    <th>السعر بعد الخصم</th>
+                    <th>الإجمالي</th>
                 </tr>
             </thead>
             <tbody>
@@ -478,7 +496,7 @@ async function downloadInvoice(orderId, customer, items) {
                     <tr>
                         <td style="padding:12px;border:1px solid #ddd">${esc(x.p.name)}</td>
                         <td style="border:1px solid #ddd">${x.qty}</td>
-                        <td style="border:1px solid #ddd">${money(x.p.price)} د.أ</td>
+                        <td style="border:1px solid #ddd">${money(x.p.price)}</td>
                         <td style="border:1px solid #ddd">${Number(x.p.discount_percent || 0)}%</td>
                         <td style="border:1px solid #ddd">${money(finalPrice(x.p) * x.qty)} د.أ</td>
                     </tr>
@@ -486,12 +504,10 @@ async function downloadInvoice(orderId, customer, items) {
             </tbody>
         </table>
 
-        <div style="margin-top:25px;background:#eef3ff;padding:20px;border-radius:10px;line-height:2">
+        <div style="margin-top:25px;background:#eef3ff;padding:20px;line-height:2">
             المجموع قبل الخصم: ${money(subtotal)} د.أ<br>
-            قيمة الخصم: ${money(discountTotal)} د.أ
-            <h2 style="color:#16833b;margin-bottom:0">
-                المجموع النهائي: ${money(total)} د.أ
-            </h2>
+            قيمة الخصم: ${money(discount)} د.أ
+            <h2 style="color:#16833b">المجموع النهائي: ${money(total)} د.أ</h2>
         </div>
 
         <h2 style="text-align:center;color:#082b5c;margin-top:30px">
@@ -499,28 +515,61 @@ async function downloadInvoice(orderId, customer, items) {
         </h2>
     `;
 
-    document.body.appendChild(invoice);
+    const preview = document.createElement('div');
+    preview.id = 'invoicePreview';
+    preview.style.cssText = 'margin:25px auto;padding:15px;background:#f1f5f9;border-radius:12px;text-align:center;max-width:850px';
 
-await new Promise(resolve => setTimeout(resolve, 1000));
+    const heading = document.createElement('h2');
+    heading.textContent = '🧾 فاتورتك';
+    preview.appendChild(heading);
 
+    preview.appendChild(invoice);
 
+    const oldPreview = document.getElementById('invoicePreview');
+    if (oldPreview) oldPreview.remove();
+
+    const msg = document.getElementById('message');
+    msg.insertAdjacentElement('afterend', preview);
 
     try {
-        await html2pdf().set({
-            margin: 8,
-            filename: `invoice-${orderId}.pdf`,
-            image: { type: 'jpeg', quality: 0.98 },
-            html2canvas: { scale: 2, useCORS: true },
-            jsPDF: {
-                unit: 'mm',
-                format: 'a4',
-                orientation: 'portrait'
-            }
-        }).from(invoice).save();
-    } finally {
-        invoice.remove();
+        const canvas = await html2canvas(invoice, {
+            scale: 2,
+            backgroundColor: '#ffffff',
+            useCORS: true
+        });
+
+        const imageURL = canvas.toDataURL('image/png');
+
+        const image = document.createElement('img');
+        image.src = imageURL;
+        image.alt = 'فاتورة الطلب';
+        image.style.cssText = 'width:100%;max-width:750px;height:auto;border-radius:8px;display:block;margin:auto';
+
+        invoice.replaceWith(image);
+
+        const saveButton = document.createElement('button');
+        saveButton.type = 'button';
+        saveButton.textContent = '📥 حفظ صورة الفاتورة';
+        saveButton.style.cssText = 'background:#16833b;color:white;padding:14px 25px;border:0;border-radius:10px;font-size:17px;font-weight:bold;margin:15px auto;display:block;cursor:pointer';
+
+        saveButton.onclick = () => {
+            const link = document.createElement('a');
+            link.href = imageURL;
+            link.download = `invoice-${orderId}.png`;
+            link.click();
+        };
+
+        preview.appendChild(saveButton);
+
+        preview.scrollIntoView({ behavior: 'smooth' });
+
+    } catch (error) {
+        console.error(error);
+        preview.innerHTML += '<p style="color:red">تعذر إنشاء صورة الفاتورة. حاول تحديث الصفحة.</p>';
     }
 }
+
+
 
 
 
