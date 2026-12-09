@@ -806,6 +806,62 @@ alert('تم الضغط على تسجيل الدخول');
 
 
 
+
+async function loadCustomerOrders() {
+    const container = document.getElementById('customerOrders');
+
+    container.innerHTML = '<p>جارٍ تحميل طلباتك...</p>';
+
+    const { data: { user }, error: userError } = await sb.auth.getUser();
+
+    if (userError || !user) {
+        container.innerHTML = '<p>يرجى تسجيل الدخول لعرض طلباتك.</p>';
+        return;
+    }
+
+    const { data: orders, error } = await sb
+        .from('orders')
+        .select('id, shop_name, total, status, created_at, order_items(product_name, quantity, price, subtotal)')
+        .eq('user_id', user.id)
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        container.innerHTML = '<p>تعذر تحميل الطلبات: ' + error.message + '</p>';
+        return;
+    }
+
+    if (!orders || orders.length === 0) {
+        container.innerHTML = '<p>لا توجد طلبات سابقة حتى الآن.</p>';
+        return;
+    }
+
+    const statusNames = {
+        new: 'جديد',
+        pending: 'قيد الانتظار',
+        processing: 'قيد التجهيز',
+        completed: 'مكتمل',
+        cancelled: 'ملغي'
+    };
+
+    container.innerHTML = orders.map(order => `
+        <div class="customer-order">
+            <h4>طلب رقم #${order.id}</h4>
+            <p>التاريخ: ${new Date(order.created_at).toLocaleDateString('ar-JO')}</p>
+            <p>المحل: ${order.shop_name || ''}</p>
+            <p>الحالة: ${statusNames[order.status] || order.status}</p>
+            <h5>المنتجات:</h5>
+            ${(order.order_items || []).map(item => `
+                <p>${item.product_name} × ${item.quantity} — ${money(item.subtotal)} د.أ</p>
+            `).join('')}
+            <strong>المجموع: ${money(order.total)} د.أ</strong>
+        </div>
+    `).join('');
+}
+
+
+
+
+
 document.getElementById('updateProfileForm').addEventListener('submit', async e => {
     e.preventDefault();
 
