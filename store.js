@@ -207,6 +207,103 @@ function renderProducts(){
 
 
 
+function renderDailyOffers() {
+    const section = document.getElementById('dailyOffersSection');
+    const host = document.getElementById('dailyOffers');
+
+    const offers = allProducts.filter(p =>
+        Number(p.discount_percent || 0) > 0
+    );
+
+    if (!offers.length) {
+        section.hidden = true;
+        return;
+    }
+
+    section.hidden = false;
+
+    host.innerHTML = offers.map(p => {
+        const discount = Number(p.discount_percent || 0);
+        const final = finalPrice(p);
+
+        return `
+            <article class="product">
+                ${p.image_url
+                    ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
+                    : ''
+                }
+
+                <span style="
+                    display:inline-block;
+                    background:#dc2626;
+                    color:white;
+                    padding:5px 10px;
+                    border-radius:8px;
+                    font-weight:bold;
+                ">
+                    🔥 خصم ${discount}%
+                </span>
+
+                <h3>${esc(p.name)}</h3>
+
+                <p class="muted">
+                    ${esc(p.description || p.category || '')}
+                </p>
+
+                <div class="price">
+                    <span style="
+                        text-decoration:line-through;
+                        color:#888;
+                    ">
+                        ${money(p.price)} د.أ
+                    </span>
+
+                    <div style="
+                        color:#16a34a;
+                        font-size:22px;
+                        font-weight:bold;
+                    ">
+                        ${money(final)} د.أ
+                    </div>
+                </div>
+
+                <label class="quantity-label" for="offer-qty-${p.id}">
+                    الكمية المطلوبة
+                </label>
+
+                <input
+                    class="quantity-input"
+                    id="offer-qty-${p.id}"
+                    type="number"
+                    min="1"
+                    step="1"
+                    value="1"
+                >
+
+                <button onclick="addOfferToCart(${p.id})">
+                    أضف للسلة 🛒
+                </button>
+            </article>
+        `;
+    }).join('');
+}
+
+function addOfferToCart(id) {
+    const input = document.getElementById('offer-qty-' + id);
+    const qty = Number(input?.value);
+
+    if (!Number.isInteger(qty) || qty < 1) {
+        alert('أدخل كمية صحيحة لا تقل عن 1.');
+        return;
+    }
+
+    cart[id] = (cart[id] || 0) + qty;
+    renderCart();
+    input.value = '1';
+
+    alert('✅ تمت إضافة العرض إلى السلة');
+}
+
 
 
 
