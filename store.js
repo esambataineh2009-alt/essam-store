@@ -464,7 +464,47 @@ async function downloadInvoice(orderId, customer, items) {
     `;
 
     invoice.innerHTML = `
-        <div style="background:#082b5c;color:white;padding:25px;text-align:center;border-radius:12px">
+
+
+        <div style="
+    background:linear-gradient(135deg,#061b45,#0b3978);
+    color:white;
+    padding:25px 15px;
+    border-radius:15px;
+    text-align:center;
+    border-bottom:6px solid #ffcc00;
+">
+    <div style="font-size:55px;margin-bottom:8px">💡⚡</div>
+
+    <h1 style="margin:0;font-size:30px;color:white">
+        توزيعات عصام البطاينه
+    </h1>
+
+    <h3 style="color:#ffcc00;margin:12px 0">
+        للأدوات الكهربائية والإنارة
+    </h3>
+
+    <div style="
+        background:#ffcc00;
+        color:#082b5c;
+        padding:10px;
+        border-radius:30px;
+        font-size:23px;
+        font-weight:bold;
+        display:inline-block;
+    ">
+        📞 0781399164
+    </div>
+
+    <p style="margin-bottom:0">
+        جودة مضمونة • أسعار منافسة
+    </p>
+</div>
+
+
+
+
+
             <h1>⚡ توزيعات عصام البطاينه</h1>
             <h3 style="color:#ffd21c">للأدوات الكهربائية والإنارة</h3>
 
