@@ -21,7 +21,9 @@ async function loadProducts(){
 
 
 
- allProducts=data||[]; renderProducts();
+ allProducts = data || [];
+renderProducts();
+renderDailyOffers();
 
 
 
