@@ -567,6 +567,11 @@ return;
 }
 
 cart[id]=(cart[id]||0)+qty;
+
+
+saveCart();
+
+
 renderCart();
 input.value='1';
 
