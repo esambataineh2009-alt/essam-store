@@ -398,6 +398,50 @@ showToast('🔥 تمت إضافة العرض إلى السلة');
 
 
 
+function showToast(message) {
+    const oldToast = document.getElementById('storeToast');
+
+    if (oldToast) {
+        oldToast.remove();
+    }
+
+    const toast = document.createElement('div');
+
+    toast.id = 'storeToast';
+    toast.textContent = message;
+
+    toast.style.cssText = `
+        position: fixed;
+        bottom: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #16763b;
+        color: white;
+        padding: 10px 16px;
+        border-radius: 12px;
+        font-size: 14px;
+        font-weight: bold;
+        text-align: center;
+        width: max-content;
+        max-width: 90%;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.25);
+        z-index: 99999;
+        opacity: 1;
+        transition: opacity 0.4s ease;
+    `;
+
+    document.body.appendChild(toast);
+
+    setTimeout(() => {
+        toast.style.opacity = '0';
+    }, 4600);
+
+    setTimeout(() => {
+        toast.remove();
+    }, 5000);
+}
+
+
 
 function addToCart(id){
 const p=allProducts.find(x=>x.id===id);
