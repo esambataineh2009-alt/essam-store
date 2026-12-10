@@ -466,6 +466,7 @@ function addOfferToCart(id) {
 
     cart[id] = (cart[id] || 0) + qty;
     renderCart();
+    saveCart();
     input.value = '1';
 showToast('🔥 تمت إضافة العرض إلى السلة');
     
