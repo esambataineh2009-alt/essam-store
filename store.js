@@ -896,6 +896,7 @@ try {
 }
 
 cart = {};
+saveCart();
 renderCart();
 e.target.reset();
 
