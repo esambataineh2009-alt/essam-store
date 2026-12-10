@@ -521,6 +521,24 @@ function changeProductQty(id, delta) {
 }
 
 
+function changeOfferQty(id, delta) {
+    const input = document.getElementById('offer-qty-' + id);
+
+    if (!input) return;
+
+    let qty = Number(input.value) || 1;
+
+    qty += delta;
+
+    if (qty < 1) {
+        qty = 1;
+    }
+
+    input.value = qty;
+}
+
+
+
 
 function addToCart(id){
 const p=allProducts.find(x=>x.id===id);
