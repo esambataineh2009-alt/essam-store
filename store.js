@@ -1467,19 +1467,38 @@ function addProductToEdit(orderId) {
 }
 
 
+
+
+
 async function saveCustomerOrder(orderId) {
     const host = document.getElementById('edit-items-' + orderId);
 
-    const inputs = host.querySelectorAll('.edit-order-qty');
+    if (!host) {
+        alert('تعذر العثور على المنتجات.');
+        return;
+    }
 
+    const inputs = host.querySelectorAll('.edit-order-qty');
     const items = [];
 
     for (const input of inputs) {
-        const quantity = Number(input.value);
+
+        // تحويل الأرقام العربية إلى إنجليزية
+        const value = String(input.value)
+            .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+            .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+
+        const quantity = Number(value);
         const productId = Number(input.dataset.productId);
 
-        if (!Number.isInteger(quantity) || quantity < 1) {
+        if (
+            !Number.isInteger(quantity) ||
+            quantity < 1 ||
+            !Number.isInteger(productId) ||
+            productId < 1
+        ) {
             alert('تأكد من صحة الكميات.');
+            input.focus();
             return;
         }
 
@@ -1507,66 +1526,4 @@ async function saveCustomerOrder(orderId) {
     alert('✅ تم تعديل الطلب بنجاح!');
     await loadCustomerOrders();
 }
-
-
-document.getElementById('updateProfileForm').addEventListener('submit', async e => {
-    e.preventDefault();
-
-    const name = document.getElementById('profileNameInput').value.trim();
-    const phone =
-
-
- document.getElementById('profilePhoneInput').value.trim();
-
-    accountMessage.textContent = 'جارٍ حفظ التعديلات...';
-
-    const { data: { user } } = await sb.auth.getUser();
-
-    const { error } = await sb
-        .from('customer_profiles')
-        .update({
-            full_name: name,
-            phone: phone
-        })
-        .eq('id', user.id);
-
-    if (error) {
-        accountMessage.textContent = 'تعذر حفظ التعديلات: ' + error.message;
-        return;
-    }
-
-    accountMessage.textContent = '✅ تم تحديث بياناتك بنجاح!';
-});
-
-
-
-document.getElementById('logoutBtn').onclick = async () => {
-    const { error } = await sb.auth.signOut();
-
-    if (error) {
-        accountMessage.textContent = 'تعذر تسجيل الخروج: ' + error.message;
-        return;
-    }
-
-    accountProfile.hidden = true;
-    accountSignup.hidden = true;
-    accountLogin.hidden = false;
-
-    accountMessage.textContent = 'تم تسجيل الخروج بنجاح.';
-};
-
-sb.auth.onAuthStateChange((event, session) => {
-    if (session && event === 'SIGNED_IN') {
-        setTimeout(() => loadCustomerProfile(), 0);
-    }
-});
-
-(async () => {
-    const { data: { session } } = await sb.auth.getSession();
-
-    if (session) {
-        await loadCustomerProfile();
-    }
-})();
-
 
