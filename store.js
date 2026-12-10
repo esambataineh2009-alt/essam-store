@@ -501,6 +501,13 @@ function renderCart(){
 
     if (badge) {
         badge.textContent = String(count);
+
+const bottomBadge = document.getElementById("bottomCartCount");
+
+if (bottomBadge) {
+    bottomBadge.textContent = String(count);
+}
+
     }
 }
 
