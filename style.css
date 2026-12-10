@@ -807,3 +807,98 @@
 }
 
 
+/* ===== شريط التنقل السفلي للمتجر ===== */
+
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 10000;
+
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    background: #ffffff;
+    border-top: 1px solid #e5ebf4;
+    box-shadow: 0 -5px 20px rgba(8, 43, 92, 0.10);
+
+    padding: 8px 5px;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+
+.bottom-nav-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+
+    text-decoration: none;
+    color: #718096;
+
+    padding: 7px 3px;
+    border-radius: 12px;
+
+    transition: 0.2s;
+}
+
+.bottom-nav-item span {
+    font-size: 23px;
+    line-height: 1.3;
+}
+
+.bottom-nav-item small {
+    font-family: 'Cairo', sans-serif;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.bottom-nav-item:hover,
+.bottom-nav-item:active {
+    background: #eaf1fb;
+    color: #082b5c;
+    transform: translateY(-2px);
+}
+
+/* مساحة حتى لا يغطي الشريط محتوى الموقع */
+body {
+    padding-bottom: 85px;
+}
+
+/* تعديل مكان سلة المشتريات العائمة */
+.floating-cart {
+    bottom: 95px;
+    right: 15px;
+}
+
+/* تحسين الشريط على الموبايل */
+@media (max-width: 600px) {
+    .bottom-nav {
+        padding: 6px 4px;
+        padding-bottom: calc(6px + env(safe-area-inset-bottom));
+    }
+
+    .bottom-nav-item span {
+        font-size: 22px;
+    }
+
+    .bottom-nav-item small {
+        font-size: 10px;
+    }
+
+    body {
+        padding-bottom: 80px;
+    }
+
+    .floating-cart {
+        bottom: 90px;
+        right: 12px;
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+    }
+}
+
