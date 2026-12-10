@@ -42,7 +42,7 @@ async function loadProducts(){
 renderProducts();
 renderDailyOffers();
 
-
+renderCart();
 
 }
 
