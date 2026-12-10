@@ -1077,10 +1077,141 @@ accountMessage.textContent = '';
 }
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
 async function loadCustomerOrders() {
     const container = document.getElementById('customerOrders');
 
     container.innerHTML = '<p>جارٍ تحميل طلباتك...</p>';
+
+    // تنسيق الفواتير بألوان المتجر
+    if (!document.getElementById('customerOrdersStyle')) {
+        const style = document.createElement('style');
+        style.id = 'customerOrdersStyle';
+
+        style.textContent = `
+            .customer-order {
+                background: #fff;
+                border: 1px solid #ffbf18;
+                border-radius: 16px;
+                padding: 15px;
+                margin: 16px 0;
+                box-shadow: 0 4px 12px rgba(8,43,92,0.10);
+                color: #082b5c;
+                direction: rtl;
+            }
+
+            .customer-order-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 10px;
+                margin-bottom: 14px;
+            }
+
+            .customer-order-number {
+                font-size: 17px;
+                font-weight: 800;
+                color: #082b5c;
+            }
+
+            .customer-order-date {
+                color: #64748b;
+                font-size: 13px;
+                margin-top: 5px;
+            }
+
+            .customer-order-status {
+                padding: 7px 13px;
+                border-radius: 30px;
+                font-size: 13px;
+                font-weight: bold;
+            }
+
+            .customer-order-table {
+                width: 100%;
+                border-collapse: collapse;
+                margin: 12px 0;
+                border-radius: 10px;
+                overflow: hidden;
+                font-size: 14px;
+            }
+
+            .customer-order-table th {
+                background: #082b5c;
+                color: #ffbf18;
+                padding: 10px 5px;
+            }
+
+            .customer-order-table td {
+                padding: 10px 5px;
+                text-align: center;
+                border: 1px solid #e2e8f0;
+                color: #102b50;
+            }
+
+            .customer-order-total {
+                background: #fff4cc;
+                border-right: 5px solid #ffbf18;
+                border-radius: 10px;
+                padding: 12px;
+                font-size: 18px;
+                font-weight: 900;
+                color: #082b5c;
+                margin-top: 12px;
+            }
+
+            .customer-edit-btn {
+                background: #082b5c;
+                color: white;
+                border: 2px solid #ffbf18;
+                border-radius: 30px;
+                padding: 10px 20px;
+                font-size: 14px;
+                font-weight: bold;
+                cursor: pointer;
+                margin-top: 12px;
+            }
+
+            .customer-edit-btn:active {
+                transform: scale(0.97);
+            }
+
+            @media(max-width:480px) {
+                .customer-order {
+                    padding: 11px;
+                }
+
+                .customer-order-table {
+                    font-size: 12px;
+                }
+
+                .customer-order-table th,
+                .customer-order-table td {
+                    padding: 8px 3px;
+                }
+
+                .customer-order-total {
+                    font-size: 16px;
+                }
+            }
+        `;
+
+        document.head.appendChild(style);
+    }
 
     const { data: { user }, error: userError } = await sb.auth.getUser();
 
@@ -1091,75 +1222,107 @@ async function loadCustomerOrders() {
 
     const { data: orders, error } = await sb
         .from('orders')
-
-
-
-       .select('id, shop_name, total, status, created_at, order_items(product_id, product_name, quantity, price, subtotal)')
-
-
-
+        .select('id, shop_name, total, status, created_at, order_items(product_id, product_name, quantity, price, subtotal)')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
     if (error) {
-        container.innerHTML = '<p>تعذر تحميل الطلبات: ' + error.message + '</p>';
+        container.innerHTML = '<p>تعذر تحميل الطلبات: ' + esc(error.message) + '</p>';
         return;
     }
 
     if (!orders || orders.length === 0) {
-        container.innerHTML = '<p>لا توجد طلبات سابقة حتى الآن.</p>';
+        container.innerHTML = '<p class="muted">لا توجد طلبات سابقة حتى الآن.</p>';
         return;
     }
 
     const statusNames = {
-        new: 'جديد',
+        new: 'طلب جديد',
         pending: 'قيد الانتظار',
         processing: 'قيد التجهيز',
         completed: 'مكتمل',
         cancelled: 'ملغي'
     };
 
+    const statusColors = {
+        new: 'background:#fff4cc;color:#805500;',
+        pending: 'background:#fff4cc;color:#805500;',
+        processing: 'background:#dbeafe;color:#1d4ed8;',
+        completed: 'background:#dcfce7;color:#15803d;',
+        cancelled: 'background:#fee2e2;color:#b91c1c;'
+    };
+
     container.innerHTML = orders.map(order => `
-
-
-
         <div class="customer-order" id="customer-order-${order.id}">
 
+            <div class="customer-order-header">
+                <div>
+                    <div class="customer-order-number">
+                        🧾 طلب رقم #${esc(order.id)}
+                    </div>
 
+                    <div class="customer-order-date">
+                        📅 ${new Date(order.created_at).toLocaleDateString('ar-JO')}
+                    </div>
 
-            <h4>طلب رقم #${order.id}</h4>
-            <p>التاريخ: ${new Date(order.created_at).toLocaleDateString('ar-JO')}</p>
-            <p>المحل: ${order.shop_name || ''}</p>
-            <p>الحالة: ${statusNames[order.status] || order.status}</p>
-            <h5>المنتجات:</h5>
-            ${(order.order_items || []).map(item => `
-                <p>${item.product_name} × ${item.quantity} — ${money(item.subtotal)} د.أ</p>
-            `).join('')}
+                    <div class="customer-order-date">
+                        🏪 ${esc(order.shop_name || '')}
+                    </div>
+                </div>
 
+                <span class="customer-order-status"
+                    style="${statusColors[order.status] || 'background:#e2e8f0;color:#334155;'}">
+                    ${esc(statusNames[order.status] || order.status)}
+                </span>
+            </div>
 
+            <table class="customer-order-table">
+                <thead>
+                    <tr>
+                        <th>المنتج</th>
+                        <th>الكمية</th>
+                        <th>سعر الوحدة</th>
+                        <th>الإجمالي</th>
+                    </tr>
+                </thead>
 
-        
-<strong>المجموع: ${money(order.total)} د.أ</strong>
+                <tbody>
+                    ${(order.order_items || []).map(item => `
+                        <tr>
+                            <td>${esc(item.product_name || '')}</td>
+                            <td>${Number(item.quantity || 0)}</td>
+                            <td>${money(item.price)} د.أ</td>
+                            <td>${money(item.subtotal)} د.أ</td>
+                        </tr>
+                    `).join('')}
+                </tbody>
+            </table>
 
-${['new', 'pending'].includes(order.status) ? `
+            <div class="customer-order-total">
+                💰 المجموع الكلي:
+                ${money(order.total)} د.أ
+            </div>
 
-
-
-
-
-    <button type="button" onclick="editCustomerOrder(${order.id})">
-
-
-
-
-        ✏️ تعديل الطلب
-    </button>
-` : ''}
-
+            ${['new', 'pending'].includes(order.status) ? `
+                <button type="button"
+                    class="customer-edit-btn"
+                    onclick="editCustomerOrder(${order.id})">
+                    ✏️ تعديل الطلب
+                </button>
+            ` : ''}
 
         </div>
     `).join('');
 }
+
+
+
+
+
+
+
+
+
 
 
 async function editCustomerOrder(orderId) {
