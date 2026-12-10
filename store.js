@@ -497,18 +497,21 @@ function renderCart(){
         return sum + Number(qty);
     }, 0);
 
-    const badge = document.getElementById('floatingCartCount');
 
-    if (badge) {
-        badge.textContent = String(count);
 
-const bottomBadge = document.getElementById("bottomCartCount");
+const badge = document.getElementById('floatingCartCount');
+
+if (badge) {
+    badge.textContent = String(count);
+}
+
+const bottomBadge = document.getElementById('bottomCartCount');
 
 if (bottomBadge) {
     bottomBadge.textContent = String(count);
 }
+   
 
-    }
 }
 
 
