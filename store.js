@@ -392,8 +392,8 @@ function addOfferToCart(id) {
     cart[id] = (cart[id] || 0) + qty;
     renderCart();
     input.value = '1';
-
-    alert('✅ تمت إضافة العرض إلى السلة');
+showToast('🔥 تمت إضافة العرض إلى السلة');
+    
 }
 
 
@@ -415,7 +415,7 @@ cart[id]=(cart[id]||0)+qty;
 renderCart();
 input.value='1';
 
-alert('✅ تم إضافة السلعة إلى السلة بنجاح 🛒');
+showToast('✅ تم إضافة السلعة إلى السلة بنجاح 🛒');
 }
 
 
