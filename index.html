@@ -1,77 +1,57 @@
-
-
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#082b5c">
-
 <link rel="apple-touch-icon" href="./icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="توزيعات عصام">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-
-
-
 <link rel="manifest" href="manifest.json">
-
 <title>توزيعات عصام البطاينه للأدوات الكهربائية والإنارة</title>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="style.css">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
-
 <body>
-
 <div class="announcement">
 <span>⚡ جودة عالية .. وأسعار منافسة</span>
 <span>تسوق بسهولة واطلب احتياجاتك مباشرة</span>
 </div>
 
 <header class="site-header">
-<a class="brand" href="#home">
+<a class="brand" href="#home" onclick="showStorePage('home');return false">
 <span class="brand-mark">⚡</span>
-<span>
-<strong>توزيعات عصام البطاينه</strong>
-<small>للأدوات الكهربائية والإنارة</small>
-</span>
+<span><strong>توزيعات عصام البطاينه</strong><small>للأدوات الكهربائية والإنارة</small></span>
 </a>
-
 <nav class="main-nav">
-<a class="active" href="#home">الرئيسية</a>
-<a href="#products-section">المنتجات</a>
-<a href="#why-us">مميزاتنا</a>
-<a href="#order-area">اطلب الآن</a>
+<a href="#home" onclick="showStorePage('home');return false">الرئيسية</a>
+<a href="#products-section" onclick="showStorePage('home');return false">المنتجات</a>
+<a href="#why-us" onclick="showStorePage('home');return false">مميزاتنا</a>
+<a href="#order-area" onclick="showStorePage('cart');return false">اطلب الآن</a>
 </nav>
-
 <a class="admin-link" href="admin.html">دخول الإدارة <span>↗</span></a>
 </header>
 
+<main class="page-wrap">
+<!-- صفحة الرئيسية: التصنيفات والمنتجات -->
+<section id="homePage" class="store-page">
 <section class="hero" id="home">
 <div class="hero-copy">
 <span class="eyebrow">كل احتياجاتك بمكان واحد</span>
 <h1>نوّر بيتك.. وجهّز شغلك<br><em>بأفضل الأدوات الكهربائية</em></h1>
 <p>تشكيلة واسعة من مستلزمات الكهرباء والإنارة بجودة تثق فيها وأسعار تناسبك.</p>
-<a class="hero-button" href="#products-section">تصفح المنتجات <b>←</b></a>
+<a class="hero-button" href="#products-section" onclick="showStorePage('home');return false">تصفح المنتجات <b>←</b></a>
 </div>
-
 <div class="hero-art" aria-hidden="true">
-<div class="glow"></div>
-<div class="bulb">💡</div>
-<div class="cable">〰</div>
-<div class="plug">🔌</div>
+<div class="glow"></div><div class="bulb">💡</div><div class="cable">〰</div><div class="plug">🔌</div>
 <div class="hero-stamp">جودة<br>تستحقها</div>
 </div>
-
 <div class="hero-lines"></div>
 </section>
-
-<main class="page-wrap">
 
 <section class="benefits" id="why-us">
 <div><b>✓</b><span><strong>جودة مضمونة</strong><small>منتجات مختارة بعناية</small></span></div>
@@ -81,226 +61,113 @@
 </section>
 
 <section class="section-heading" id="products-section">
-<div>
-<span class="eyebrow dark">اختَر اللي بناسبك</span>
-<h2>تسوّق منتجاتنا</h2>
-<p>ابحث عن المنتج أو اختر الصنف المناسب</p>
-</div>
+<div><span class="eyebrow dark">اختَر اللي بناسبك</span><h2>تسوّق منتجاتنا</h2><p>ابحث عن المنتج أو اختر الصنف المناسب</p></div>
 <span class="heading-star">✦</span>
 </section>
 
-
-
-
 <div class="categories-section" id="categoriesPage">
-    <h2>تصفح حسب الصنف</h2>
-    <div id="categories" class="categories-grid">
-        <p>جارٍ تحميل الأصناف...</p>
-    </div>
+<h2>تصفح حسب الصنف</h2>
+<div id="categories" class="categories-grid"><p>جارٍ تحميل الأصناف...</p></div>
 </div>
 
 <div id="categoryProductsPage" hidden>
-    <button type="button" onclick="backToCategories()" class="secondary">
-        ← رجوع للتصنيفات
-    </button>
-    <h2 id="selectedCategoryTitle"></h2>
+<button type="button" onclick="backToCategories()" class="secondary">← رجوع للتصنيفات</button>
+<h2 id="selectedCategoryTitle"></h2>
 </div>
 
-
-
-
-
-<div class="toolbar">
-    <label class="search-wrap">
-        <span>⌕</span>
-        <input id="search" placeholder="ابحث عن منتج أو صنف…" aria-label="ابحث عن منتج">
-    </label>
-
-    <label class="category-wrap">
-        <span>الصنف</span>
-        <select id="category">
-            <option value="">كل الأصناف</option>
-        </select>
-    </label>
-</div>
-
-
-
-
-
-
-
-
-
-<div class="shop-layout">
-
-<section class="catalog">
-<div class="catalog-title">
-<h3>أحدث المنتجات</h3>
-<span>تصفح واختر الكمية المطلوبة</span>
-</div>
-
-
-
-
-<div id="products" class="products">
-    <p>جارٍ تحميل المنتجات…</p>
-</div>
-
-
-
-
-
+<section id="dailyOffersSection" hidden>
+<div class="catalog-title"><h3>🔥 العروض والخصومات</h3><span>عروض المنتجات المتوفرة</span></div>
+<div id="dailyOffers" class="products"></div>
 </section>
 
+<div class="toolbar">
+<label class="search-wrap"><span>⌕</span><input id="search" placeholder="ابحث عن منتج أو صنف…" aria-label="ابحث عن منتج"></label>
+<label class="category-wrap"><span>الصنف</span><select id="category"><option value="">كل الأصناف</option></select></label>
+</div>
+
+<div class="shop-layout">
+<section class="catalog">
+<div class="catalog-title"><h3>أحدث المنتجات</h3><span>تصفح واختر الكمية المطلوبة</span></div>
+<div id="products" class="products"><p>جارٍ تحميل المنتجات…</p></div>
+</section>
+</div>
+</section>
+
+<!-- صفحة الطلبات -->
+<section id="ordersPage" class="store-page" hidden>
+<section class="section-heading">
+<div><span class="eyebrow dark">📦 متابعة مشترياتك</span><h2>طلباتي</h2><p>تابع حالة طلباتك السابقة أو عدّل الطلب المتاح للتعديل</p></div>
+</section>
+<div id="ordersPageMessage" role="status"></div>
+<div id="customerOrdersSection">
+<h3>📦 طلباتي السابقة</h3>
+<div id="customerOrders"><p>سجّل الدخول لعرض طلباتك.</p></div>
+</div>
+</section>
+
+<!-- صفحة السلة وإرسال الطلب -->
+<section id="cartPage" class="store-page" hidden>
+<section class="section-heading">
+<div><span class="eyebrow dark">🛒 مشترياتك</span><h2>سلة مشترياتك</h2><p>راجع المنتجات والكميات قبل إرسال الطلب</p></div>
+</section>
 <aside class="cartbox" id="order-area">
-
-<div class="cart-heading">
-<span class="cart-icon">🛒</span>
-<div>
-<h2>سلة مشترياتك</h2>
-<small>راجع طلبك قبل الإرسال</small>
-</div>
-</div>
-
+<div class="cart-heading"><span class="cart-icon">🛒</span><div><h2>سلة مشترياتك</h2><small>راجع طلبك قبل الإرسال</small></div></div>
 <div id="cart"></div>
-
-<div class="total">
-<span>المجموع الكلي</span>
-<strong><b id="total">0.00</b> د.أ</strong>
-</div>
-
+<div class="total"><span>المجموع الكلي</span><strong><b id="total">0.00</b> د.أ</strong></div>
 <form id="orderForm">
 <h3>بيانات الطلب</h3>
-
 <input name="shop_name" placeholder="اسم المحل / الزبون التجاري" required>
 <input name="customer_name" placeholder="اسم الشخص المسؤول" required>
 <input name="phone" type="tel" placeholder="رقم الهاتف" required>
 <input name="address" placeholder="المنطقة أو عنوان التوصيل">
 <textarea name="notes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-
 <button type="submit">إرسال الطلب <span>←</span></button>
 <p id="message" role="status"></p>
 </form>
-
 <p class="secure-note">🔒 بياناتك تستخدم لمتابعة طلبك فقط</p>
 </aside>
-
-</div>
-
-
-
-<!-- قسم حسابي -->
-<section class="account-section" id="accountSection">
-    <div class="section-heading">
-        <div>
-            <span class="eyebrow dark">👤 حساب الزبون</span>
-            <h2>حسابي</h2>
-            <p>سجّل دخولك لمتابعة بياناتك وطلباتك</p>
-        </div>
-    </div>
-
-    <div class="account-box">
-
-
-
-<p id="accountMessage" role="status"></p>
-
-
-        <div id="accountLogin">
-            <h3>تسجيل الدخول</h3>
-
-            <form id="customerLoginForm">
-                <input type="email" id="loginEmail"
-                       placeholder="البريد الإلكتروني" required>
-
-                <input type="password" id="loginPassword"
-                       placeholder="كلمة المرور" required>
-
-                <button type="submit">دخول إلى حسابي</button>
-            </form>
-
-            <p>ما عندك حساب؟</p>
-
-
-
-            <button type="button" id="showSignup">
-                إنشاء حساب جديد
-            </button>
-        </div>
-
-        <div id="accountSignup" hidden>
-            <h3>إنشاء حساب جديد</h3>
-
-            <form id="customerSignupForm">
-                <input type="text" id="signupName"
-                       placeholder="الاسم الكامل" required>
-
-                <input type="tel" id="signupPhone"
-                       placeholder="رقم الهاتف" required>
-
-                <input type="email" id="signupEmail"
-                       placeholder="البريد الإلكتروني" required>
-
-                <input type="password" id="signupPassword"
-                       placeholder="كلمة المرور (6 أحرف على الأقل)"
-                       minlength="6" required>
-
-                <button type="submit">إنشاء الحساب</button>
-            </form>
-
-            <button type="button" id="showLogin">
-                عندك حساب؟ تسجيل الدخول
-            </button>
-        </div>
-
-
-
-
-        <div id="accountProfile" hidden>
-    <h3>أهلًا بك في حسابك 👋</h3>
-
-    <p id="profileEmail"></p>
-
-    <form id="updateProfileForm">
-        <input type="text" id="profileNameInput"
-               placeholder="الاسم الكامل" required>
-
-        <input type="tel" id="profilePhoneInput"
-               placeholder="رقم الهاتف" required>
-
-        <button type="submit">حفظ التعديلات</button>
-    </form>
-
-
-
-
-    
-<button type="button" id="logoutBtn">
-    تسجيل الخروج
-</button>
-
-<div id="customerOrdersSection">
-    <h3>📦 طلباتي السابقة</h3>
-    <div id="customerOrders">
-        <p>جارٍ تحميل طلباتك...</p>
-    </div>
-</div>
-    
-
-
-
-
-
-</div>
-
-
-
-
 </section>
 
-
-
+<!-- صفحة حسابي -->
+<section id="accountSection" class="store-page account-section" hidden>
+<div class="section-heading">
+<div><span class="eyebrow dark">👤 حساب الزبون</span><h2>حسابي</h2><p>سجّل دخولك لمتابعة بياناتك وطلباتك</p></div>
+</div>
+<div class="account-box">
+<p id="accountMessage" role="status"></p>
+<div id="accountLogin">
+<h3>تسجيل الدخول</h3>
+<form id="customerLoginForm">
+<input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
+<input type="password" id="loginPassword" placeholder="كلمة المرور" required>
+<button type="submit">دخول إلى حسابي</button>
+</form>
+<p>ما عندك حساب؟</p>
+<button type="button" id="showSignup">إنشاء حساب جديد</button>
+</div>
+<div id="accountSignup" hidden>
+<h3>إنشاء حساب جديد</h3>
+<form id="customerSignupForm">
+<input type="text" id="signupName" placeholder="الاسم الكامل" required>
+<input type="tel" id="signupPhone" placeholder="رقم الهاتف" required>
+<input type="email" id="signupEmail" placeholder="البريد الإلكتروني" required>
+<input type="password" id="signupPassword" placeholder="كلمة المرور (6 أحرف على الأقل)" minlength="6" required>
+<button type="submit">إنشاء الحساب</button>
+</form>
+<button type="button" id="showLogin">عندك حساب؟ تسجيل الدخول</button>
+</div>
+<div id="accountProfile" hidden>
+<h3>أهلًا بك في حسابك 👋</h3>
+<p id="profileEmail"></p>
+<form id="updateProfileForm">
+<input type="text" id="profileNameInput" placeholder="الاسم الكامل" required>
+<input type="tel" id="profilePhoneInput" placeholder="رقم الهاتف" required>
+<button type="submit">حفظ التعديلات</button>
+</form>
+<button type="button" id="logoutBtn">تسجيل الخروج</button>
+</div>
+</div>
+</section>
 </main>
 
 <footer>
@@ -309,68 +176,48 @@
 <small>© جميع الحقوق محفوظة</small>
 </footer>
 
-<!-- شريط التنقل السفلي -->
-<nav class="bottom-nav">
-
-    <a href="#home" class="bottom-nav-item">
-        <span>🏠</span>
-        <small>الرئيسية</small>
-    </a>
-
-    <a href="#customerOrdersSection"
-       class="bottom-nav-item"
-       onclick="goToOrders(event)">
-        <span>📦</span>
-        <small>الطلبات</small>
-    </a>
-
-    
-<a href="#order-area" class="bottom-nav-item cart-nav-item">
-    <span class="cart-nav-icon">
-        🛒
-        <b id="bottomCartCount">0</b>
-    </span>
-    <small>السلة</small>
-</a>
-
-
-    <a href="#accountSection" class="bottom-nav-item">
-        <span>👤</span>
-        <small>حسابي</small>
-    </a>
-
+<nav class="bottom-nav" aria-label="التنقل الرئيسي">
+<a href="#home" class="bottom-nav-item active" data-page="home" onclick="showStorePage('home');return false"><span>🏠</span><small>الرئيسية</small></a>
+<a href="#ordersPage" class="bottom-nav-item" data-page="orders" onclick="goToOrders(event)"><span>📦</span><small>الطلبات</small></a>
+<a href="#cartPage" class="bottom-nav-item cart-nav-item" data-page="cart" onclick="showStorePage('cart');return false"><span class="cart-nav-icon">🛒<b id="bottomCartCount">0</b></span><small>السلة</small></a>
+<a href="#accountSection" class="bottom-nav-item" data-page="account" onclick="showStorePage('account');return false"><span>👤</span><small>حسابي</small></a>
 </nav>
 
-<script>
-function goToOrders(event) {
-    event.preventDefault();
-
-    const profile = document.getElementById('accountProfile');
-
-    if (profile.hidden) {
-        document.getElementById('accountSection')
-            .scrollIntoView({ behavior: 'smooth' });
-    } else {
-        document.getElementById('customerOrdersSection')
-            .scrollIntoView({ behavior: 'smooth' });
-    }
-}
-</script>
-
-<!-- أيقونة سلة المشتريات الثابتة -->
-<button type="button" class="floating-cart"
-        onclick="document.getElementById('order-area').scrollIntoView({behavior:'smooth'})">
-    🛒
-    <span id="floatingCartCount">0</span>
-</button>
+<button type="button" class="floating-cart" onclick="showStorePage('cart')">🛒 <span id="floatingCartCount">0</span></button>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
-
-
 <script src="config.js"></script>
 <script src="store.js"></script>
 
+<script>
+function showStorePage(page) {
+    const pages = {
+        home: document.getElementById('homePage'),
+        orders: document.getElementById('ordersPage'),
+        cart: document.getElementById('cartPage'),
+        account: document.getElementById('accountSection')
+    };
+    if (!pages[page]) return;
+    Object.keys(pages).forEach(key => pages[key].hidden = key !== page);
+    document.querySelectorAll('.bottom-nav-item').forEach(item => {
+        item.classList.toggle('active', item.dataset.page === page);
+    });
+    window.scrollTo({top: 0, behavior: 'smooth'});
+}
 
+async function goToOrders(event) {
+    if (event) event.preventDefault();
+    const profile = document.getElementById('accountProfile');
+    if (profile.hidden) {
+        showStorePage('account');
+        document.getElementById('accountMessage').textContent = 'سجّل الدخول أولاً لعرض طلباتك.';
+        return;
+    }
+    showStorePage('orders');
+    if (typeof loadCustomerOrders === 'function') await loadCustomerOrders();
+}
+
+</script>
 
 <script>
 if ('serviceWorker' in navigator) {
@@ -381,7 +228,5 @@ if ('serviceWorker' in navigator) {
     });
 }
 </script>
-
-
 </body>
 </html>
