@@ -272,18 +272,42 @@ function renderProducts(){
 
                 </div>
 
-                <label class="quantity-label" for="qty-${p.id}">
-                    الكمية المطلوبة
-                </label>
 
-                <input
-                    class="quantity-input"
-                    id="qty-${p.id}"
-                    type="number"
-                    min="1"
-                    step="1"
-                    value="1"
-                >
+
+
+
+               
+                 
+<label class="quantity-label" for="qty-${p.id}">
+    الكمية المطلوبة
+</label>
+
+<div class="quantity-control">
+    <button type="button"
+        onclick="changeProductQty(${p.id}, 1)">
+        +
+    </button>
+
+    <input
+        class="quantity-input"
+        id="qty-${p.id}"
+        type="number"
+        min="1"
+        step="1"
+        value="1"
+    >
+
+    <button type="button"
+        onclick="changeProductQty(${p.id}, -1)">
+        −
+    </button>
+</div>
+
+
+
+
+
+                
 
                 <button onclick="addToCart(${p.id})">
                     أضف للسلة
