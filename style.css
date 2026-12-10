@@ -902,3 +902,31 @@ body {
     }
 }
 
+/* عداد السلة في شريط التنقل */
+.cart-nav-icon {
+    position: relative;
+    display: inline-block;
+    font-size: 23px;
+}
+
+#bottomCartCount {
+    position: absolute;
+    top: -7px;
+    left: -10px;
+
+    min-width: 19px;
+    height: 19px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #e53935;
+    color: #fff;
+
+    border-radius: 50%;
+    font-size: 10px;
+    font-weight: 900;
+    font-family: 'Cairo', sans-serif;
+    padding: 0 4px;
+}
