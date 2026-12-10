@@ -407,14 +407,31 @@ function renderDailyOffers() {
                     الكمية المطلوبة
                 </label>
 
-                <input
-                    class="quantity-input"
-                    id="offer-qty-${p.id}"
-                    type="number"
-                    min="1"
-                    step="1"
-                    value="1"
-                >
+
+
+              <div class="quantity-control">
+    <button type="button"
+        onclick="changeOfferQty(${p.id}, 1)">
+        +
+    </button>
+
+    <input
+        class="quantity-input"
+        id="offer-qty-${p.id}"
+        type="number"
+        min="1"
+        step="1"
+        value="1"
+    >
+
+    <button type="button"
+        onclick="changeOfferQty(${p.id}, -1)">
+        −
+    </button>
+</div>
+
+
+
 
                 <button onclick="addOfferToCart(${p.id})">
                     أضف للسلة 🛒
