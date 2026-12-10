@@ -467,6 +467,24 @@ function showToast(message) {
 
 
 
+function changeProductQty(id, delta) {
+    const input = document.getElementById('qty-' + id);
+
+    if (!input) return;
+
+    let qty = Number(input.value) || 1;
+
+    qty += delta;
+
+    if (qty < 1) {
+        qty = 1;
+    }
+
+    input.value = qty;
+}
+
+
+
 function addToCart(id){
 const p=allProducts.find(x=>x.id===id);
 if(!p)return;
