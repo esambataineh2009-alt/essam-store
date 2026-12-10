@@ -309,7 +309,48 @@
 <small>© جميع الحقوق محفوظة</small>
 </footer>
 
+<!-- شريط التنقل السفلي -->
+<nav class="bottom-nav">
 
+    <a href="#home" class="bottom-nav-item">
+        <span>🏠</span>
+        <small>الرئيسية</small>
+    </a>
+
+    <a href="#customerOrdersSection"
+       class="bottom-nav-item"
+       onclick="goToOrders(event)">
+        <span>📦</span>
+        <small>الطلبات</small>
+    </a>
+
+    <a href="#order-area" class="bottom-nav-item">
+        <span>🛒</span>
+        <small>السلة</small>
+    </a>
+
+    <a href="#accountSection" class="bottom-nav-item">
+        <span>👤</span>
+        <small>حسابي</small>
+    </a>
+
+</nav>
+
+<script>
+function goToOrders(event) {
+    event.preventDefault();
+
+    const profile = document.getElementById('accountProfile');
+
+    if (profile.hidden) {
+        document.getElementById('accountSection')
+            .scrollIntoView({ behavior: 'smooth' });
+    } else {
+        document.getElementById('customerOrdersSection')
+            .scrollIntoView({ behavior: 'smooth' });
+    }
+}
+</script>
 
 <!-- أيقونة سلة المشتريات الثابتة -->
 <button type="button" class="floating-cart"
