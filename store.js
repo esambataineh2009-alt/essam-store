@@ -656,9 +656,17 @@ function renderCart(){
 
     document.getElementById('total').textContent = money(total);
 
-    const count = Object.values(cart).reduce((sum, qty) => {
-        return sum + Number(qty);
-    }, 0);
+
+
+
+    const count = Object.entries(cart).reduce((sum, [id, qty]) => {
+    const product = allProducts.find(p => p.id === Number(id));
+
+    return sum + (product ? Number(qty) : 0);
+}, 0);
+
+
+
 
 
 
