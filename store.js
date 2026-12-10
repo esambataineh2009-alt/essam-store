@@ -3,6 +3,20 @@ const sb = window.supabase.createClient(STORE_CONFIG.SUPABASE_URL, STORE_CONFIG.
 
 
 let allProducts=[], cart={};
+
+
+// حفظ السلة واسترجاعها
+try {
+    cart = JSON.parse(localStorage.getItem('store_cart')) || {};
+} catch (error) {
+    cart = {};
+}
+
+function saveCart() {
+    localStorage.setItem('store_cart', JSON.stringify(cart));
+}
+
+
 const money=n=>Number(n||0).toFixed(2);
 
 
