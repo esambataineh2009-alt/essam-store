@@ -597,6 +597,8 @@ function changeQty(id, delta) {
     }
 
     renderCart();
+
+    saveCart();
 }
 
 
