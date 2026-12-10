@@ -1470,6 +1470,8 @@ function addProductToEdit(orderId) {
 
 
 
+
+
 async function saveCustomerOrder(orderId) {
     const host = document.getElementById('edit-items-' + orderId);
 
@@ -1482,13 +1484,7 @@ async function saveCustomerOrder(orderId) {
     const items = [];
 
     for (const input of inputs) {
-
-        // تحويل الأرقام العربية إلى إنجليزية
-        const value = String(input.value)
-            .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
-            .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
-
-        const quantity = Number(value);
+        const quantity = Number(input.value);
         const productId = Number(input.dataset.productId);
 
         if (
@@ -1508,8 +1504,41 @@ async function saveCustomerOrder(orderId) {
         });
     }
 
+    // إذا حذف الزبون جميع المنتجات، نلغي الطلب
     if (!items.length) {
-        alert('يجب أن يحتوي الطلب على منتج واحد على الأقل.');
+        if (!confirm('هل تريد إلغاء الطلب بالكامل؟')) {
+            return;
+        }
+
+        const { data: { user }, error: userError } =
+            await sb.auth.getUser();
+
+        if (userError || !user) {
+            alert('يرجى تسجيل الدخول.');
+            return;
+        }
+
+        const { data, error } = await sb
+            .from('orders')
+            .update({ status: 'cancelled' })
+            .eq('id', orderId)
+            .eq('user_id', user.id)
+            .in('status', ['new', 'pending'])
+            .select('id')
+            .maybeSingle();
+
+        if (error) {
+            alert('تعذر إلغاء الطلب: ' + error.message);
+            return;
+        }
+
+        if (!data) {
+            alert('لم يتم إلغاء الطلب. تحقق من صلاحيات التعديل أو حالة الطلب.');
+            return;
+        }
+
+        alert('✅ تم إلغاء الطلب بنجاح.');
+        await loadCustomerOrders();
         return;
     }
 
@@ -1526,4 +1555,7 @@ async function saveCustomerOrder(orderId) {
     alert('✅ تم تعديل الطلب بنجاح!');
     await loadCustomerOrders();
 }
+
+
+
 
