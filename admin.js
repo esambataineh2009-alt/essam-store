@@ -173,7 +173,8 @@ const wholesaleMap = new Map(
 <label>سعر الجملة (د.أ)</label>
 <input type="number"
     id="wholesale-${p.id}"
-    value=""
+    
+value="${wholesaleMap.get(Number(p.id)) ?? ''}"
     min="0"
     step="0.01"
     placeholder="أدخل سعر الجملة">
