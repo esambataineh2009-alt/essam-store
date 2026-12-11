@@ -213,15 +213,20 @@ function selectOffers() {
                         ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
                         : ''}
 
-                    ${hasWholesalePrice(p) ? `
-                        <span style="background:#16833b;color:white;padding:5px 10px;border-radius:8px">
-                            🏪 سعر الجملة
-                        </span>
-                    ` : `
-                        <span style="background:#dc2626;color:white;padding:5px 10px;border-radius:8px">
-                            🔥 خصم ${discount}%
-                        </span>
-                    `}
+
+
+
+
+                <span style="background:#dc2626;color:white;padding:5px 10px;border-radius:8px">
+    🔥 خصم ${discount}%
+</span>
+
+
+
+
+
+
+                    
 
                     <h3>${esc(p.name)}</h3>
                     <p class="muted">${esc(p.description || p.category || '')}</p>
