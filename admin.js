@@ -148,6 +148,15 @@ async function loadProducts(){
                 min="0"
                 step="0.01">
 
+
+
+<label>سعر الجملة (د.أ)</label>
+<input type="number"
+    id="wholesale-${p.id}"
+    value=""
+    min="0"
+    step="0.01"
+    placeholder="أدخل سعر الجملة">
             <label>نسبة الخصم (%)</label>
             <input type="number"
                 id="discount-${p.id}"
