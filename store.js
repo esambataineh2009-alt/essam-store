@@ -779,18 +779,33 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
 
 
 async function initializeStore() {
-    await loadProducts();
-    await loadCategories();
-    renderCart();
+    console.log('بدأ تشغيل المتجر');
 
-    const { data: { user } } = await sb.auth.getUser();
+    try {
+        console.log('بدأ تحميل المنتجات');
+        await loadProducts();
+        console.log('انتهى تحميل المنتجات');
 
-    if (user) {
-        await loadCustomerProfile();
+        console.log('بدأ تحميل الأصناف');
+        await loadCategories();
+        console.log('انتهى تحميل الأصناف');
+
+        renderCart();
+
+        const { data: { user } } = await sb.auth.getUser();
+
+        if (user) {
+            await loadCustomerProfile();
+        }
+    } catch (error) {
+        console.error('خطأ تشغيل المتجر:', error);
     }
 }
 
 initializeStore();
+
+
+
 
 
 
