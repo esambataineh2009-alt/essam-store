@@ -1070,6 +1070,35 @@ document.getElementById('customerLoginForm').addEventListener('submit', async e 
 document.getElementById('profilePhoneInput').value =
     data.phone || '';
 
+
+// عرض حالة طلب تاجر الجملة
+const wholesaleForm = document.getElementById('wholesaleForm');
+const wholesaleStatus = document.getElementById('wholesaleStatus');
+
+document.getElementById('wholesaleStoreName').value =
+    data.store_name || '';
+
+document.getElementById('wholesaleCity').value =
+    data.city || '';
+
+if (data.merchant_status === 'approved') {
+    wholesaleStatus.textContent = '✅ تمت الموافقة على حسابك كتاجر جملة.';
+    wholesaleForm.hidden = true;
+
+} else if (data.merchant_status === 'pending') {
+    wholesaleStatus.textContent = '⏳ طلبك قيد المراجعة، بانتظار موافقة الإدارة.';
+    wholesaleForm.hidden = true;
+
+} else if (data.merchant_status === 'rejected') {
+    wholesaleStatus.textContent = '❌ تم رفض الطلب. يمكنك تعديل البيانات وإعادة التقديم.';
+    wholesaleForm.hidden = false;
+
+} else {
+    wholesaleStatus.textContent = 'يمكنك التقديم للحصول على أسعار الجملة.';
+    wholesaleForm.hidden = false;
+}
+
+
 await loadCustomerOrders();
 
 accountMessage.textContent = '';
