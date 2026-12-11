@@ -87,7 +87,14 @@ async function loadProducts() {
 
 
     async function loadCategories() {
-    const host = document.getElementById('categories');
+
+
+alert('وصلنا لدالة تحميل الأصناف');
+
+    const host =
+
+
+ document.getElementById('categories');
 
     try {
         host.innerHTML = '<p>جارٍ تحميل الأصناف...</p>';
