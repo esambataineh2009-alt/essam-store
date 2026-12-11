@@ -83,36 +83,50 @@ async function loadProducts() {
 }
 
 
-async function loadCategories() {
-    const { data, error } = await sb
-        .from('categories')
-        .select('*')
-        .order('name');
 
+
+
+    async function loadCategories() {
     const host = document.getElementById('categories');
 
+    try {
+        host.innerHTML = '<p>جارٍ تحميل الأصناف...</p>';
 
-if (error) {
-    host.innerHTML = `
-        <p style="color:red">
-            خطأ تحميل الأصناف: ${esc(error.message)}
-        </p>
-    `;
-    console.error('Categories Error:', error);
-    return;
+        const { data, error } = await sb
+            .from('categories')
+            .select('*')
+            .order('name');
+
+        if (error) throw error;
+
+        allCategories = data || [];
+
+        const sel = document.getElementById('category');
+
+        sel.innerHTML = '<option value="">كل الأصناف</option>' +
+            allCategories.map(c =>
+                `<option value="${esc(c.name)}">${esc(c.name)}</option>`
+            ).join('');
+
+        renderCategories();
+
+    } catch (error) {
+        console.error('Categories Error:', error);
+
+        host.innerHTML = `
+            <p style="color:red">
+                تعذر تحميل الأصناف: ${esc(error.message)}
+            </p>
+        `;
+    }
 }
     
+    
 
-    allCategories = data || [];
 
-    const sel = document.getElementById('category');
-    sel.innerHTML = '<option value="">كل الأصناف</option>' +
-        allCategories.map(c =>
-            `<option value="${esc(c.name)}">${esc(c.name)}</option>`
-        ).join('');
 
-    renderCategories();
-}
+
+
 
 
 function renderCategories() {
