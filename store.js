@@ -86,6 +86,9 @@ if (user) {
         .eq('id', user.id)
         .maybeSingle();
 
+
+alert('حالة حساب التاجر: ' + (profile?.merchant_status || 'غير موجودة') + '\nخطأ: ' + (profileError?.message || 'لا يوجد'));
+
     if (!profileError && profile?.merchant_status === 'approved') {
         const { data: wholesalePrices, error: wholesaleError } =
             await sb.rpc('get_approved_wholesale_prices');
