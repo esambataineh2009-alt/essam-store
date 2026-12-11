@@ -242,13 +242,14 @@ function selectOffers() {
     });
 }
 
-
-// اختيار تصنيف
 function selectCategory(name) {
     document.getElementById('category').value = name;
     document.getElementById('categoriesPage').hidden = true;
     document.getElementById('categoryProductsPage').hidden = false;
     document.getElementById('selectedCategoryTitle').textContent = name;
+
+    const offersSection = document.getElementById('dailyOffersSection');
+    if (offersSection) offersSection.hidden = true;
 
     renderProducts();
 
@@ -257,6 +258,11 @@ function selectCategory(name) {
         block: 'start'
     });
 }
+
+
+
+
+
 
 
 // العودة للتصنيفات
