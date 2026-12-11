@@ -232,11 +232,17 @@ function selectOffers() {
                     <p class="muted">${esc(p.description || p.category || '')}</p>
 
                     <div class="price">
-                        ${!hasWholesalePrice(p) ? `
-                            <span style="text-decoration:line-through;color:#888">
-                                ${money(p.price)} د.أ
-                            </span>
-                        ` : ''}
+
+
+
+
+      <span style="text-decoration:line-through;color:#888">
+    ${money(p.price)} د.أ
+</span>                 
+
+
+
+
 
                         <div style="color:#16a34a;font-size:22px;font-weight:bold">
                             ${money(final)} د.أ
