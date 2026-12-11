@@ -139,6 +139,9 @@ async function loadCategories() {
 }
 
 
+
+
+
 // عرض التصنيفات
 function renderCategories() {
     const host = document.getElementById('categories');
@@ -147,27 +150,22 @@ function renderCategories() {
     const categorySelect = document.getElementById('category');
     const selected = categorySelect ? categorySelect.value : '';
 
-    host.innerHTML = `
-        <div class="category-card"
-             onclick="selectOffers()"
-             style="cursor:pointer">
-            <div style="font-size:45px;padding:25px">🔥</div>
-            <h3>العروض</h3>
-        </div>
-    ` + (
-        allCategories.length
-            ? allCategories.map(c => `
-                <div class="category-card ${selected === c.name ? 'active' : ''}"
-                     onclick="selectCategory('${esc(c.name).replace(/'/g, '&#39;')}')">
-                    ${c.image_url
-                        ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}">`
-                        : '<div style="font-size:45px;padding:25px">📦</div>'}
-                    <h3>${esc(c.name)}</h3>
-                </div>
-            `).join('')
-            : '<p>لا توجد أصناف حالياً</p>'
-    );
+    host.innerHTML = allCategories.length
+        ? allCategories.map(c => `
+            <div class="category-card ${selected === c.name ? 'active' : ''}"
+                 onclick="selectCategory('${esc(c.name).replace(/'/g, '&#39;')}')">
+                ${c.image_url
+                    ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}">`
+                    : '<div style="font-size:45px;padding:25px">📦</div>'}
+                <h3>${esc(c.name)}</h3>
+            </div>
+        `).join('')
+        : '<p>لا توجد أصناف حالياً</p>';
 }
+
+
+
+
 
 
 // عرض العروض
