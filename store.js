@@ -31,22 +31,58 @@ function finalPrice(p){
 
 
 
-async function loadProducts(){
- const {data,error}=await sb.from('products').select('*').eq('is_active',true).order('name');
- const host=document.getElementById('products');
- if(error){host.innerHTML='<p>تعذر تحميل المنتجات. تأكد من إعداد صلاحيات المنتجات (RLS) ثم حدّث الصفحة.</p>';return}
 
 
 
- allProducts = data || [];
-renderProducts();
-renderDailyOffers();
+async function loadProducts() {
+    const { data, error } = await sb
+        .from('products')
+        .select('*')
+        .eq('is_active', true)
+        .order('name');
 
-renderCart();
+    const host = document.getElementById('products');
 
+    if (error) {
+        host.innerHTML = '<p>تعذر تحميل المنتجات. تأكد من إعداد صلاحيات المنتجات (RLS) ثم حدّث الصفحة.</p>';
+        return;
+    }
+
+    allProducts = data || [];
+
+    // جلب أسعار الجملة للحسابات المعتمدة فقط
+    const { data: { user } } = await sb.auth.getUser();
+
+    if (user) {
+        const { data: wholesalePrices, error: wholesaleError } =
+            await sb.rpc('get_approved_wholesale_prices');
+
+        if (!wholesaleError && wholesalePrices) {
+            const pricesMap = new Map(
+                wholesalePrices.map(item => [
+                    Number(item.product_id),
+                    Number(item.wholesale_price)
+                ])
+            );
+
+            allProducts = allProducts.map(product => ({
+                ...product,
+                wholesale_price: pricesMap.has(Number(product.id))
+                    ? pricesMap.get(Number(product.id))
+                    : null
+            }));
+        } else if (wholesaleError) {
+            console.warn('تعذر تحميل أسعار الجملة:', wholesaleError.message);
+        }
+    }
+
+    renderProducts();
+    renderDailyOffers();
+    renderCart();
 }
 
-let allCategories = [];
+
+
 
 async function loadCategories() {
     const { data, error } = await sb
