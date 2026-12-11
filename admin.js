@@ -126,10 +126,30 @@ const payload={name:f.get('name'),price:Number(f.get('price')),stock:Number(f.ge
 async function loadProducts(){
     const host = document.getElementById('adminProducts');
 
-    const {data,error} = await sb
-        .from('products')
-        .select('*')
-        .order('created_at',{ascending:false});
+
+
+
+const {data,error} = await sb
+    .from('products')
+    .select('*')
+    .order('created_at',{ascending:false});
+
+const {data: wholesalePrices, error: wholesaleError} = await sb
+    .from('product_wholesale_prices')
+    .select('product_id, wholesale_price');
+
+if (wholesaleError) {
+    host.textContent = 'تعذر تحميل أسعار الجملة: ' + wholesaleError.message;
+    return;
+}
+
+const wholesaleMap = new Map(
+    (wholesalePrices || []).map(item => [
+        Number(item.product_id),
+        item.wholesale_price
+    ])
+);
+
 
     if(error){
         host.textContent = 'تعذر تحميل المنتجات: ' + error.message;
