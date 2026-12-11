@@ -95,7 +95,7 @@ if (user) {
 
 
 
-alert('عدد أسعار الجملة: ' + (wholesalePrices?.length ?? 'غير معروف') + '\nخطأ: ' + (wholesaleError?.message || 'لا يوجد'));
+
 
 
 
