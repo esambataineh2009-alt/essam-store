@@ -86,7 +86,7 @@ if (user) {
         .maybeSingle();
 
 
-alert('حالة حساب التاجر: ' + (profile?.merchant_status || 'غير موجودة') + '\nخطأ: ' + (profileError?.message || 'لا يوجد'));
+
 
     if (!profileError && profile?.merchant_status === 'approved') {
         const { data: wholesalePrices, error: wholesaleError } =
