@@ -367,7 +367,17 @@ function renderProducts() {
 
     host.innerHTML = list.length
         ? list.map(p => {
-            const discount = Number(p.discount_percent || 0);
+
+
+
+         const discount = Number(p.discount_percent || 0);
+const oldPrice = hasWholesalePrice(p)
+    ? Number(p.wholesale_price)
+    : Number(p.price || 0);
+
+
+
+
             const final = finalPrice(p);
 
             return `
@@ -402,7 +412,7 @@ function renderProducts() {
             ${money(final)} د.أ
         </div>
     ` : `
-        ${money(p.price)} د.أ
+        ${money(oldPrice)} د.أ
     `}
 </div>             
 
