@@ -396,7 +396,7 @@ const oldPrice = hasWholesalePrice(p)
        <div class="price">
     ${discount > 0 ? `
         <span style="text-decoration:line-through;color:#888;font-size:14px">
-            ${money(p.price)} د.أ
+            ${money(oldPrice)} د.أ
         </span>
         <span style="background:#dc2626;color:white;padding:4px 8px;border-radius:6px;font-size:13px;margin:5px">
             🔥 خصم ${discount}%
