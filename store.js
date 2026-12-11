@@ -71,9 +71,22 @@ async function loadProducts() {
         wholesale_price: null
     }));
 
+
+
+
+
+
+
     const { data: { user } } = await sb.auth.getUser();
 
-    if (user) {
+if (user) {
+    const { data: profile, error: profileError } = await sb
+        .from('customer_profiles')
+        .select('merchant_status')
+        .eq('id', user.id)
+        .maybeSingle();
+
+    if (!profileError && profile?.merchant_status === 'approved') {
         const { data: wholesalePrices, error: wholesaleError } =
             await sb.rpc('get_approved_wholesale_prices');
 
@@ -98,6 +111,10 @@ async function loadProducts() {
             );
         }
     }
+}
+
+
+
 
     renderProducts();
     renderDailyOffers();
