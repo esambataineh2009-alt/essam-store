@@ -1,6 +1,6 @@
 code = r'''const sb = window.supabase.createClient(STORE_CONFIG.SUPABASE_URL, STORE_CONFIG.SUPABASE_PUBLISHABLE_KEY);
 
-let allProducts = [], cart = {};
+let allProducts = [], allCategories = [], cart = {};
 
 // حفظ السلة واسترجاعها
 try {
