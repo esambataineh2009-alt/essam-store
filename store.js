@@ -755,6 +755,8 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
 
 // تحميل البيانات عند فتح الموقع
 
+
+
 async function initializeStore() {
     await loadProducts();
     await loadCategories();
@@ -768,6 +770,7 @@ async function initializeStore() {
 }
 
 initializeStore();
+
 
 
 /* ===== حسابي - تسجيل الدخول وإنشاء الحساب ===== */
