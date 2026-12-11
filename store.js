@@ -27,19 +27,19 @@ function hasWholesalePrice(p) {
 
 
 
-function finalPrice(p) {
-    if (hasWholesalePrice(p)) {
-        return Number(p.wholesale_price);
-    }
 
-    const price = Number(p.price || 0);
+    function finalPrice(p) {
     const discount = Number(p.discount_percent || 0);
 
+    const basePrice = hasWholesalePrice(p)
+        ? Number(p.wholesale_price)
+        : Number(p.price || 0);
+
     if (discount > 0) {
-        return price * (1 - discount / 100);
+        return basePrice * (1 - discount / 100);
     }
 
-    return price;
+    return basePrice;
 }
 
 
