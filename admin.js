@@ -612,3 +612,80 @@ async function deleteCategory(id) {
 }
         
     
+async function loadWholesaleRequests() {
+    const host = document.getElementById('wholesaleRequests');
+    host.textContent = 'جارٍ تحميل الطلبات...';
+
+    const { data, error } = await sb
+        .from('customer_profiles')
+        .select('id, full_name, phone, store_name, city, created_at')
+        .eq('merchant_status', 'pending')
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        host.textContent = 'تعذر تحميل الطلبات: ' + error.message;
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        host.textContent = 'لا توجد طلبات جديدة حالياً.';
+        return;
+    }
+
+    host.innerHTML = data.map(p => `
+        <div class="cartline" style="display:block;margin-bottom:12px;padding:15px">
+            <h3>${esc(p.full_name || 'بدون اسم')}</h3>
+            <p>📱 الهاتف: ${esc(p.phone || 'غير متوفر')}</p>
+            <p>🏪 المحل: ${esc(p.store_name || 'غير متوفر')}</p>
+            <p>📍 المدينة: ${esc(p.city || 'غير متوفرة')}</p>
+            <div class="wholesale-actions">
+                <button class="approve-btn" onclick="approveWholesale('${p.id}')">
+                    ✅ موافقة
+                </button>
+                <button class="reject-btn" onclick="rejectWholesale('${p.id}')">
+                    ❌ رفض
+                </button>
+            </div>
+        </div>
+    `).join('');
+}
+
+async function approveWholesale(id) {
+    if (!confirm('هل تريد الموافقة على طلب التاجر؟')) return;
+
+    const { error } = await sb
+        .from('customer_profiles')
+        .update({
+            account_type: 'wholesale',
+            merchant_status: 'approved'
+        })
+        .eq('id', id);
+
+    if (error) {
+        alert('تعذرت الموافقة: ' + error.message);
+        return;
+    }
+
+    alert('✅ تمت الموافقة على التاجر.');
+    await loadWholesaleRequests();
+}
+
+async function rejectWholesale(id) {
+    if (!confirm('هل تريد رفض طلب التاجر؟')) return;
+
+    const { error } = await sb
+        .from('customer_profiles')
+        .update({
+            account_type: 'retail',
+            merchant_status: 'rejected'
+        })
+        .eq('id', id);
+
+    if (error) {
+        alert('تعذر رفض الطلب: ' + error.message);
+        return;
+    }
+
+    alert('تم رفض الطلب.');
+    await loadWholesaleRequests();
+}
