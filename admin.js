@@ -1,49 +1,90 @@
-const sb=window.supabase.createClient(STORE_CONFIG.SUPABASE_URL,STORE_CONFIG.SUPABASE_PUBLISHABLE_KEY);
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const money=n=>Number(n||0).toFixed(2);
-const loginPanel=document.getElementById('loginPanel'),dash=document.getElementById('dashboard');
+
+const sb = window.supabase.createClient(
+    STORE_CONFIG.SUPABASE_URL,
+    STORE_CONFIG.SUPABASE_PUBLISHABLE_KEY
+);
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+}[c]));
+
+const money = n => Number(n || 0).toFixed(2);
+
+const loginPanel = document.getElementById('loginPanel');
+const dash = document.getElementById('dashboard');
 
 
+// ==============================
+// تسجيل الدخول والجلسة
+// ==============================
 
+async function checkSession() {
+    const { data: { session }, error } = await sb.auth.getSession();
 
-
-async function checkSession(){
-    const {data:{session}} = await sb.auth.getSession();
+    if (error) {
+        alert('تعذر التحقق من الجلسة: ' + error.message);
+        return;
+    }
 
     alert(session?.user?.email || 'لا يوجد إيميل داخل الجلسة');
 
-    if(session){
-        loginPanel.hidden=true;
-        dash.hidden=false;
+    if (session) {
+        loginPanel.hidden = true;
+        dash.hidden = false;
         await loadAll();
-    }else{
-        loginPanel.hidden=false;
-        dash.hidden=true;
+    } else {
+        loginPanel.hidden = false;
+        dash.hidden = true;
     }
 }
 
+document.getElementById('loginForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const f = new FormData(e.target);
+
+    const { error } = await sb.auth.signInWithPassword({
+        email: f.get('email'),
+        password: f.get('password')
+    });
+
+    document.getElementById('loginMsg').textContent =
+        error ? error.message : 'تم الدخول';
+
+    if (!error) {
+        await checkSession();
+    }
+});
+
+document.getElementById('logout').addEventListener('click', async () => {
+    await sb.auth.signOut();
+    await checkSession();
+});
+
+document.getElementById('refresh').addEventListener('click', loadAll);
 
 
-document.getElementById('loginForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target);const {error}=await sb.auth.signInWithPassword({email:f.get('email'),password:f.get('password')});document.getElementById('loginMsg').textContent=error?error.message:'تم الدخول';if(!error)checkSession()});
-document.getElementById('logout').addEventListener('click',async()=>{await sb.auth.signOut();checkSession()});
-document.getElementById('refresh').addEventListener('click',loadAll);
+// ==============================
+// تحميل بيانات لوحة الإدارة
+// ==============================
 
-
-
-async function loadAll(){
+async function loadAll() {
     await Promise.all([
         loadOrders(),
         loadProducts(),
-        loadCategoriesAdmin()
+        loadCategoriesAdmin(),
+        loadWholesaleRequests()
     ]);
 }
 
 
-
-
-
-
-
+// ==============================
+// إدارة الطلبات
+// ==============================
 
 async function loadOrders() {
     const host = document.getElementById('orders');
@@ -60,7 +101,7 @@ async function loadOrders() {
     }
 
     host.innerHTML = (data || []).length
-        ? (data || []).map(o => {
+        ? data.map(o => {
             const labels = {
                 new: 'جديد',
                 processing: 'قيد التجهيز',
@@ -80,9 +121,16 @@ async function loadOrders() {
                         </span>
                     </div>
 
-                    <p>الاسم: ${esc(o.customer_name)} | الهاتف: ${esc(o.phone)} | العنوان: ${esc(o.address || '—')}</p>
+                    <p>
+                        الاسم: ${esc(o.customer_name)}
+                        | الهاتف: ${esc(o.phone)}
+                        | العنوان: ${esc(o.address || '—')}
+                    </p>
 
-                    <p>التاريخ: ${new Date(o.created_at).toLocaleString('ar-JO')}</p>
+                    <p>
+                        التاريخ:
+                        ${new Date(o.created_at).toLocaleString('ar-JO')}
+                    </p>
 
                     <div class="order-items">
                         ${(o.order_items || []).map(i =>
@@ -106,55 +154,153 @@ async function loadOrders() {
         : 'لا توجد طلبات حتى الآن.';
 }
 
+async function updateStatus(id, status) {
+    const { error } = await sb
+        .from('orders')
+        .update({ status })
+        .eq('id', id);
 
-
-
-
-
-
-async function updateStatus(id,status){const {error}=await sb.from('orders').update({status}).eq('id',id);if(error)alert('تعذر تغيير الحالة: '+error.message);else loadOrders()}
-const imageInput=document.getElementById('productImage');
-imageInput.addEventListener('change',()=>{const file=imageInput.files?.[0],preview=document.getElementById('imagePreview');if(!file){preview.innerHTML='';return}if(!file.type.startsWith('image/')){alert('اختَر ملف صورة فقط');imageInput.value='';preview.innerHTML='';return}if(file.size>5*1024*1024){alert('حجم الصورة يجب ألا يتجاوز 5 ميغابايت');imageInput.value='';preview.innerHTML='';return}preview.innerHTML=`<img src="${URL.createObjectURL(file)}" alt="معاينة الصورة" style="max-width:180px;max-height:180px;border-radius:10px;object-fit:contain">`});
-document.getElementById('productForm').addEventListener('submit',async e=>{e.preventDefault();const f=new FormData(e.target),msg=document.getElementById('productMsg'),file=imageInput.files?.[0];msg.textContent='جارٍ إضافة المنتج…';let imageUrl=f.get('image_url')||null;
-if(file){const ext=(file.name.split('.').pop()||'jpg').toLowerCase().replace(/[^a-z0-9]/g,'')||'jpg',path=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;const {error:uploadError}=await sb.storage.from('product-images').upload(path,file,{cacheControl:'3600',upsert:false,contentType:file.type});if(uploadError){msg.textContent='تعذر رفع الصورة: '+uploadError.message+' (تأكد من إعداد Storage)';return}imageUrl=sb.storage.from('product-images').getPublicUrl(path).data.publicUrl}
-const payload={name:f.get('name'),price:Number(f.get('price')),stock:Number(f.get('stock')||0),category:f.get('category')||null,image_url:imageUrl,description:f.get('description')||null,is_active:true};const {error}=await sb.from('products').insert(payload);msg.textContent=error?'تعذر الإضافة: '+error.message:'تمت إضافة المنتج';if(!error){e.target.reset();document.getElementById('imagePreview').innerHTML='';loadProducts()}});
-
-
-
-
-
-async function loadProducts(){
-    const host = document.getElementById('adminProducts');
-
-
-
-
-const {data,error} = await sb
-    .from('products')
-    .select('*')
-    .order('created_at',{ascending:false});
-
-const {data: wholesalePrices, error: wholesaleError} = await sb
-    .from('product_wholesale_prices')
-    .select('product_id, wholesale_price');
-
-if (wholesaleError) {
-    host.textContent = 'تعذر تحميل أسعار الجملة: ' + wholesaleError.message;
-    return;
+    if (error) {
+        alert('تعذر تغيير الحالة: ' + error.message);
+    } else {
+        await loadOrders();
+    }
 }
 
-const wholesaleMap = new Map(
-    (wholesalePrices || []).map(item => [
-        Number(item.product_id),
-        item.wholesale_price
-    ])
-);
+
+// ==============================
+// إضافة المنتجات
+// ==============================
+
+const imageInput = document.getElementById('productImage');
+
+imageInput.addEventListener('change', () => {
+    const file = imageInput.files?.[0];
+    const preview = document.getElementById('imagePreview');
+
+    if (!file) {
+        preview.innerHTML = '';
+        return;
+    }
+
+    if (!file.type.startsWith('image/')) {
+        alert('اختَر ملف صورة فقط');
+        imageInput.value = '';
+        preview.innerHTML = '';
+        return;
+    }
+
+    if (file.size > 5 * 1024 * 1024) {
+        alert('حجم الصورة يجب ألا يتجاوز 5 ميغابايت');
+        imageInput.value = '';
+        preview.innerHTML = '';
+        return;
+    }
+
+    preview.innerHTML = `
+        <img
+            src="${URL.createObjectURL(file)}"
+            alt="معاينة الصورة"
+            style="max-width:180px;max-height:180px;border-radius:10px;object-fit:contain"
+        >
+    `;
+});
+
+document.getElementById('productForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const f = new FormData(e.target);
+    const msg = document.getElementById('productMsg');
+    const file = imageInput.files?.[0];
+
+    msg.textContent = 'جارٍ إضافة المنتج…';
+
+    let imageUrl = f.get('image_url') || null;
+
+    if (file) {
+        const ext = (file.name.split('.').pop() || 'jpg')
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, '') || 'jpg';
+
+        const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+
+        const { error: uploadError } = await sb.storage
+            .from('product-images')
+            .upload(path, file, {
+                cacheControl: '3600',
+                upsert: false,
+                contentType: file.type
+            });
+
+        if (uploadError) {
+            msg.textContent = 'تعذر رفع الصورة: ' + uploadError.message +
+                ' (تأكد من إعداد Storage)';
+            return;
+        }
+
+        imageUrl = sb.storage
+            .from('product-images')
+            .getPublicUrl(path).data.publicUrl;
+    }
+
+    const payload = {
+        name: f.get('name'),
+        price: Number(f.get('price')),
+        stock: Number(f.get('stock') || 0),
+        category: f.get('category') || null,
+        image_url: imageUrl,
+        description: f.get('description') || null,
+        is_active: true
+    };
+
+    const { error } = await sb
+        .from('products')
+        .insert(payload);
+
+    msg.textContent = error
+        ? 'تعذر الإضافة: ' + error.message
+        : 'تمت إضافة المنتج';
+
+    if (!error) {
+        e.target.reset();
+        document.getElementById('imagePreview').innerHTML = '';
+        await loadProducts();
+    }
+});
 
 
-    if(error){
+// ==============================
+// عرض المنتجات وأسعار الجملة
+// ==============================
+
+async function loadProducts() {
+    const host = document.getElementById('adminProducts');
+
+    const { data, error } = await sb
+        .from('products')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+    if (error) {
         host.textContent = 'تعذر تحميل المنتجات: ' + error.message;
         return;
     }
+
+    const { data: wholesalePrices, error: wholesaleError } = await sb
+        .from('product_wholesale_prices')
+        .select('product_id, wholesale_price');
+
+    if (wholesaleError) {
+        host.textContent = 'تعذر تحميل أسعار الجملة: ' + wholesaleError.message;
+        return;
+    }
+
+    const wholesaleMap = new Map(
+        (wholesalePrices || []).map(item => [
+            Number(item.product_id),
+            item.wholesale_price
+        ])
+    );
 
     host.innerHTML = (data || []).map(p => `
         <div class="cartline" style="display:block;margin-bottom:15px;padding:12px">
@@ -162,47 +308,58 @@ const wholesaleMap = new Map(
             <h3>${esc(p.name)}</h3>
 
             <label>السعر الأصلي (د.أ)</label>
-            <input type="number"
+            <input
+                type="number"
                 id="price-${p.id}"
                 value="${p.price}"
                 min="0"
-                step="0.01">
+                step="0.01"
+            >
 
+            <label>سعر الجملة (د.أ)</label>
+            <input
+                type="number"
+                id="wholesale-${p.id}"
+                value="${wholesaleMap.get(Number(p.id)) ?? ''}"
+                min="0"
+                step="0.01"
+                placeholder="أدخل سعر الجملة"
+            >
 
-
-<label>سعر الجملة (د.أ)</label>
-<input type="number"
-    id="wholesale-${p.id}"
-    
-value="${wholesaleMap.get(Number(p.id)) ?? ''}"
-    min="0"
-    step="0.01"
-    placeholder="أدخل سعر الجملة">
             <label>نسبة الخصم (%)</label>
-            <input type="number"
+            <input
+                type="number"
                 id="discount-${p.id}"
                 value="${p.discount_percent || 0}"
                 min="0"
                 max="100"
-                step="1">
+                step="1"
+            >
 
             <p id="final-${p.id}">
                 السعر بعد الخصم:
-                ${money(p.price * (1 - (p.discount_percent || 0) / 100))} د.أ
+                ${money(p.price * (1 - (p.discount_percent || 0) / 100))}
+                د.أ
             </p>
 
-            <button class="small-btn"
-                onclick="saveProductPrice(${p.id})">
+            <button
+                class="small-btn"
+                onclick="saveProductPrice(${p.id})"
+            >
                 حفظ السعر والخصم
             </button>
 
-            <button class="small-btn"
-                onclick="toggleProduct(${p.id},${!p.is_active})">
-                ${p.is_active?'إخفاء':'إظهار'}
+            <button
+                class="small-btn"
+                onclick="toggleProduct(${p.id},${!p.is_active})"
+            >
+                ${p.is_active ? 'إخفاء' : 'إظهار'}
             </button>
 
-            <button class="small-btn"
-                onclick="deleteProduct(${p.id})">
+            <button
+                class="small-btn"
+                onclick="deleteProduct(${p.id})"
+            >
                 حذف
             </button>
 
@@ -211,12 +368,9 @@ value="${wholesaleMap.get(Number(p.id)) ?? ''}"
 }
 
 
-
-
-
-
-
-
+// ==============================
+// حفظ أسعار التجزئة والجملة
+// ==============================
 
 async function saveProductPrice(id) {
     const price = Number(document.getElementById(`price-${id}`).value);
@@ -289,49 +443,51 @@ async function saveProductPrice(id) {
 }
 
 
+// ==============================
+// إظهار وإخفاء وحذف المنتجات
+// ==============================
 
-  
+async function toggleProduct(id, is_active) {
+    const { error } = await sb
+        .from('products')
+        .update({ is_active })
+        .eq('id', id);
 
+    if (error) {
+        alert(error.message);
+    } else {
+        await loadProducts();
+    }
+}
 
-
-
-
-
-async function toggleProduct(id,is_active){const {error}=await sb.from('products').update({is_active}).eq('id',id);if(error)alert(error.message);else loadProducts()}
 async function deleteProduct(id) {
-  if (!confirm('هل أنت متأكد من حذف هذا المنتج نهائياً؟')) return;
+    if (!confirm('هل أنت متأكد من حذف هذا المنتج نهائياً؟')) return;
 
-  const { data, error } = await sb
-    .from('products')
-    .delete()
-    .eq('id', id)
-    .select();
+    const { data, error } = await sb
+        .from('products')
+        .delete()
+        .eq('id', id)
+        .select();
 
-  if (error) {
-    alert('فشل حذف المنتج: ' + error.message);
-    return;
-  }
+    if (error) {
+        alert('فشل حذف المنتج: ' + error.message);
+        return;
+    }
 
-  if (!data || data.length === 0) {
-    alert('لم يتم حذف المنتج. قد لا تملك صلاحية الحذف.');
-    return;
-  }
+    if (!data || data.length === 0) {
+        alert('لم يتم حذف المنتج. قد لا تملك صلاحية الحذف.');
+        return;
+    }
 
-  alert('تم حذف المنتج بنجاح');
-  await loadProducts();
+    alert('تم حذف المنتج بنجاح');
+    await loadProducts();
 }
 
 
+// ==============================
+// إدارة صور الأصناف
+// ==============================
 
-
-
-
-
-
-
-    
-    
-// إدارة الأصناف
 const categoryImageInput = document.getElementById('categoryImage');
 
 categoryImageInput.addEventListener('change', () => {
@@ -357,15 +513,18 @@ categoryImageInput.addEventListener('change', () => {
         return;
     }
 
-    preview.innerHTML = `<img src="${URL.createObjectURL(file)}"
-        style="max-width:180px;max-height:150px;object-fit:contain;border-radius:10px">`;
+    preview.innerHTML = `
+        <img
+            src="${URL.createObjectURL(file)}"
+            style="max-width:180px;max-height:150px;object-fit:contain;border-radius:10px"
+        >
+    `;
 });
 
 
-
-
-
- 
+// ==============================
+// تحميل الأصناف
+// ==============================
 
 async function loadCategoriesAdmin() {
     const host = document.getElementById('adminCategories');
@@ -383,7 +542,6 @@ async function loadCategoriesAdmin() {
 
     const categories = data || [];
 
-    // تحديث قائمة تصنيف المنتج
     if (select) {
         const oldValue = select.value;
 
@@ -401,7 +559,6 @@ async function loadCategoriesAdmin() {
         }
     }
 
-    // عرض الأصناف في لوحة الإدارة
     host.innerHTML = categories.map(c => `
         <div class="cartline">
             <span>
@@ -410,22 +567,28 @@ async function loadCategoriesAdmin() {
                     : '📦'}
                 ${esc(c.name)}
             </span>
+
             <span>
-                <button class="small-btn" onclick="changeCategoryImage(${c.id})">تغيير الصورة</button>
-                <button class="small-btn" onclick="editCategory(${c.id})">تعديل الاسم</button>
-                <button class="small-btn" onclick="deleteCategory(${c.id})">حذف</button>
+                <button class="small-btn" onclick="changeCategoryImage(${c.id})">
+                    تغيير الصورة
+                </button>
+
+                <button class="small-btn" onclick="editCategory(${c.id})">
+                    تعديل الاسم
+                </button>
+
+                <button class="small-btn" onclick="deleteCategory(${c.id})">
+                    حذف
+                </button>
             </span>
         </div>
     `).join('') || 'لا توجد أصناف حالياً.';
 }
 
-    
-               
 
-
-
-
-
+// ==============================
+// إضافة صنف جديد
+// ==============================
 
 document.getElementById('categoryForm').addEventListener('submit', async e => {
     e.preventDefault();
@@ -442,7 +605,8 @@ document.getElementById('categoryForm').addEventListener('submit', async e => {
 
     if (file) {
         const ext = (file.name.split('.').pop() || 'jpg')
-            .toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, '') || 'jpg';
 
         const path = `categories/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
 
@@ -459,7 +623,9 @@ document.getElementById('categoryForm').addEventListener('submit', async e => {
             return;
         }
 
-        imageUrl = sb.storage.from('product-images').getPublicUrl(path).data.publicUrl;
+        imageUrl = sb.storage
+            .from('product-images')
+            .getPublicUrl(path).data.publicUrl;
     }
 
     const { error } = await sb.from('categories').insert({
@@ -473,25 +639,41 @@ document.getElementById('categoryForm').addEventListener('submit', async e => {
     }
 
     msg.textContent = 'تمت إضافة الصنف بنجاح';
+
     e.target.reset();
     document.getElementById('categoryImagePreview').innerHTML = '';
 
     await loadCategoriesAdmin();
 });
 
+
+// ==============================
+// تعديل اسم الصنف
+// ==============================
+
 async function editCategory(id) {
-    const { data } = await sb.from('categories').select('*').eq('id', id).single();
-    if (!data) return;
+    const { data, error } = await sb
+        .from('categories')
+        .select('*')
+        .eq('id', id)
+        .single();
+
+    if (error || !data) {
+        alert('تعذر تحميل بيانات الصنف');
+        return;
+    }
 
     const newName = prompt('اكتب اسم الصنف الجديد:', data.name);
+
     if (newName === null || !newName.trim()) return;
 
-    const { error } = await sb.from('categories')
+    const { error: updateError } = await sb
+        .from('categories')
         .update({ name: newName.trim() })
         .eq('id', id);
 
-    if (error) {
-        alert('تعذر تعديل الصنف: ' + error.message);
+    if (updateError) {
+        alert('تعذر تعديل الصنف: ' + updateError.message);
         return;
     }
 
@@ -500,6 +682,10 @@ async function editCategory(id) {
 }
 
 
+// ==============================
+// تغيير صورة الصنف
+// ==============================
+
 async function changeCategoryImage(id) {
     const input = document.createElement('input');
     input.type = 'file';
@@ -507,6 +693,7 @@ async function changeCategoryImage(id) {
 
     input.onchange = async () => {
         const file = input.files[0];
+
         if (!file) return;
 
         if (!file.type.startsWith('image/')) {
@@ -520,7 +707,8 @@ async function changeCategoryImage(id) {
         }
 
         const ext = (file.name.split('.').pop() || 'jpg')
-            .toLowerCase().replace(/[^a-z0-9]/g, '') || 'jpg';
+            .toLowerCase()
+            .replace(/[^a-z0-9]/g, '') || 'jpg';
 
         const path = `categories/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
 
@@ -541,7 +729,8 @@ async function changeCategoryImage(id) {
             .from('product-images')
             .getPublicUrl(path).data.publicUrl;
 
-        const { error } = await sb.from('categories')
+        const { error } = await sb
+            .from('categories')
             .update({ image_url: imageUrl })
             .eq('id', id);
 
@@ -557,6 +746,10 @@ async function changeCategoryImage(id) {
     input.click();
 }
 
+
+// ==============================
+// حذف الصنف
+// ==============================
 
 async function deleteCategory(id) {
     if (!confirm('هل تريد حذف هذا التصنيف نهائياً؟')) return;
@@ -578,23 +771,22 @@ async function deleteCategory(id) {
     }
 
     alert('تم حذف التصنيف بنجاح');
-
     await loadCategoriesAdmin();
 }
 
 
+// ==============================
+// التنقل بين أقسام لوحة الإدارة
+// ==============================
 
-
-
-
-    
-        function goToPanel(panelId) {
+function goToPanel(panelId) {
     const ids = [
         'homePanel',
         'ordersPanel',
         'productPanel',
         'productsPanel',
-        'categoriesPanel'
+        'categoriesPanel',
+        'wholesalePanel'
     ];
 
     ids.forEach(id => {
@@ -603,17 +795,31 @@ async function deleteCategory(id) {
     });
 
     if (panelId === 'productsPanel') {
-        document.getElementById('productPanel').hidden = false;
-        document.getElementById('productsPanel').hidden = false;
+        const productPanel = document.getElementById('productPanel');
+        const productsPanel = document.getElementById('productsPanel');
+
+        if (productPanel) productPanel.hidden = false;
+        if (productsPanel) productsPanel.hidden = false;
     } else {
         const el = document.getElementById(panelId);
         if (el) el.hidden = false;
     }
+
+    if (panelId === 'wholesalePanel') {
+        loadWholesaleRequests();
+    }
 }
-        
-    
+
+
+// ==============================
+// طلبات تجار الجملة
+// ==============================
+
 async function loadWholesaleRequests() {
     const host = document.getElementById('wholesaleRequests');
+
+    if (!host) return;
+
     host.textContent = 'جارٍ تحميل الطلبات...';
 
     const { data, error } = await sb
@@ -634,35 +840,66 @@ async function loadWholesaleRequests() {
 
     host.innerHTML = data.map(p => `
         <div class="cartline" style="display:block;margin-bottom:12px;padding:15px">
+
             <h3>${esc(p.full_name || 'بدون اسم')}</h3>
+
             <p>📱 الهاتف: ${esc(p.phone || 'غير متوفر')}</p>
+
             <p>🏪 المحل: ${esc(p.store_name || 'غير متوفر')}</p>
+
             <p>📍 المدينة: ${esc(p.city || 'غير متوفرة')}</p>
+
+            <p>
+                تاريخ الطلب:
+                ${p.created_at
+                    ? new Date(p.created_at).toLocaleString('ar-JO')
+                    : 'غير متوفر'}
+            </p>
+
             <div class="wholesale-actions">
-                <button class="approve-btn" onclick="approveWholesale('${p.id}')">
+                <button
+                    class="approve-btn"
+                    onclick="approveWholesale('${p.id}')"
+                >
                     ✅ موافقة
                 </button>
-                <button class="reject-btn" onclick="rejectWholesale('${p.id}')">
+
+                <button
+                    class="reject-btn"
+                    onclick="rejectWholesale('${p.id}')"
+                >
                     ❌ رفض
                 </button>
             </div>
+
         </div>
     `).join('');
 }
 
+
+// ==============================
+// الموافقة على تاجر الجملة
+// ==============================
+
 async function approveWholesale(id) {
     if (!confirm('هل تريد الموافقة على طلب التاجر؟')) return;
 
-    const { error } = await sb
+    const { data, error } = await sb
         .from('customer_profiles')
         .update({
             account_type: 'wholesale',
             merchant_status: 'approved'
         })
-        .eq('id', id);
+        .eq('id', id)
+        .select('id');
 
     if (error) {
         alert('تعذرت الموافقة: ' + error.message);
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        alert('لم تتم الموافقة. تحقق من صلاحيات الإدارة.');
         return;
     }
 
@@ -670,22 +907,40 @@ async function approveWholesale(id) {
     await loadWholesaleRequests();
 }
 
+
+// ==============================
+// رفض طلب تاجر الجملة
+// ==============================
+
 async function rejectWholesale(id) {
     if (!confirm('هل تريد رفض طلب التاجر؟')) return;
 
-    const { error } = await sb
+    const { data, error } = await sb
         .from('customer_profiles')
         .update({
             account_type: 'retail',
             merchant_status: 'rejected'
         })
-        .eq('id', id);
+        .eq('id', id)
+        .select('id');
 
     if (error) {
         alert('تعذر رفض الطلب: ' + error.message);
         return;
     }
 
+    if (!data || data.length === 0) {
+        alert('لم يتم رفض الطلب. تحقق من صلاحيات الإدارة.');
+        return;
+    }
+
     alert('تم رفض الطلب.');
     await loadWholesaleRequests();
 }
+
+
+// ==============================
+// بدء تشغيل لوحة الإدارة
+// ==============================
+
+checkSession();
