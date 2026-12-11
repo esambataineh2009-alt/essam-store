@@ -1,9 +1,6 @@
-const sb = window.supabase.createClient(STORE_CONFIG.SUPABASE_URL, STORE_CONFIG.SUPABASE_PUBLISHABLE_KEY);
+code = r'''const sb = window.supabase.createClient(STORE_CONFIG.SUPABASE_URL, STORE_CONFIG.SUPABASE_PUBLISHABLE_KEY);
 
-
-
-let allProducts=[], cart={};
-
+let allProducts = [], cart = {};
 
 // حفظ السلة واسترجاعها
 try {
@@ -16,30 +13,26 @@ function saveCart() {
     localStorage.setItem('store_cart', JSON.stringify(cart));
 }
 
+const money = n => Number(n || 0).toFixed(2);
 
-const money=n=>Number(n||0).toFixed(2);
-
-
-
+function hasWholesalePrice(p) {
+    return p.wholesale_price !== null &&
+           p.wholesale_price !== undefined;
+}
 
 function finalPrice(p) {
-    // إذا الحساب تاجر جملة ومعه سعر جملة معتمد
-    if (p.wholesale_price !== null && p.wholesale_price !== undefined) {
+    if (hasWholesalePrice(p)) {
         return Number(p.wholesale_price);
     }
 
-    // سعر البيع العادي بعد الخصم
     const price = Number(p.price || 0);
     const discount = Number(p.discount_percent || 0);
 
     return price * (1 - discount / 100);
 }
-    
 
 
-
-
-
+// تحميل المنتجات وأسعار الجملة للحسابات المعتمدة
 async function loadProducts() {
     const { data, error } = await sb
         .from('products')
@@ -54,9 +47,11 @@ async function loadProducts() {
         return;
     }
 
-    allProducts = data || [];
+    allProducts = (data || []).map(product => ({
+        ...product,
+        wholesale_price: null
+    }));
 
-    // جلب أسعار الجملة للحسابات المعتمدة فقط
     const { data: { user } } = await sb.auth.getUser();
 
     if (user) {
@@ -88,8 +83,6 @@ async function loadProducts() {
 }
 
 
-
-
 async function loadCategories() {
     const { data, error } = await sb
         .from('categories')
@@ -115,11 +108,6 @@ async function loadCategories() {
 }
 
 
-
-
-
-   
-
 function renderCategories() {
     const host = document.getElementById('categories');
     const selected = document.getElementById('category').value;
@@ -128,9 +116,7 @@ function renderCategories() {
         <div class="category-card"
              onclick="selectOffers()"
              style="cursor:pointer">
-            <div style="font-size:45px;padding:25px">
-                🔥
-            </div>
+            <div style="font-size:45px;padding:25px">🔥</div>
             <h3>العروض</h3>
         </div>
     ` + (
@@ -149,13 +135,10 @@ function renderCategories() {
 }
 
 
-
 function selectOffers() {
     document.getElementById('categoriesPage').hidden = true;
     document.getElementById('categoryProductsPage').hidden = false;
-
     document.getElementById('category').value = '';
-
     document.getElementById('selectedCategoryTitle').textContent = '🔥 العروض والخصومات';
 
     const q = document.getElementById('search').value.toLowerCase();
@@ -172,63 +155,42 @@ function selectOffers() {
 
             return `
                 <article class="product">
-                    ${p.image_url
-                        ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
-                        : ''
-                    }
+                    ${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">` : ''}
 
-                    <span style="background:#dc2626;color:white;padding:5px 10px;border-radius:8px">
-                        🔥 خصم ${discount}%
-                    </span>
+                    ${hasWholesalePrice(p) ? `
+                        <span style="background:#16833b;color:white;padding:5px 10px;border-radius:8px">
+                            🏪 سعر الجملة
+                        </span>
+                    ` : `
+                        <span style="background:#dc2626;color:white;padding:5px 10px;border-radius:8px">
+                            🔥 خصم ${discount}%
+                        </span>
+                    `}
 
                     <h3>${esc(p.name)}</h3>
-
                     <p class="muted">${esc(p.description || p.category || '')}</p>
 
                     <div class="price">
-                        <span style="text-decoration:line-through;color:#888">
-                            ${money(p.price)} د.أ
-                        </span>
+                        ${!hasWholesalePrice(p) ? `
+                            <span style="text-decoration:line-through;color:#888">
+                                ${money(p.price)} د.أ
+                            </span>
+                        ` : ''}
 
                         <div style="color:#16a34a;font-size:22px;font-weight:bold">
                             ${money(final)} د.أ
                         </div>
                     </div>
 
-                    <label class="quantity-label" for="qty-${p.id}">
-                        الكمية المطلوبة
-                    </label>
-
-
-
+                    <label class="quantity-label" for="qty-${p.id}">الكمية المطلوبة</label>
 
                     <div class="quantity-control">
-    <button type="button"
-        onclick="changeProductQty(${p.id}, 1)">
-        +
-    </button>
+                        <button type="button" onclick="changeProductQty(${p.id}, 1)">+</button>
+                        <input class="quantity-input" id="qty-${p.id}" type="number" min="1" step="1" value="1">
+                        <button type="button" onclick="changeProductQty(${p.id}, -1)">−</button>
+                    </div>
 
-    <input
-        class="quantity-input"
-        id="qty-${p.id}"
-        type="number"
-        min="1"
-        step="1"
-        value="1"
-    >
-
-    <button type="button"
-        onclick="changeProductQty(${p.id}, -1)">
-        −
-    </button>
-</div>
-
-
-
-
-                    <button onclick="addToCart(${p.id})">
-                        أضف للسلة 🛒
-                    </button>
+                    <button onclick="addToCart(${p.id})">أضف للسلة 🛒</button>
                 </article>
             `;
         }).join('')
@@ -241,15 +203,11 @@ function selectOffers() {
 }
 
 
-
 function selectCategory(name) {
     document.getElementById('category').value = name;
-
     document.getElementById('categoriesPage').hidden = true;
     document.getElementById('categoryProductsPage').hidden = false;
-
     document.getElementById('selectedCategoryTitle').textContent = name;
-
     renderProducts();
 
     document.getElementById('categoryProductsPage').scrollIntoView({
@@ -258,12 +216,11 @@ function selectCategory(name) {
     });
 }
 
+
 function backToCategories() {
     document.getElementById('category').value = '';
-
     document.getElementById('categoryProductsPage').hidden = true;
     document.getElementById('categoriesPage').hidden = false;
-
     renderCategories();
     renderProducts();
 
@@ -274,17 +231,18 @@ function backToCategories() {
 }
 
 
+function esc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, c => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+    }[c]));
+}
 
 
-
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-
-
-
-
-
-function renderProducts(){
-
+function renderProducts() {
     const q = document.getElementById('search').value.toLowerCase();
     const cat = document.getElementById('category').value;
 
@@ -295,108 +253,52 @@ function renderProducts(){
 
     document.getElementById('products').innerHTML = list.length
         ? list.map(p => {
-
             const discount = Number(p.discount_percent || 0);
             const final = finalPrice(p);
 
             return `
             <article class="product">
-
-                ${p.image_url
-                    ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
-                    : ''
-                }
+                ${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">` : ''}
 
                 <h3>${esc(p.name)}</h3>
-
-                <p class="muted">
-                    ${esc(p.description || p.category || '')}
-                </p>
+                <p class="muted">${esc(p.description || p.category || '')}</p>
 
                 <div class="price">
-
-                    ${discount > 0 ? `
-                        <span style="
-                            text-decoration:line-through;
-                            color:#888;
-                            font-size:14px;
-                        ">
+                    ${hasWholesalePrice(p) ? `
+                        <span style="background:#16833b;color:white;padding:4px 8px;border-radius:6px;font-size:13px">
+                            🏪 سعر الجملة
+                        </span>
+                        <div style="color:#16a34a;font-size:22px;font-weight:bold">
+                            ${money(final)} د.أ
+                        </div>
+                    ` : discount > 0 ? `
+                        <span style="text-decoration:line-through;color:#888;font-size:14px">
                             ${money(p.price)} د.أ
                         </span>
-
-                        <span style="
-                            background:#dc2626;
-                            color:white;
-                            padding:4px 8px;
-                            border-radius:6px;
-                            font-size:13px;
-                            margin:5px;
-                        ">
+                        <span style="background:#dc2626;color:white;padding:4px 8px;border-radius:6px;font-size:13px;margin:5px">
                             خصم ${discount}%
                         </span>
-
-                        <div style="
-                            color:#16a34a;
-                            font-size:22px;
-                            font-weight:bold;
-                        ">
+                        <div style="color:#16a34a;font-size:22px;font-weight:bold">
                             ${money(final)} د.أ
                         </div>
                     ` : `
                         ${money(p.price)} د.أ
                     `}
-
                 </div>
 
+                <label class="quantity-label" for="qty-${p.id}">الكمية المطلوبة</label>
+                <div class="quantity-control">
+                    <button type="button" onclick="changeProductQty(${p.id}, 1)">+</button>
+                    <input class="quantity-input" id="qty-${p.id}" type="number" min="1" step="1" value="1">
+                    <button type="button" onclick="changeProductQty(${p.id}, -1)">−</button>
+                </div>
 
-
-
-
-               
-                 
-<label class="quantity-label" for="qty-${p.id}">
-    الكمية المطلوبة
-</label>
-
-<div class="quantity-control">
-    <button type="button"
-        onclick="changeProductQty(${p.id}, 1)">
-        +
-    </button>
-
-    <input
-        class="quantity-input"
-        id="qty-${p.id}"
-        type="number"
-        min="1"
-        step="1"
-        value="1"
-    >
-
-    <button type="button"
-        onclick="changeProductQty(${p.id}, -1)">
-        −
-    </button>
-</div>
-
-
-
-
-
-                
-
-                <button onclick="addToCart(${p.id})">
-                    أضف للسلة
-                </button>
-
+                <button onclick="addToCart(${p.id})">أضف للسلة</button>
             </article>
             `;
         }).join('')
         : '<p>لا توجد منتجات مطابقة.</p>';
 }
-
-
-
 
 
 function renderDailyOffers() {
@@ -420,82 +322,47 @@ function renderDailyOffers() {
 
         return `
             <article class="product">
-                ${p.image_url
-                    ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
-                    : ''
-                }
+                ${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">` : ''}
 
-                <span style="
-                    display:inline-block;
-                    background:#dc2626;
-                    color:white;
-                    padding:5px 10px;
-                    border-radius:8px;
-                    font-weight:bold;
-                ">
-                    🔥 خصم ${discount}%
-                </span>
+                ${hasWholesalePrice(p) ? `
+                    <span style="display:inline-block;background:#16833b;color:white;padding:5px 10px;border-radius:8px;font-weight:bold">
+                        🏪 سعر الجملة
+                    </span>
+                ` : `
+                    <span style="display:inline-block;background:#dc2626;color:white;padding:5px 10px;border-radius:8px;font-weight:bold">
+                        🔥 خصم ${discount}%
+                    </span>
+                `}
 
                 <h3>${esc(p.name)}</h3>
-
-                <p class="muted">
-                    ${esc(p.description || p.category || '')}
-                </p>
+                <p class="muted">${esc(p.description || p.category || '')}</p>
 
                 <div class="price">
-                    <span style="
-                        text-decoration:line-through;
-                        color:#888;
-                    ">
-                        ${money(p.price)} د.أ
-                    </span>
+                    ${!hasWholesalePrice(p) ? `
+                        <span style="text-decoration:line-through;color:#888">
+                            ${money(p.price)} د.أ
+                        </span>
+                    ` : ''}
 
-                    <div style="
-                        color:#16a34a;
-                        font-size:22px;
-                        font-weight:bold;
-                    ">
+                    <div style="color:#16a34a;font-size:22px;font-weight:bold">
                         ${money(final)} د.أ
                     </div>
                 </div>
 
-                <label class="quantity-label" for="offer-qty-${p.id}">
-                    الكمية المطلوبة
-                </label>
+                <label class="quantity-label" for="offer-qty-${p.id}">الكمية المطلوبة</label>
 
+                <div class="quantity-control">
+                    <button type="button" onclick="changeOfferQty(${p.id}, 1)">+</button>
+                    <input class="quantity-input" id="offer-qty-${p.id}" type="number" min="1" step="1" value="1">
+                    <button type="button" onclick="changeOfferQty(${p.id}, -1)">−</button>
+                </div>
 
-
-              <div class="quantity-control">
-    <button type="button"
-        onclick="changeOfferQty(${p.id}, 1)">
-        +
-    </button>
-
-    <input
-        class="quantity-input"
-        id="offer-qty-${p.id}"
-        type="number"
-        min="1"
-        step="1"
-        value="1"
-    >
-
-    <button type="button"
-        onclick="changeOfferQty(${p.id}, -1)">
-        −
-    </button>
-</div>
-
-
-
-
-                <button onclick="addOfferToCart(${p.id})">
-                    أضف للسلة 🛒
-                </button>
+                <button onclick="addOfferToCart(${p.id})">أضف للسلة 🛒</button>
             </article>
         `;
     }).join('');
 }
+
 
 function addOfferToCart(id) {
     const input = document.getElementById('offer-qty-' + id);
@@ -510,21 +377,15 @@ function addOfferToCart(id) {
     renderCart();
     saveCart();
     input.value = '1';
-showToast('🔥 تمت إضافة العرض إلى السلة');
-    
+    showToast('🔥 تمت إضافة العرض إلى السلة');
 }
-
 
 
 function showToast(message) {
     const oldToast = document.getElementById('storeToast');
-
-    if (oldToast) {
-        oldToast.remove();
-    }
+    if (oldToast) oldToast.remove();
 
     const toast = document.createElement('div');
-
     toast.id = 'storeToast';
     toast.textContent = message;
 
@@ -550,85 +411,55 @@ function showToast(message) {
 
     document.body.appendChild(toast);
 
-    setTimeout(() => {
-        toast.style.opacity = '0';
-    }, 4600);
-
-    setTimeout(() => {
-        toast.remove();
-    }, 5000);
+    setTimeout(() => { toast.style.opacity = '0'; }, 4600);
+    setTimeout(() => { toast.remove(); }, 5000);
 }
-
 
 
 function changeProductQty(id, delta) {
     const input = document.getElementById('qty-' + id);
-
     if (!input) return;
 
     let qty = Number(input.value) || 1;
-
     qty += delta;
-
-    if (qty < 1) {
-        qty = 1;
-    }
-
+    if (qty < 1) qty = 1;
     input.value = qty;
 }
 
 
 function changeOfferQty(id, delta) {
     const input = document.getElementById('offer-qty-' + id);
-
     if (!input) return;
 
     let qty = Number(input.value) || 1;
-
     qty += delta;
-
-    if (qty < 1) {
-        qty = 1;
-    }
-
+    if (qty < 1) qty = 1;
     input.value = qty;
 }
 
 
+function addToCart(id) {
+    const p = allProducts.find(x => x.id === id);
+    if (!p) return;
 
+    const input = document.getElementById('qty-' + id);
+    const qty = Number(input?.value);
 
-function addToCart(id){
-const p=allProducts.find(x=>x.id===id);
-if(!p)return;
+    if (!Number.isInteger(qty) || qty < 1) {
+        alert('أدخل كمية صحيحة لا تقل عن 1.');
+        return;
+    }
 
-const input=document.getElementById('qty-'+id);
-const qty=Number(input?.value);
-
-if(!Number.isInteger(qty)||qty<1){
-alert('أدخل كمية صحيحة لا تقل عن 1.');
-return;
+    cart[id] = (cart[id] || 0) + qty;
+    saveCart();
+    renderCart();
+    input.value = '1';
+    showToast('✅ تم إضافة السلعة إلى السلة بنجاح 🛒');
 }
-
-cart[id]=(cart[id]||0)+qty;
-
-
-saveCart();
-
-
-renderCart();
-input.value='1';
-
-showToast('✅ تم إضافة السلعة إلى السلة بنجاح 🛒');
-}
-
-
-
 
 
 function changeQty(id, delta) {
-
     id = Number(id);
-
     if (!cart[id]) return;
 
     const newQty = Number(cart[id]) + Number(delta);
@@ -640,22 +471,15 @@ function changeQty(id, delta) {
     }
 
     renderCart();
-
     saveCart();
 }
 
 
-
-
-  
-function renderCart(){
-
+function renderCart() {
     const rows = Object.entries(cart)
         .filter(([id, n]) => Number(n) > 0)
         .map(([id, n]) => {
-
             const p = allProducts.find(x => x.id === Number(id));
-
             if (!p) return '';
 
             const discount = Number(p.discount_percent || 0);
@@ -663,24 +487,17 @@ function renderCart(){
 
             return `
                 <div class="cartline">
-
                     <span>${esc(p.name)} × ${n}</span>
-
                     <span>
-                        ${discount > 0 ? `
+                        ${discount > 0 && !hasWholesalePrice(p) ? `
                             <span style="text-decoration:line-through;color:#888">
                                 ${money(p.price * n)}
                             </span>
                         ` : ''}
-
-                        <b style="color:#16a34a">
-                            ${money(final * n)} د.أ
-                        </b>
-
+                        <b style="color:#16a34a">${money(final * n)} د.أ</b>
                         <button type="button" onclick="changeQty(${id},-1)">−</button>
                         <button type="button" onclick="changeQty(${id},1)">+</button>
                     </span>
-
                 </div>
             `;
         }).join('');
@@ -689,60 +506,27 @@ function renderCart(){
         rows || '<p class="muted">السلة فارغة.</p>';
 
     const total = Object.entries(cart).reduce((s, [id, n]) => {
-
         const p = allProducts.find(x => x.id === Number(id));
-
         return s + (p ? finalPrice(p) * Number(n) : 0);
-
     }, 0);
 
     document.getElementById('total').textContent = money(total);
 
-
-
-
     const count = Object.entries(cart).reduce((sum, [id, qty]) => {
-    const product = allProducts.find(p => p.id === Number(id));
+        const product = allProducts.find(p => p.id === Number(id));
+        return sum + (product ? Number(qty) : 0);
+    }, 0);
 
-    return sum + (product ? Number(qty) : 0);
-}, 0);
+    const badge = document.getElementById('floatingCartCount');
+    if (badge) badge.textContent = String(count);
 
-
-
-
-
-
-const badge = document.getElementById('floatingCartCount');
-
-if (badge) {
-    badge.textContent = String(count);
-}
-
-const bottomBadge = document.getElementById('bottomCartCount');
-
-if (bottomBadge) {
-    bottomBadge.textContent = String(count);
-}
-   
-
+    const bottomBadge = document.getElementById('bottomCartCount');
+    if (bottomBadge) bottomBadge.textContent = String(count);
 }
 
 
-
-
-
-
-
-
-
-
-
-
-
-
+// إنشاء صورة الفاتورة
 async function downloadInvoice(orderId, customer, items) {
-
-    // تحميل أداة تحويل الفاتورة إلى صورة
     if (!window.html2canvas) {
         await new Promise((resolve, reject) => {
             const script = document.createElement('script');
@@ -764,7 +548,6 @@ async function downloadInvoice(orderId, customer, items) {
     const discount = subtotal - total;
 
     const invoice = document.createElement('div');
-
     invoice.dir = 'rtl';
     invoice.style.cssText = `
         width:750px;
@@ -776,90 +559,63 @@ async function downloadInvoice(orderId, customer, items) {
         box-sizing:border-box;
     `;
 
-
-
-
-
-     
-    
-   
-
-
-
-
-            
-
-
-
-
-
-invoice.innerHTML = `
-    <div style="background:linear-gradient(135deg,#061b45,#0b3978);color:white;padding:25px 15px;border-radius:15px;text-align:center;border-bottom:6px solid #ffcc00">
-        <div style="font-size:55px">💡⚡</div>
-        <h1 style="margin:0;font-size:30px">توزيعات عصام البطاينه</h1>
-        <h3 style="color:#ffcc00">للأدوات الكهربائية والإنارة</h3>
-        <div style="background:#ffcc00;color:#082b5c;padding:10px;border-radius:30px;font-size:23px;font-weight:bold;display:inline-block">
-            📞 0781399164
+    invoice.innerHTML = `
+        <div style="background:linear-gradient(135deg,#061b45,#0b3978);color:white;padding:25px 15px;border-radius:15px;text-align:center;border-bottom:6px solid #ffcc00">
+            <div style="font-size:55px">💡⚡</div>
+            <h1 style="margin:0;font-size:30px">توزيعات عصام البطاينه</h1>
+            <h3 style="color:#ffcc00">للأدوات الكهربائية والإنارة</h3>
+            <div style="background:#ffcc00;color:#082b5c;padding:10px;border-radius:30px;font-size:23px;font-weight:bold;display:inline-block">
+                📞 0781399164
+            </div>
+            <p>جودة مضمونة • أسعار منافسة</p>
         </div>
-        <p>جودة مضمونة • أسعار منافسة</p>
-    </div>
 
-    <h2 style="text-align:center;margin:25px">🧾 فاتورة طلب</h2>
+        <h2 style="text-align:center;margin:25px">🧾 فاتورة طلب</h2>
 
-    <div style="background:#eef3ff;padding:22px;border-radius:12px;line-height:2.2;border-right:6px solid #ffcc00;margin-top:20px">
-        <h3 style="color:#082b5c;margin-top:0">📋 بيانات الطلب</h3>
-        <b>رقم الطلب:</b> ${esc(orderId)}<br>
-        <b>تاريخ الطلب:</b> ${new Date().toLocaleDateString('ar-JO')}<br>
-        <b>اسم المحل:</b> ${esc(customer.shop_name)}<br>
-        <b>اسم المسؤول:</b> ${esc(customer.customer_name)}<br>
-        <b>رقم الهاتف:</b> ${esc(customer.phone)}<br>
-        <b>العنوان:</b> ${esc(customer.address || 'غير محدد')}
-    </div>
+        <div style="background:#eef3ff;padding:22px;border-radius:12px;line-height:2.2;border-right:6px solid #ffcc00;margin-top:20px">
+            <h3 style="color:#082b5c;margin-top:0">📋 بيانات الطلب</h3>
+            <b>رقم الطلب:</b> ${esc(orderId)}<br>
+            <b>تاريخ الطلب:</b> ${new Date().toLocaleDateString('ar-JO')}<br>
+            <b>اسم المحل:</b> ${esc(customer.shop_name)}<br>
+            <b>اسم المسؤول:</b> ${esc(customer.customer_name)}<br>
+            <b>رقم الهاتف:</b> ${esc(customer.phone)}<br>
+            <b>العنوان:</b> ${esc(customer.address || 'غير محدد')}
+        </div>
 
-    <h3 style="color:#082b5c;margin-top:25px">🛒 تفاصيل المنتجات</h3>
+        <h3 style="color:#082b5c;margin-top:25px">🛒 تفاصيل المنتجات</h3>
 
-    <table style="width:100%;border-collapse:collapse;margin-top:12px;text-align:center;font-size:14px">
-        <thead>
-            <tr style="background:#082b5c;color:white">
-                <th style="padding:12px 5px">المنتج</th>
-                <th style="padding:12px 5px">الكمية</th>
-                <th style="padding:12px 5px">السعر الأصلي</th>
-                <th style="padding:12px 5px">الخصم</th>
-                <th style="padding:12px 5px">بعد الخصم</th>
-                <th style="padding:12px 5px">الإجمالي</th>
-            </tr>
-        </thead>
-        <tbody>
-            ${items.map((x, i) => `
-                <tr style="background:${i % 2 === 0 ? '#f1f5fb' : '#ffffff'};color:#10264a">
-                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;font-weight:bold">${esc(x.p.name)}</td>
-                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef">${x.qty}</td>
-                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef">${money(x.p.price)}</td>
-                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;color:#dc2626">${Number(x.p.discount_percent || 0)}%</td>
-                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;color:#16833b;font-weight:bold">${money(finalPrice(x.p))}</td>
-                    <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;font-weight:bold">${money(finalPrice(x.p) * x.qty)} د.أ</td>
+        <table style="width:100%;border-collapse:collapse;margin-top:12px;text-align:center;font-size:14px">
+            <thead>
+                <tr style="background:#082b5c;color:white">
+                    <th style="padding:12px 5px">المنتج</th>
+                    <th style="padding:12px 5px">الكمية</th>
+                    <th style="padding:12px 5px">السعر الأصلي</th>
+                    <th style="padding:12px 5px">الخصم</th>
+                    <th style="padding:12px 5px">بعد الخصم</th>
+                    <th style="padding:12px 5px">الإجمالي</th>
                 </tr>
-            `).join('')}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                ${items.map((x, i) => `
+                    <tr style="background:${i % 2 === 0 ? '#f1f5fb' : '#ffffff'};color:#10264a">
+                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;font-weight:bold">${esc(x.p.name)}</td>
+                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef">${x.qty}</td>
+                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef">${money(x.p.price)}</td>
+                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;color:#dc2626">${hasWholesalePrice(x.p) ? 'سعر جملة' : Number(x.p.discount_percent || 0) + '%'}</td>
+                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;color:#16833b;font-weight:bold">${money(finalPrice(x.p))}</td>
+                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;font-weight:bold">${money(finalPrice(x.p) * x.qty)} د.أ</td>
+                    </tr>
+                `).join('')}
+            </tbody>
+        </table>
 
-    <div style="margin-top:25px;background:#eef3ff;padding:22px;border-radius:12px;line-height:2.2;border-right:6px solid #16833b">
-        المجموع قبل الخصم: ${money(subtotal)} د.أ<br>
-        قيمة الخصم: ${money(discount)} د.أ
-        <h2 style="color:#16833b;margin-bottom:0">المجموع النهائي: ${money(total)} د.أ</h2>
-    </div>
+        <div style="margin-top:25px;background:#eef3ff;padding:22px;border-radius:12px;line-height:2.2;border-right:6px solid #16833b">
+            ${hasWholesalePrice(items[0]?.p) ? '' : `المجموع قبل الخصم: ${money(subtotal)} د.أ<br>قيمة الخصم: ${money(discount)} د.أ`}
+            <h2 style="color:#16833b;margin-bottom:0">المجموع النهائي: ${money(total)} د.أ</h2>
+        </div>
 
-    <h2 style="text-align:center;color:#082b5c;margin-top:30px">شكراً لثقتكم بنا ❤️</h2>
-`;
-
-
-
-
-
-
-
-
-
+        <h2 style="text-align:center;color:#082b5c;margin-top:30px">شكراً لثقتكم بنا ❤️</h2>
+    `;
 
     const preview = document.createElement('div');
     preview.id = 'invoicePreview';
@@ -868,7 +624,6 @@ invoice.innerHTML = `
     const heading = document.createElement('h2');
     heading.textContent = '🧾 فاتورتك';
     preview.appendChild(heading);
-
     preview.appendChild(invoice);
 
     const oldPreview = document.getElementById('invoicePreview');
@@ -906,7 +661,6 @@ invoice.innerHTML = `
         };
 
         preview.appendChild(saveButton);
-
         preview.scrollIntoView({ behavior: 'smooth' });
 
     } catch (error) {
@@ -916,77 +670,93 @@ invoice.innerHTML = `
 }
 
 
+// البحث والتصنيف
+document.getElementById('search').addEventListener('input', renderProducts);
+document.getElementById('category').addEventListener('change', renderProducts);
 
 
+// إرسال الطلب
+document.getElementById('orderForm').addEventListener('submit', async e => {
+    e.preventDefault();
 
-document.getElementById('search').addEventListener('input',renderProducts);document.getElementById('category').addEventListener('change',renderProducts);
-document.getElementById('orderForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('message');const items=Object.entries(cart).filter(([id,n])=>n>0).map(([id,n])=>({p:allProducts.find(x=>x.id===Number(id)),qty:n})).filter(x=>x.p);if(!items.length){msg.textContent='أضف منتجات إلى السلة أولًا.';return}const f=new FormData(e.target);msg.textContent='جارٍ إرسال الطلب…';const rpcItems=items.map(x=>({product_id:x.p.id,quantity:x.qty}));const {data:orderId,error}=await sb.rpc('submit_store_order',{p_shop_name:f.get('shop_name'),p_customer_name:f.get('customer_name'),p_phone:f.get('phone'),p_address:f.get('address')||'',p_notes:f.get('notes')||'',p_items:rpcItems});
+    const msg = document.getElementById('message');
 
+    const items = Object.entries(cart)
+        .filter(([id, n]) => n > 0)
+        .map(([id, n]) => ({
+            p: allProducts.find(x => x.id === Number(id)),
+            qty: n
+        }))
+        .filter(x => x.p);
 
+    if (!items.length) {
+        msg.textContent = 'أضف منتجات إلى السلة أولًا.';
+        return;
+    }
 
-if(error){
-    msg.textContent='لم ينجح إرسال الطلب: '+error.message;
-    return;
-}
+    const f = new FormData(e.target);
+    msg.textContent = 'جارٍ إرسال الطلب…';
 
-// إنشاء بيانات الزبون
-const customer = {
-    shop_name: f.get('shop_name'),
-    customer_name: f.get('customer_name'),
-    phone: f.get('phone'),
-    address: f.get('address') || ''
-};
+    const rpcItems = items.map(x => ({
+        product_id: x.p.id,
+        quantity: x.qty
+    }));
 
-// تنزيل الفاتورة PDF
-try {
-    await downloadInvoice(orderId, customer, items);
-} catch (invoiceError) {
-    console.error('Invoice error:', invoiceError);
-    alert('تم إرسال الطلب، لكن تعذر تنزيل الفاتورة. يرجى المحاولة مرة أخرى.');
-}
+    const { data: orderId, error } = await sb.rpc('submit_store_order', {
+        p_shop_name: f.get('shop_name'),
+        p_customer_name: f.get('customer_name'),
+        p_phone: f.get('phone'),
+        p_address: f.get('address') || '',
+        p_notes: f.get('notes') || '',
+        p_items: rpcItems
+    });
 
-cart = {};
-saveCart();
-renderCart();
-e.target.reset();
+    if (error) {
+        msg.textContent = 'لم ينجح إرسال الطلب: ' + error.message;
+        return;
+    }
 
+    const customer = {
+        shop_name: f.get('shop_name'),
+        customer_name: f.get('customer_name'),
+        phone: f.get('phone'),
+        address: f.get('address') || ''
+    };
 
+    try {
+        await downloadInvoice(orderId, customer, items);
+    } catch (invoiceError) {
+        console.error('Invoice error:', invoiceError);
+        alert('تم إرسال الطلب، لكن تعذر تنزيل الفاتورة. يرجى المحاولة مرة أخرى.');
+    }
 
+    cart = {};
+    saveCart();
+    renderCart();
+    e.target.reset();
 
-msg.innerHTML = `
-<div style="
-background:#e8f8ee;
-color:#16763b;
-padding:16px;
-border-radius:12px;
-text-align:center;
-font-weight:800;
-font-size:17px;
-margin-top:12px;
-">
-✅ تم إرسال طلبك بنجاح!
-<br>
-<small style="font-size:14px;font-weight:600">
-رقم طلبك: ${orderId}
-<br>
-شكراً لثقتك بنا ❤️
-</small>
-</div>
-`;
+    msg.innerHTML = `
+        <div style="background:#e8f8ee;color:#16763b;padding:16px;border-radius:12px;text-align:center;font-weight:800;font-size:17px;margin-top:12px">
+            ✅ تم إرسال طلبك بنجاح!
+            <br>
+            <small style="font-size:14px;font-weight:600">
+                رقم طلبك: ${orderId}
+                <br>
+                شكراً لثقتك بنا ❤️
+            </small>
+        </div>
+    `;
 
+    setTimeout(() => {
+        msg.innerHTML = '';
+    }, 5000);
+});
 
-
-setTimeout(() => {
-    msg.innerHTML = '';
-}, 5000);
-
-}); // إغلاق حدث إرسال الطلب
 
 // تحميل البيانات عند فتح الموقع
 loadProducts();
 loadCategories();
 renderCart();
-
 
 
 /* ===== حسابي - تسجيل الدخول وإنشاء الحساب ===== */
@@ -1008,6 +778,8 @@ document.getElementById('showLogin').onclick = () => {
     accountMessage.textContent = '';
 };
 
+
+// إنشاء حساب
 document.getElementById('customerSignupForm').addEventListener('submit', async e => {
     e.preventDefault();
 
@@ -1018,7 +790,7 @@ document.getElementById('customerSignupForm').addEventListener('submit', async e
 
     accountMessage.textContent = 'جارٍ إنشاء الحساب...';
 
-    const { data, error } = await sb.auth.signUp({
+    const { error } = await sb.auth.signUp({
         email,
         password,
         options: {
@@ -1034,24 +806,13 @@ document.getElementById('customerSignupForm').addEventListener('submit', async e
         return;
     }
 
-
-
-
-
-
-
-
-
     accountMessage.textContent =
         'تم إنشاء الحساب! افحص بريدك الإلكتروني لتأكيد الحساب إذا طُلب منك ذلك.';
 });
 
+
+// تسجيل الدخول: إعادة تحميل المنتجات بعد نجاح الدخول
 document.getElementById('customerLoginForm').addEventListener('submit', async e => {
-
-
-
-
-
     e.preventDefault();
 
     const email = document.getElementById('loginEmail').value.trim();
@@ -1069,17 +830,13 @@ document.getElementById('customerLoginForm').addEventListener('submit', async e 
         return;
     }
 
+    // هذا السطران يحدّثان المنتجات ويحمّلان أسعار الجملة بعد تسجيل الدخول
+    await loadProducts();
     await loadCustomerProfile();
 });
 
 
-
-
-
-
-
-
-    async function loadCustomerProfile() {
+async function loadCustomerProfile() {
     const { data: { user }, error: userError } = await sb.auth.getUser();
 
     if (userError || !user) {
@@ -1102,72 +859,42 @@ document.getElementById('customerLoginForm').addEventListener('submit', async e 
     accountSignup.hidden = true;
     accountProfile.hidden = false;
 
-    document.getElementById('profileNameInput').value =
-        data.full_name || '';
-
+    document.getElementById('profileNameInput').value = data.full_name || '';
     document.getElementById('profileEmail').textContent =
         'البريد الإلكتروني: ' + (user.email || '');
 
-    
-document.getElementById('profilePhoneInput').value =
-    data.phone || '';
+    document.getElementById('profilePhoneInput').value = data.phone || '';
 
+    const wholesaleForm = document.getElementById('wholesaleForm');
+    const wholesaleStatus = document.getElementById('wholesaleStatus');
 
-// عرض حالة طلب تاجر الجملة
-const wholesaleForm = document.getElementById('wholesaleForm');
-const wholesaleStatus = document.getElementById('wholesaleStatus');
+    document.getElementById('wholesaleStoreName').value = data.store_name || '';
+    document.getElementById('wholesaleCity').value = data.city || '';
 
-document.getElementById('wholesaleStoreName').value =
-    data.store_name || '';
+    if (data.merchant_status === 'approved') {
+        wholesaleStatus.textContent = '✅ تمت الموافقة على حسابك كتاجر جملة.';
+        wholesaleForm.hidden = true;
+    } else if (data.merchant_status === 'pending') {
+        wholesaleStatus.textContent = '⏳ طلبك قيد المراجعة، بانتظار موافقة الإدارة.';
+        wholesaleForm.hidden = true;
+    } else if (data.merchant_status === 'rejected') {
+        wholesaleStatus.textContent = '❌ تم رفض الطلب. يمكنك تعديل البيانات وإعادة التقديم.';
+        wholesaleForm.hidden = false;
+    } else {
+        wholesaleStatus.textContent = 'يمكنك التقديم للحصول على أسعار الجملة.';
+        wholesaleForm.hidden = false;
+    }
 
-document.getElementById('wholesaleCity').value =
-    data.city || '';
-
-if (data.merchant_status === 'approved') {
-    wholesaleStatus.textContent = '✅ تمت الموافقة على حسابك كتاجر جملة.';
-    wholesaleForm.hidden = true;
-
-} else if (data.merchant_status === 'pending') {
-    wholesaleStatus.textContent = '⏳ طلبك قيد المراجعة، بانتظار موافقة الإدارة.';
-    wholesaleForm.hidden = true;
-
-} else if (data.merchant_status === 'rejected') {
-    wholesaleStatus.textContent = '❌ تم رفض الطلب. يمكنك تعديل البيانات وإعادة التقديم.';
-    wholesaleForm.hidden = false;
-
-} else {
-    wholesaleStatus.textContent = 'يمكنك التقديم للحصول على أسعار الجملة.';
-    wholesaleForm.hidden = false;
+    await loadCustomerOrders();
+    accountMessage.textContent = '';
 }
 
 
-await loadCustomerOrders();
-
-accountMessage.textContent = '';
-
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-        
+// تحميل طلبات الزبون
 async function loadCustomerOrders() {
     const container = document.getElementById('customerOrders');
-
     container.innerHTML = '<p>جارٍ تحميل طلباتك...</p>';
 
-    // تنسيق الفواتير بألوان المتجر
     if (!document.getElementById('customerOrdersStyle')) {
         const style = document.createElement('style');
         style.id = 'customerOrdersStyle';
@@ -1183,7 +910,6 @@ async function loadCustomerOrders() {
                 color: #082b5c;
                 direction: rtl;
             }
-
             .customer-order-header {
                 display: flex;
                 justify-content: space-between;
@@ -1192,26 +918,22 @@ async function loadCustomerOrders() {
                 gap: 10px;
                 margin-bottom: 14px;
             }
-
             .customer-order-number {
                 font-size: 17px;
                 font-weight: 800;
                 color: #082b5c;
             }
-
             .customer-order-date {
                 color: #64748b;
                 font-size: 13px;
                 margin-top: 5px;
             }
-
             .customer-order-status {
                 padding: 7px 13px;
                 border-radius: 30px;
                 font-size: 13px;
                 font-weight: bold;
             }
-
             .customer-order-table {
                 width: 100%;
                 border-collapse: collapse;
@@ -1220,20 +942,17 @@ async function loadCustomerOrders() {
                 overflow: hidden;
                 font-size: 14px;
             }
-
             .customer-order-table th {
                 background: #082b5c;
                 color: #ffbf18;
                 padding: 10px 5px;
             }
-
             .customer-order-table td {
                 padding: 10px 5px;
                 text-align: center;
                 border: 1px solid #e2e8f0;
                 color: #102b50;
             }
-
             .customer-order-total {
                 background: #fff4cc;
                 border-right: 5px solid #ffbf18;
@@ -1244,7 +963,6 @@ async function loadCustomerOrders() {
                 color: #082b5c;
                 margin-top: 12px;
             }
-
             .customer-edit-btn {
                 background: #082b5c;
                 color: white;
@@ -1256,28 +974,15 @@ async function loadCustomerOrders() {
                 cursor: pointer;
                 margin-top: 12px;
             }
-
             .customer-edit-btn:active {
                 transform: scale(0.97);
             }
-
             @media(max-width:480px) {
-                .customer-order {
-                    padding: 11px;
-                }
-
-                .customer-order-table {
-                    font-size: 12px;
-                }
-
+                .customer-order { padding: 11px; }
+                .customer-order-table { font-size: 12px; }
                 .customer-order-table th,
-                .customer-order-table td {
-                    padding: 8px 3px;
-                }
-
-                .customer-order-total {
-                    font-size: 16px;
-                }
+                .customer-order-table td { padding: 8px 3px; }
+                .customer-order-total { font-size: 16px; }
             }
         `;
 
@@ -1325,20 +1030,11 @@ async function loadCustomerOrders() {
 
     container.innerHTML = orders.map(order => `
         <div class="customer-order" id="customer-order-${order.id}">
-
             <div class="customer-order-header">
                 <div>
-                    <div class="customer-order-number">
-                        🧾 طلب رقم #${esc(order.id)}
-                    </div>
-
-                    <div class="customer-order-date">
-                        📅 ${new Date(order.created_at).toLocaleDateString('ar-JO')}
-                    </div>
-
-                    <div class="customer-order-date">
-                        🏪 ${esc(order.shop_name || '')}
-                    </div>
+                    <div class="customer-order-number">🧾 طلب رقم #${esc(order.id)}</div>
+                    <div class="customer-order-date">📅 ${new Date(order.created_at).toLocaleDateString('ar-JO')}</div>
+                    <div class="customer-order-date">🏪 ${esc(order.shop_name || '')}</div>
                 </div>
 
                 <span class="customer-order-status"
@@ -1356,7 +1052,6 @@ async function loadCustomerOrders() {
                         <th>الإجمالي</th>
                     </tr>
                 </thead>
-
                 <tbody>
                     ${(order.order_items || []).map(item => `
                         <tr>
@@ -1370,32 +1065,21 @@ async function loadCustomerOrders() {
             </table>
 
             <div class="customer-order-total">
-                💰 المجموع الكلي:
-                ${money(order.total)} د.أ
+                💰 المجموع الكلي: ${money(order.total)} د.أ
             </div>
 
             ${['new', 'pending'].includes(order.status) ? `
-                <button type="button"
-                    class="customer-edit-btn"
+                <button type="button" class="customer-edit-btn"
                     onclick="editCustomerOrder(${order.id})">
                     ✏️ تعديل الطلب
                 </button>
             ` : ''}
-
         </div>
     `).join('');
 }
 
 
-
-
-
-
-
-
-
-
-
+// تعديل الطلب
 async function editCustomerOrder(orderId) {
     const container = document.getElementById('customer-order-' + orderId);
 
@@ -1431,23 +1115,12 @@ async function editCustomerOrder(orderId) {
                 ${order.order_items.map(item => `
                     <div class="edit-order-row" style="margin:10px 0">
                         <span>${esc(item.product_name)}</span>
-                        <input
-                            type="number"
-                            min="1"
-                            step="1"
+                        <input type="number" min="1" step="1"
                             value="${item.quantity}"
                             data-product-id="${item.product_id}"
-                            class="edit-order-qty"
-                        >
+                            class="edit-order-qty">
                         <button type="button"
-                            onclick="this.parentElement.remove()">
-
-
-
-
-
-                            حذف
-                        </button>
+                            onclick="this.parentElement.remove()">حذف</button>
                     </div>
                 `).join('')}
             </div>
@@ -1457,33 +1130,23 @@ async function editCustomerOrder(orderId) {
                 ${productsOptions}
             </select>
 
-            <input
-                type="number"
-                id="add-qty-${orderId}"
-                min="1"
-                step="1"
-                value="1"
-                placeholder="الكمية"
-            >
+            <input type="number" id="add-qty-${orderId}"
+                min="1" step="1" value="1" placeholder="الكمية">
 
-            <button type="button"
-                onclick="addProductToEdit(${orderId})">
+            <button type="button" onclick="addProductToEdit(${orderId})">
                 إضافة منتج
             </button>
 
-            <button type="button"
-                onclick="saveCustomerOrder(${orderId})">
+            <button type="button" onclick="saveCustomerOrder(${orderId})">
                 💾 حفظ التعديلات
             </button>
 
-            <button type="button"
-                onclick="this.parentElement.remove()">
+            <button type="button" onclick="this.parentElement.remove()">
                 إلغاء
             </button>
         </div>
     `);
 }
-
 
 
 function addProductToEdit(orderId) {
@@ -1506,10 +1169,7 @@ function addProductToEdit(orderId) {
     }
 
     const host = document.getElementById('edit-items-' + orderId);
-
-    const existing = host.querySelector(
-        `[data-product-id="${productId}"]`
-    );
+    const existing = host.querySelector(`[data-product-id="${productId}"]`);
 
     if (existing) {
         existing.value = Number(existing.value) + qty;
@@ -1517,18 +1177,9 @@ function addProductToEdit(orderId) {
         host.insertAdjacentHTML('beforeend', `
             <div class="edit-order-row" style="margin:10px 0">
                 <span>${esc(product.name)}</span>
-                <input
-                    type="number"
-                    min="1"
-                    step="1"
-                    value="${qty}"
-                    data-product-id="${productId}"
-                    class="edit-order-qty"
-                >
-                <button type="button"
-                    onclick="this.parentElement.remove()">
-                    حذف
-                </button>
+                <input type="number" min="1" step="1" value="${qty}"
+                    data-product-id="${productId}" class="edit-order-qty">
+                <button type="button" onclick="this.parentElement.remove()">حذف</button>
             </div>
         `);
     }
@@ -1536,11 +1187,6 @@ function addProductToEdit(orderId) {
     select.value = '';
     qtyInput.value = '1';
 }
-
-
-
-
-
 
 
 async function saveCustomerOrder(orderId) {
@@ -1577,12 +1223,9 @@ async function saveCustomerOrder(orderId) {
 
     // إذا حذف الزبون جميع المنتجات، نلغي الطلب
     if (!items.length) {
-        if (!confirm('هل تريد إلغاء الطلب بالكامل؟')) {
-            return;
-        }
+        if (!confirm('هل تريد إلغاء الطلب بالكامل؟')) return;
 
-        const { data: { user }, error: userError } =
-            await sb.auth.getUser();
+        const { data: { user }, error: userError } = await sb.auth.getUser();
 
         if (userError || !user) {
             alert('يرجى تسجيل الدخول.');
@@ -1628,7 +1271,7 @@ async function saveCustomerOrder(orderId) {
 }
 
 
-
+// تقديم طلب تاجر الجملة
 document.getElementById('wholesaleForm').addEventListener('submit', async function(e) {
     e.preventDefault();
 
@@ -1659,6 +1302,8 @@ document.getElementById('wholesaleForm').addEventListener('submit', async functi
     alert('✅ تم إرسال طلبك، وسيتم مراجعته من الإدارة.');
     await loadCustomerProfile();
 });
-
-
-
+'''
+path = "/mnt/data/store.js"
+with open(path, "w", encoding="utf-8") as f:
+    f.write(code)
+print(f"تم إنشاء الملف: {path}")
