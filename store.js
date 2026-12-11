@@ -778,17 +778,18 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
 
 
 
+
 async function initializeStore() {
     console.log('بدأ تشغيل المتجر');
 
     try {
-        console.log('بدأ تحميل المنتجات');
-        await loadProducts();
-        console.log('انتهى تحميل المنتجات');
-
         console.log('بدأ تحميل الأصناف');
         await loadCategories();
         console.log('انتهى تحميل الأصناف');
+
+        console.log('بدأ تحميل المنتجات');
+        await loadProducts();
+        console.log('انتهى تحميل المنتجات');
 
         renderCart();
 
@@ -803,9 +804,6 @@ async function initializeStore() {
 }
 
 initializeStore();
-
-
-
 
 
 
