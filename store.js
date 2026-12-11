@@ -25,16 +25,26 @@ function hasWholesalePrice(p) {
            p.wholesale_price !== undefined;
 }
 
+
+
+
 function finalPrice(p) {
+    const price = Number(p.price || 0);
+    const discount = Number(p.discount_percent || 0);
+
+    if (discount > 0) {
+        return price * (1 - discount / 100);
+    }
+
     if (hasWholesalePrice(p)) {
         return Number(p.wholesale_price);
     }
 
-    const price = Number(p.price || 0);
-    const discount = Number(p.discount_percent || 0);
-
-    return price * (1 - discount / 100);
+    return price;
 }
+
+
+
 
 
 // تحميل المنتجات وأسعار الجملة
