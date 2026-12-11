@@ -754,9 +754,20 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
 
 
 // تحميل البيانات عند فتح الموقع
-loadProducts();
-loadCategories();
-renderCart();
+
+async function initializeStore() {
+    await loadProducts();
+    await loadCategories();
+    renderCart();
+
+    const { data: { user } } = await sb.auth.getUser();
+
+    if (user) {
+        await loadCustomerProfile();
+    }
+}
+
+initializeStore();
 
 
 /* ===== حسابي - تسجيل الدخول وإنشاء الحساب ===== */
