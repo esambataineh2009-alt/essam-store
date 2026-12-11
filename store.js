@@ -91,10 +91,17 @@ async function loadCategories() {
 
     const host = document.getElementById('categories');
 
-    if (error) {
-        host.innerHTML = '<p>تعذر تحميل الأصناف</p>';
-        return;
-    }
+
+if (error) {
+    host.innerHTML = `
+        <p style="color:red">
+            خطأ تحميل الأصناف: ${esc(error.message)}
+        </p>
+    `;
+    console.error('Categories Error:', error);
+    return;
+}
+    
 
     allCategories = data || [];
 
