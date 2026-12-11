@@ -352,28 +352,39 @@ function renderProducts() {
                     <h3>${esc(p.name)}</h3>
                     <p class="muted">${esc(p.description || p.category || '')}</p>
 
-                    <div class="price">
-                        ${hasWholesalePrice(p) ? `
-                            <span style="background:#16833b;color:white;padding:4px 8px;border-radius:6px;font-size:13px">
-                                🏪 سعر الجملة
-                            </span>
-                            <div style="color:#16a34a;font-size:22px;font-weight:bold">
-                                ${money(final)} د.أ
-                            </div>
-                        ` : discount > 0 ? `
-                            <span style="text-decoration:line-through;color:#888;font-size:14px">
-                                ${money(p.price)} د.أ
-                            </span>
-                            <span style="background:#dc2626;color:white;padding:4px 8px;border-radius:6px;font-size:13px;margin:5px">
-                                خصم ${discount}%
-                            </span>
-                            <div style="color:#16a34a;font-size:22px;font-weight:bold">
-                                ${money(final)} د.أ
-                            </div>
-                        ` : `
-                            ${money(p.price)} د.أ
-                        `}
-                    </div>
+
+
+
+
+       <div class="price">
+    ${discount > 0 ? `
+        <span style="text-decoration:line-through;color:#888;font-size:14px">
+            ${money(p.price)} د.أ
+        </span>
+        <span style="background:#dc2626;color:white;padding:4px 8px;border-radius:6px;font-size:13px;margin:5px">
+            🔥 خصم ${discount}%
+        </span>
+        <div style="color:#16a34a;font-size:22px;font-weight:bold">
+            ${money(final)} د.أ
+        </div>
+    ` : hasWholesalePrice(p) ? `
+        <span style="background:#16833b;color:white;padding:4px 8px;border-radius:6px;font-size:13px">
+            🏪 سعر الجملة
+        </span>
+        <div style="color:#16a34a;font-size:22px;font-weight:bold">
+            ${money(final)} د.أ
+        </div>
+    ` : `
+        ${money(p.price)} د.أ
+    `}
+</div>             
+
+
+
+
+
+
+
 
                     <label class="quantity-label" for="qty-${p.id}">
                         الكمية المطلوبة
