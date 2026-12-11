@@ -211,41 +211,87 @@ value="${wholesaleMap.get(Number(p.id)) ?? ''}"
 }
 
 
-async function saveProductPrice(id){
 
 
 
 
+
+
+
+async function saveProductPrice(id) {
     const price = Number(document.getElementById(`price-${id}`).value);
     const discount = Number(document.getElementById(`discount-${id}`).value);
+    const wholesaleInput = document.getElementById(`wholesale-${id}`).value.trim();
 
-    if(!Number.isFinite(price) || price < 0){
+    if (!Number.isFinite(price) || price < 0) {
         alert('أدخل سعراً صحيحاً');
         return;
     }
 
-    if(!Number.isFinite(discount) || discount < 0 || discount > 100){
+    if (!Number.isFinite(discount) || discount < 0 || discount > 100) {
         alert('الخصم يجب أن يكون بين 0 و100');
         return;
     }
 
-    const {error} = await sb
+    let wholesalePrice = null;
+
+    if (wholesaleInput !== '') {
+        wholesalePrice = Number(wholesaleInput);
+
+        if (!Number.isFinite(wholesalePrice) || wholesalePrice < 0) {
+            alert('أدخل سعر جملة صحيحاً');
+            return;
+        }
+    }
+
+    const { error } = await sb
         .from('products')
         .update({
             price: price,
             discount_percent: discount
         })
-        .eq('id',id);
+        .eq('id', id);
 
-    if(error){
+    if (error) {
         alert('تعذر حفظ السعر والخصم: ' + error.message);
         return;
     }
 
-    alert('تم حفظ السعر والخصم بنجاح ❤️');
+    let wholesaleError = null;
 
+    if (wholesalePrice === null) {
+        const result = await sb
+            .from('product_wholesale_prices')
+            .delete()
+            .eq('product_id', id);
+
+        wholesaleError = result.error;
+    } else {
+        const result = await sb
+            .from('product_wholesale_prices')
+            .upsert({
+                product_id: id,
+                wholesale_price: wholesalePrice
+            }, {
+                onConflict: 'product_id'
+            });
+
+        wholesaleError = result.error;
+    }
+
+    if (wholesaleError) {
+        alert('تم حفظ سعر التجزئة، لكن تعذر حفظ سعر الجملة: ' + wholesaleError.message);
+        return;
+    }
+
+    alert('تم حفظ الأسعار والخصم بنجاح ❤️');
     await loadProducts();
 }
+
+
+
+  
+
 
 
 
