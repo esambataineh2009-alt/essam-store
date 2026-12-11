@@ -22,13 +22,19 @@ const money=n=>Number(n||0).toFixed(2);
 
 
 
-function finalPrice(p){
+function finalPrice(p) {
+    // إذا الحساب تاجر جملة ومعه سعر جملة معتمد
+    if (p.wholesale_price !== null && p.wholesale_price !== undefined) {
+        return Number(p.wholesale_price);
+    }
+
+    // سعر البيع العادي بعد الخصم
     const price = Number(p.price || 0);
     const discount = Number(p.discount_percent || 0);
 
     return price * (1 - discount / 100);
 }
-
+    
 
 
 
