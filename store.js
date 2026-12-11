@@ -93,6 +93,14 @@ alert('حالة حساب التاجر: ' + (profile?.merchant_status || 'غير 
         const { data: wholesalePrices, error: wholesaleError } =
             await sb.rpc('get_approved_wholesale_prices');
 
+
+
+
+alert('عدد أسعار الجملة: ' + (wholesalePrices?.length ?? 'غير معروف') + '\nخطأ: ' + (wholesaleError?.message || 'لا يوجد'));
+
+
+
+
         if (!wholesaleError && wholesalePrices) {
             const pricesMap = new Map(
                 wholesalePrices.map(item => [
