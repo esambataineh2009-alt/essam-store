@@ -28,7 +28,7 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 .welcome-box p{margin:0;color:#d5e1f2;font-size:13px}
 .welcome-icon{font-size:48px}
 .admin-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-bottom:20px}
-.stat-card{background:white;border:1px solid #e0e8f3;border-radius:14px;padding:17px;box-shadow:0 5px 15px #092c5b0b}
+.stat-card{background:white;border:1px solid #e0e8f3;border-radius:14px;padding:17px;box-shadow:0 5px 15px #092c5b0b;cursor:pointer}
 .stat-card span{font-size:25px}
 .stat-card strong{display:block;font-size:15px;margin-top:7px}
 .stat-card small{color:#718096}
@@ -56,6 +56,10 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 #loginForm button{background:#ffbf18;color:#082b5c}
 #loginMsg,#productMsg{font-size:13px;font-weight:800}
 .admin-footer{text-align:center;color:#718096;padding:20px;font-size:12px}
+.wholesale-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.approve-btn{background:#16834a!important;color:white!important}
+.reject-btn{background:#b42318!important;color:white!important}
+
 @media(max-width:850px){
 .admin-layout{grid-template-columns:1fr}
 .admin-sidebar{position:static;display:flex;flex-wrap:wrap;gap:5px;padding:12px}
@@ -81,6 +85,7 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 </head>
 
 <body>
+
 <header class="admin-top">
   <div class="admin-brand">
     💡 توزيعات عصام البطاينه
@@ -91,29 +96,14 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 
 <main class="admin-layout">
 
-
-
-
-
-  <aside>
-
-
-
-
-
-    
-
-
-  </aside>
-
+  <aside></aside>
 
   <div class="admin-main">
 
     <section id="loginPanel" class="panel">
-
-
       <h1>🔐 تسجيل دخول المدير</h1>
       <p>أهلاً بك في لوحة إدارة توزيعات عصام البطاينه</p>
+
       <form id="loginForm">
         <input type="email" name="email" placeholder="البريد الإلكتروني" required>
         <input type="password" name="password" placeholder="كلمة المرور" required>
@@ -122,115 +112,86 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
       </form>
     </section>
 
-
-
-
-
     <section id="dashboard" hidden>
 
+      <div id="homePanel">
 
-
-
-
-
-
-
-<div id="homePanel">
-
-    <div class="welcome-box">
-        <div>
+        <div class="welcome-box">
+          <div>
             <h1>مرحباً بك في لوحة الإدارة 👋</h1>
             <p>من هنا يمكنك متابعة الطلبات وإدارة منتجات متجرك بسهولة.</p>
+          </div>
+          <div class="welcome-icon">⚡</div>
+          <button id="logout" class="secondary">تسجيل خروج</button>
         </div>
-        <div class="welcome-icon">⚡</div>
-        <button id="logout" class="secondary">تسجيل خروج</button>
-    </div>
 
-    <div class="admin-stats">
+        <div class="admin-stats">
 
-        <div class="stat-card" onclick="goToPanel('productsPanel')">
+          <div class="stat-card" onclick="goToPanel('productsPanel')">
             <span>📦</span>
             <strong>إدارة المنتجات</strong>
             <small>إضافة وتعديل وإخفاء المنتجات</small>
-        </div>
+          </div>
 
-        <div class="stat-card" onclick="goToPanel('ordersPanel')">
+          <div class="stat-card" onclick="goToPanel('ordersPanel')">
             <span>🛒</span>
             <strong>إدارة الطلبات</strong>
             <small>متابعة طلبات الزبائن</small>
-        </div>
+          </div>
 
-        <div class="stat-card" onclick="goToPanel('categoriesPanel')">
+          <div class="stat-card" onclick="goToPanel('categoriesPanel')">
             <span>🗂️</span>
             <strong>إدارة الأصناف</strong>
             <small>إضافة وتعديل صور الأصناف</small>
-        </div>
+          </div>
 
-        <div class="stat-card" onclick="goToPanel('ordersPanel')">
+          <div class="stat-card" onclick="goToPanel('ordersPanel')">
             <span>💰</span>
             <strong>متابعة المبيعات</strong>
             <small>مراجعة إجمالي الطلبات</small>
+          </div>
+
+          <div class="stat-card" onclick="goToPanel('wholesalePanel')">
+            <span>🏪</span>
+            <strong>طلبات تجار الجملة</strong>
+            <small>مراجعة الطلبات والموافقة عليها</small>
+          </div>
+
         </div>
+      </div>
 
-    </div>
-</div>
+      <section class="panel" id="ordersPanel" hidden>
+        <button type="button" class="secondary" onclick="goToPanel('homePanel')">
+          🏠 رجوع للرئيسية
+        </button>
 
-
-
-
-
-
-      
-
-
-
-
-
-
-
-
-
-
-<section class="panel" id="ordersPanel" hidden>
-
-<button type="button" class="secondary" onclick="goToPanel('homePanel')">
-    🏠 رجوع للرئيسية
-</button>
         <div class="admin-head">
           <h2>📋 أحدث الطلبات</h2>
           <button id="refresh" class="secondary">🔄 تحديث الطلبات</button>
         </div>
+
         <div id="orders">جارٍ تحميل الطلبات…</div>
       </section>
 
-     <section class="panel" id="productPanel" hidden>
-
-<button type="button" class="secondary" onclick="goToPanel('homePanel')">
-    🏠 رجوع للرئيسية
-</button>
+      <section class="panel" id="productPanel" hidden>
+        <button type="button" class="secondary" onclick="goToPanel('homePanel')">
+          🏠 رجوع للرئيسية
+        </button>
 
         <h2>➕ إضافة منتج جديد</h2>
+
         <form id="productForm" class="product-form">
           <input name="name" placeholder="اسم المنتج" required>
           <input name="price" type="number" min="0" step=".01" placeholder="السعر بالدينار" required>
 
-
-
-<select name="category" id="productCategory" required>
-    <option value="">اختر تصنيف المنتج</option>
-</select>
+          <select name="category" id="productCategory" required>
+            <option value="">اختر تصنيف المنتج</option>
+          </select>
 
           <label for="productImage">📷 صورة المنتج</label>
-<input
-  id="productImage"
-  type="file"
-  accept="image/*"
->
-<div id="imagePreview"></div>
-<input name="image_url" type="url" placeholder="أو ضع رابط صورة (اختياري)">
-
-
-
+          <input id="productImage" type="file" accept="image/*">
+          <div id="imagePreview"></div>
+          <input name="image_url" type="url" placeholder="أو ضع رابط صورة (اختياري)">
 
           <textarea name="description" placeholder="وصف المنتج"></textarea>
           <button type="submit">إضافة المنتج</button>
@@ -239,49 +200,60 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
       </section>
 
       <section class="panel" id="productsPanel" hidden>
-
-<button type="button" class="secondary" onclick="goToPanel('homePanel')">
-    🏠 رجوع للرئيسية
-</button>
+        <button type="button" class="secondary" onclick="goToPanel('homePanel')">
+          🏠 رجوع للرئيسية
+        </button>
 
         <h2>📦 المنتجات الحالية</h2>
         <div id="adminProducts"></div>
       </section>
 
-<section class="panel" id="categoriesPanel" hidden>
+      <section class="panel" id="categoriesPanel" hidden>
+        <button type="button" class="secondary" onclick="goToPanel('homePanel')">
+          🏠 رجوع للرئيسية
+        </button>
 
-<button type="button" class="secondary" onclick="goToPanel('homePanel')">
-    🏠 رجوع للرئيسية
-</button>
-    <h2>🗂️ إدارة الأصناف</h2>
+        <h2>🗂️ إدارة الأصناف</h2>
 
-    <form id="categoryForm" class="product-form">
-        <input
-            id="categoryName"
-            name="name"
-            placeholder="اسم الصنف"
-            required
-        >
+        <form id="categoryForm" class="product-form">
+          <input id="categoryName" name="name" placeholder="اسم الصنف" required>
 
-        <label for="categoryImage">📷 صورة الصنف</label>
-        <input
-            id="categoryImage"
-            type="file"
-            accept="image/*"
-        >
+          <label for="categoryImage">📷 صورة الصنف</label>
+          <input id="categoryImage" type="file" accept="image/*">
 
-        <div id="categoryImagePreview"></div>
+          <div id="categoryImagePreview"></div>
 
-        <button type="submit">إضافة الصنف</button>
-        <p id="categoryMsg"></p>
-    </form>
+          <button type="submit">إضافة الصنف</button>
+          <p id="categoryMsg"></p>
+        </form>
 
-    <hr>
+        <hr>
 
-    <h2>الأصناف الحالية</h2>
-    <div id="adminCategories"></div>
-</section>
+        <h2>الأصناف الحالية</h2>
+        <div id="adminCategories"></div>
+      </section>
 
+      <!-- قسم طلبات تجار الجملة -->
+      <section class="panel" id="wholesalePanel" hidden>
+
+        <button type="button" class="secondary" onclick="goToPanel('homePanel')">
+          🏠 رجوع للرئيسية
+        </button>
+
+        <div class="admin-head">
+          <h2>🏪 طلبات تجار الجملة</h2>
+          <button type="button" class="secondary" onclick="loadWholesaleRequests()">
+            🔄 تحديث الطلبات
+          </button>
+        </div>
+
+        <p>طلبات التسجيل كتاجر جملة تظهر هنا لمراجعتها والموافقة عليها أو رفضها.</p>
+
+        <div id="wholesaleRequests">
+          جارٍ تحميل طلبات التجار…
+        </div>
+
+      </section>
 
     </section>
   </div>
@@ -293,5 +265,6 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 
 <script src="config.js"></script>
 <script src="admin.js"></script>
+
 </body>
 </html>
