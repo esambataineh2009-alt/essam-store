@@ -1587,4 +1587,36 @@ async function saveCustomerOrder(orderId) {
 
 
 
+document.getElementById('wholesaleForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const storeName = document.getElementById('wholesaleStoreName').value.trim();
+    const city = document.getElementById('wholesaleCity').value.trim();
+
+    const { data: { user }, error: userError } = await sb.auth.getUser();
+
+    if (userError || !user) {
+        alert('يرجى تسجيل الدخول أولاً.');
+        return;
+    }
+
+    const { error } = await sb
+        .from('customer_profiles')
+        .update({
+            store_name: storeName,
+            city: city,
+            merchant_status: 'pending'
+        })
+        .eq('id', user.id);
+
+    if (error) {
+        alert('تعذر إرسال الطلب: ' + error.message);
+        return;
+    }
+
+    alert('✅ تم إرسال طلبك، وسيتم مراجعته من الإدارة.');
+    await loadCustomerProfile();
+});
+
+
 
