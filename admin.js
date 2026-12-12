@@ -137,11 +137,31 @@ async function loadOrders() {
                         ${new Date(o.created_at).toLocaleString('ar-JO')}
                     </p>
 
-                    <div class="order-items">
-                        ${(o.order_items || []).map(i =>
-                            `${esc(i.product_name)} × ${i.quantity} — ${money(i.subtotal)} د.أ`
-                        ).join('<br>')}
-                    </div>
+
+
+
+
+                <div class="order-items">
+    ${(o.order_items || []).map(i => `
+        <div style="display:flex;align-items:center;gap:10px;margin:10px 0;padding:8px;border:1px solid #ddd;border-radius:10px;">
+            <img
+                src="${esc(i.products?.image_url || '')}"
+                alt="${esc(i.product_name)}"
+                style="width:65px;height:65px;object-fit:contain;border-radius:8px;background:#fff;"
+            >
+            <div>
+                <b>${esc(i.product_name)}</b>
+                <div>الكمية: ${i.quantity}</div>
+                <div>السعر: ${money(i.price)} د.أ</div>
+                <div>المجموع: ${money(i.subtotal)} د.أ</div>
+            </div>
+        </div>
+    `).join('')}
+</div>
+
+
+
+
 
                     <p><b>المجموع: ${money(o.total)} د.أ</b></p>
 
