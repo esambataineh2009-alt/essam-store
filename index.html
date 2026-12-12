@@ -126,10 +126,16 @@
 <div class="total"><span>المجموع الكلي</span><strong><b id="total">0.00</b> د.أ</strong></div>
 <form id="orderForm">
 <h3>بيانات الطلب</h3>
-<input name="shop_name" placeholder="اسم المحل / الزبون التجاري" required>
-<input name="customer_name" placeholder="اسم الشخص المسؤول" required>
-<input name="phone" type="tel" placeholder="رقم الهاتف" required>
-<input name="address" placeholder="المنطقة أو عنوان التوصيل">
+
+
+
+<input id="orderShopName" name="shop_name" placeholder="اسم المحل / الزبون التجاري" required>
+<input id="orderCustomerName" name="customer_name" placeholder="اسم الشخص المسؤول" required>
+<input id="orderPhone" name="phone" type="tel" placeholder="رقم الهاتف" required>
+<input id="orderAddress" name="address" placeholder="المنطقة أو عنوان التوصيل">
+
+
+
 <textarea name="notes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
 <button type="submit">إرسال الطلب <span>←</span></button>
 <p id="message" role="status"></p>
