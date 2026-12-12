@@ -1019,9 +1019,19 @@ document.getElementById('merchantCreateForm').addEventListener('submit', async e
         
 
     if (error) {
-        msg.textContent = 'تعذر إنشاء الحساب: ' + error.message;
-        return;
-    }
+    let details = error.message;
+
+    try {
+        const response = await error.context?.json?.();
+        details = response?.error || response?.message || details;
+    } catch (e) {}
+
+    msg.textContent = 'تعذر إنشاء الحساب: ' + details;
+    return;
+}
+
+
+
 
     if (data?.error) {
         msg.textContent = 'تعذر إنشاء الحساب: ' + data.error;
