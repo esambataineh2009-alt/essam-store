@@ -820,14 +820,17 @@ async function deleteCategory(id) {
 // ==============================
 
 function goToPanel(panelId) {
-    const ids = [
-        'homePanel',
-        'ordersPanel',
-        'productPanel',
-        'productsPanel',
-        'categoriesPanel',
-        'wholesalePanel'
-    ];
+  
+
+
+
+  const ids = [
+ 'homePanel','ordersPanel','productPanel','productsPanel',
+ 'categoriesPanel','wholesalePanel','createMerchantPanel'
+];
+
+
+
 
     ids.forEach(id => {
         const el = document.getElementById(id);
