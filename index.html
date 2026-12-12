@@ -151,18 +151,16 @@
 
 
 
-
-
-
-<!-- صفحة حسابي - التصميم الجديد -->
+<!-- صفحة حسابي - التصميم المطابق للمرجع -->
 <section id="accountSection" class="store-page account-section" hidden>
 
+    <!-- بانر الحساب -->
     <div class="account-hero">
         <div class="account-hero-icon">👤</div>
-        <div>
-            <span>حساب الزبون</span>
+        <div class="account-hero-content">
+            <span class="account-eyebrow">حساب الزبون</span>
             <h2>حسابي</h2>
-            <p>أهلاً بك في متجر توزيعات عصام البطاينه</p>
+            <p>إدارة حسابك وبياناتك بسهولة</p>
         </div>
     </div>
 
@@ -171,22 +169,26 @@
         <p id="accountMessage" role="status"></p>
 
         <!-- تسجيل الدخول -->
-        <div id="accountLogin" class="account-panel">
+        <div id="accountLogin" class="account-panel account-login-panel">
             <h3>🔐 تسجيل الدخول</h3>
 
             <form id="customerLoginForm">
+
+                <label for="loginEmail">✉️ البريد الإلكتروني</label>
                 <input type="email" id="loginEmail"
-                    placeholder="البريد الإلكتروني" required>
+                    placeholder="أدخل بريدك الإلكتروني" required>
 
+                <label for="loginPassword">🔒 كلمة المرور</label>
                 <input type="password" id="loginPassword"
-                    placeholder="كلمة المرور" required>
+                    placeholder="أدخل كلمة المرور" required>
 
-                <button type="submit">دخول إلى حسابي</button>
+                <button type="submit">تسجيل الدخول ←</button>
             </form>
 
-            <p>ما عندك حساب؟</p>
+            <p class="account-switch-text">ما عندك حساب؟</p>
+
             <button type="button" id="showSignup" class="account-secondary">
-                إنشاء حساب جديد
+                إنشاء حساب جديد ✚
             </button>
         </div>
 
@@ -195,20 +197,25 @@
             <h3>📝 إنشاء حساب جديد</h3>
 
             <form id="customerSignupForm">
+
+                <label for="signupName">الاسم الكامل</label>
                 <input type="text" id="signupName"
-                    placeholder="الاسم الكامل" required>
+                    placeholder="أدخل اسمك الكامل" required>
 
+                <label for="signupPhone">رقم الهاتف</label>
                 <input type="tel" id="signupPhone"
-                    placeholder="رقم الهاتف" required>
+                    placeholder="أدخل رقم الهاتف" required>
 
+                <label for="signupEmail">البريد الإلكتروني</label>
                 <input type="email" id="signupEmail"
-                    placeholder="البريد الإلكتروني" required>
+                    placeholder="أدخل بريدك الإلكتروني" required>
 
+                <label for="signupPassword">كلمة المرور</label>
                 <input type="password" id="signupPassword"
-                    placeholder="كلمة المرور (6 أحرف على الأقل)"
+                    placeholder="6 أحرف على الأقل"
                     minlength="6" required>
 
-                <button type="submit">إنشاء الحساب</button>
+                <button type="submit">إنشاء الحساب ✚</button>
             </form>
 
             <button type="button" id="showLogin" class="account-secondary">
@@ -219,15 +226,21 @@
         <!-- لوحة الحساب بعد تسجيل الدخول -->
         <div id="accountProfile" hidden>
 
+            <!-- الترحيب بالزبون -->
             <div class="account-welcome">
-                <span class="account-avatar">👋</span>
-                <div>
+                <span class="account-avatar">👤</span>
+
+                <div class="account-welcome-content">
+                    <span class="account-eyebrow">مرحباً بك</span>
                     <h3>أهلاً بك في حسابك</h3>
                     <p id="profileEmail"></p>
+                    <span class="account-member-badge">🟢 عميل مسجل</span>
                 </div>
             </div>
 
+            <!-- بطاقات مختصرة -->
             <div class="account-shortcuts">
+
                 <a href="#ordersPage"
                    onclick="goToOrders(event)"
                    class="account-shortcut">
@@ -251,13 +264,16 @@
                     <strong>تاجر الجملة</strong>
                     <small>طلب أسعار الجملة</small>
                 </a>
+
             </div>
 
-            <!-- تعديل البيانات -->
-            <div class="account-panel">
-                <h3>⚙️ المعلومات الشخصية</h3>
+            <!-- المعلومات الشخصية -->
+            <div class="account-panel account-profile-panel">
+
+                <h3>⚙️ بياناتي الشخصية</h3>
 
                 <form id="updateProfileForm">
+
                     <label for="profileNameInput">الاسم الكامل</label>
                     <input type="text" id="profileNameInput"
                         placeholder="الاسم الكامل" required>
@@ -267,11 +283,15 @@
                         placeholder="رقم الهاتف" required>
 
                     <button type="submit">💾 حفظ التعديلات</button>
+
                 </form>
+
             </div>
 
-            <!-- حساب تاجر الجملة -->
-            <div id="wholesaleSection" class="account-panel wholesale-panel">
+            <!-- تاجر الجملة -->
+            <div id="wholesaleSection"
+                 class="account-panel wholesale-panel">
+
                 <h3>🏪 حساب تاجر الجملة</h3>
 
                 <p id="wholesaleStatus">
@@ -279,23 +299,35 @@
                 </p>
 
                 <form id="wholesaleForm">
-                    <input type="text" id="wholesaleStoreName"
-                        placeholder="اسم المحل" required>
 
+                    <label for="wholesaleStoreName">اسم المحل</label>
+                    <input type="text" id="wholesaleStoreName"
+                        placeholder="أدخل اسم المحل" required>
+
+                    <label for="wholesaleCity">المدينة</label>
                     <input type="text" id="wholesaleCity"
-                        placeholder="المدينة" required>
+                        placeholder="أدخل المدينة" required>
 
                     <button type="submit">التقديم كتاجر جملة</button>
+
                 </form>
+
             </div>
 
+            <!-- تسجيل الخروج -->
             <button type="button" id="logoutBtn" class="account-logout">
                 🚪 تسجيل الخروج
             </button>
 
         </div>
+
     </div>
+
 </section>
+
+
+
+
 
 
 
