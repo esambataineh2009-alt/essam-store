@@ -144,60 +144,166 @@
 </aside>
 </section>
 
-<!-- صفحة حسابي -->
+
+
+
+
+
+
+
+
+
+
+<!-- صفحة حسابي - التصميم الجديد -->
 <section id="accountSection" class="store-page account-section" hidden>
-<div class="section-heading">
-<div><span class="eyebrow dark">👤 حساب الزبون</span><h2>حسابي</h2><p>سجّل دخولك لمتابعة بياناتك وطلباتك</p></div>
-</div>
-<div class="account-box">
-<p id="accountMessage" role="status"></p>
-<div id="accountLogin">
-<h3>تسجيل الدخول</h3>
-<form id="customerLoginForm">
-<input type="email" id="loginEmail" placeholder="البريد الإلكتروني" required>
-<input type="password" id="loginPassword" placeholder="كلمة المرور" required>
-<button type="submit">دخول إلى حسابي</button>
-</form>
-<p>ما عندك حساب؟</p>
-<button type="button" id="showSignup">إنشاء حساب جديد</button>
-</div>
-<div id="accountSignup" hidden>
-<h3>إنشاء حساب جديد</h3>
-<form id="customerSignupForm">
-<input type="text" id="signupName" placeholder="الاسم الكامل" required>
-<input type="tel" id="signupPhone" placeholder="رقم الهاتف" required>
-<input type="email" id="signupEmail" placeholder="البريد الإلكتروني" required>
-<input type="password" id="signupPassword" placeholder="كلمة المرور (6 أحرف على الأقل)" minlength="6" required>
-<button type="submit">إنشاء الحساب</button>
-</form>
-<button type="button" id="showLogin">عندك حساب؟ تسجيل الدخول</button>
-</div>
-<div id="accountProfile" hidden>
-<h3>أهلًا بك في حسابك 👋</h3>
-<p id="profileEmail"></p>
-<form id="updateProfileForm">
-<input type="text" id="profileNameInput" placeholder="الاسم الكامل" required>
-<input type="tel" id="profilePhoneInput" placeholder="رقم الهاتف" required>
-<button type="submit">حفظ التعديلات</button>
-</form>
-<button type="button" id="logoutBtn">تسجيل الخروج</button>
 
-<div id="wholesaleSection">
-    <hr>
-    <h3>🏪 حساب تاجر الجملة</h3>
-    <p id="wholesaleStatus">يمكنك التقديم للحصول على أسعار الجملة.</p>
+    <div class="account-hero">
+        <div class="account-hero-icon">👤</div>
+        <div>
+            <span>حساب الزبون</span>
+            <h2>حسابي</h2>
+            <p>أهلاً بك في متجر توزيعات عصام البطاينه</p>
+        </div>
+    </div>
 
-    <form id="wholesaleForm">
-        <input type="text" id="wholesaleStoreName" placeholder="اسم المحل" required>
-        <input type="text" id="wholesaleCity" placeholder="المدينة" required>
-        <button type="submit">التقديم كتاجر جملة</button>
-    </form>
-</div>
+    <div class="account-box">
 
+        <p id="accountMessage" role="status"></p>
 
-</div>
-</div>
+        <!-- تسجيل الدخول -->
+        <div id="accountLogin" class="account-panel">
+            <h3>🔐 تسجيل الدخول</h3>
+
+            <form id="customerLoginForm">
+                <input type="email" id="loginEmail"
+                    placeholder="البريد الإلكتروني" required>
+
+                <input type="password" id="loginPassword"
+                    placeholder="كلمة المرور" required>
+
+                <button type="submit">دخول إلى حسابي</button>
+            </form>
+
+            <p>ما عندك حساب؟</p>
+            <button type="button" id="showSignup" class="account-secondary">
+                إنشاء حساب جديد
+            </button>
+        </div>
+
+        <!-- إنشاء حساب -->
+        <div id="accountSignup" class="account-panel" hidden>
+            <h3>📝 إنشاء حساب جديد</h3>
+
+            <form id="customerSignupForm">
+                <input type="text" id="signupName"
+                    placeholder="الاسم الكامل" required>
+
+                <input type="tel" id="signupPhone"
+                    placeholder="رقم الهاتف" required>
+
+                <input type="email" id="signupEmail"
+                    placeholder="البريد الإلكتروني" required>
+
+                <input type="password" id="signupPassword"
+                    placeholder="كلمة المرور (6 أحرف على الأقل)"
+                    minlength="6" required>
+
+                <button type="submit">إنشاء الحساب</button>
+            </form>
+
+            <button type="button" id="showLogin" class="account-secondary">
+                عندك حساب؟ تسجيل الدخول
+            </button>
+        </div>
+
+        <!-- لوحة الحساب بعد تسجيل الدخول -->
+        <div id="accountProfile" hidden>
+
+            <div class="account-welcome">
+                <span class="account-avatar">👋</span>
+                <div>
+                    <h3>أهلاً بك في حسابك</h3>
+                    <p id="profileEmail"></p>
+                </div>
+            </div>
+
+            <div class="account-shortcuts">
+                <a href="#ordersPage"
+                   onclick="goToOrders(event)"
+                   class="account-shortcut">
+                    <span>📦</span>
+                    <strong>طلباتي</strong>
+                    <small>متابعة الطلبات السابقة</small>
+                </a>
+
+                <a href="#profileNameInput"
+                   onclick="document.getElementById('profileNameInput').focus()"
+                   class="account-shortcut">
+                    <span>📝</span>
+                    <strong>بياناتي</strong>
+                    <small>تعديل الاسم والهاتف</small>
+                </a>
+
+                <a href="#wholesaleSection"
+                   onclick="document.getElementById('wholesaleSection').scrollIntoView({behavior:'smooth'})"
+                   class="account-shortcut">
+                    <span>🏪</span>
+                    <strong>تاجر الجملة</strong>
+                    <small>طلب أسعار الجملة</small>
+                </a>
+            </div>
+
+            <!-- تعديل البيانات -->
+            <div class="account-panel">
+                <h3>⚙️ المعلومات الشخصية</h3>
+
+                <form id="updateProfileForm">
+                    <label for="profileNameInput">الاسم الكامل</label>
+                    <input type="text" id="profileNameInput"
+                        placeholder="الاسم الكامل" required>
+
+                    <label for="profilePhoneInput">رقم الهاتف</label>
+                    <input type="tel" id="profilePhoneInput"
+                        placeholder="رقم الهاتف" required>
+
+                    <button type="submit">💾 حفظ التعديلات</button>
+                </form>
+            </div>
+
+            <!-- حساب تاجر الجملة -->
+            <div id="wholesaleSection" class="account-panel wholesale-panel">
+                <h3>🏪 حساب تاجر الجملة</h3>
+
+                <p id="wholesaleStatus">
+                    يمكنك التقديم للحصول على أسعار الجملة.
+                </p>
+
+                <form id="wholesaleForm">
+                    <input type="text" id="wholesaleStoreName"
+                        placeholder="اسم المحل" required>
+
+                    <input type="text" id="wholesaleCity"
+                        placeholder="المدينة" required>
+
+                    <button type="submit">التقديم كتاجر جملة</button>
+                </form>
+            </div>
+
+            <button type="button" id="logoutBtn" class="account-logout">
+                🚪 تسجيل الخروج
+            </button>
+
+        </div>
+    </div>
 </section>
+
+
+
+
+
+
+
+
 </main>
 
 <footer>
