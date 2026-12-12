@@ -1005,7 +1005,7 @@ document.getElementById('merchantCreateForm').addEventListener('submit', async e
 
 
  
-sb.functions.invoke('create-wholesale-merchant-v2', {
+sb.functions.invoke('clever-responder', {
 
 
 
