@@ -2705,3 +2705,75 @@ footer {
   #accountSection .account-panel { padding: 15px !important; }
   .bottom-nav { border-radius: 18px !important; }
 }
+
+
+/* === FINAL ACCOUNT DESIGN: exact navy/electric-blue + gold reference treatment === */
+#accountSection.store-page{
+  width:calc(100% - 24px)!important;max-width:1100px!important;margin:18px auto 30px!important;
+  padding:14px!important;background:linear-gradient(180deg,#03182f,#062b50 52%,#03182f)!important;
+  border:1px solid #ffcf16!important;border-radius:22px!important;color:#f8fbff!important;
+  box-shadow:0 12px 35px #0005!important;
+}
+#accountSection .account-hero{
+  min-height:145px!important;padding:18px 22px!important;margin:0 0 16px!important;
+  display:flex!important;flex-direction:row!important;align-items:center!important;gap:16px!important;
+  background:linear-gradient(100deg,#00152b 0%,#06477f 52%,#00152b 100%)!important;
+  border:1.5px solid #ffcf16!important;border-radius:20px!important;
+}
+#accountSection .account-hero-icon{width:72px!important;height:72px!important;display:grid!important;place-items:center!important;font-size:42px!important;flex-shrink:0!important;background:linear-gradient(145deg,#ffe45a,#ffb900)!important;color:#061b35!important;border:2px solid #fff0a0!important;border-radius:50%!important}
+#accountSection .account-hero-content{flex:1!important}
+#accountSection .account-eyebrow{color:#ffda29!important;font-size:13px!important;font-weight:900!important}
+#accountSection .account-hero h2{font-size:clamp(25px,5vw,38px)!important;font-weight:900!important;color:#ffda29!important;margin:2px 0!important}
+#accountSection .account-hero p{font-size:14px!important;margin:0!important;color:#f2f7ff!important}
+#accountSection .account-box{max-width:100%!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important}
+#accountSection #accountMessage{color:#ffe34c!important;font-weight:900!important;margin:6px 0 12px!important}
+#accountSection .account-panel{padding:18px!important;margin:0 0 15px!important;background:linear-gradient(140deg,#063a6c,#00182f)!important;border:1.5px solid #35baff!important;border-radius:20px!important;color:#fff!important;box-shadow:0 8px 22px #0004!important}
+#accountSection .account-panel h3{font-size:19px!important;font-weight:900!important;color:#ffda29!important;margin:0 0 16px!important}
+#accountSection .account-panel form{display:flex!important;flex-direction:column!important;gap:10px!important}
+#accountSection .account-panel label{font-size:14px!important;font-weight:900!important;color:#fff!important;margin-top:4px!important}
+#accountSection .account-panel input,#accountSection .account-panel textarea,#accountSection .account-panel select{
+ width:100%!important;min-height:49px!important;padding:12px 14px!important;background:linear-gradient(90deg,#164b7b,#0a3157)!important;
+ border:1px solid #d6eaff!important;border-radius:11px!important;color:#fff!important;font:inherit!important;outline:none!important}
+#accountSection .account-panel input::placeholder{color:#d7e9fb!important}
+#accountSection .account-panel input:focus{border-color:#ffda29!important;box-shadow:0 0 0 3px #ffcf1625!important}
+#accountSection .account-panel button[type=submit]{min-height:52px!important;margin-top:8px!important;background:linear-gradient(180deg,#ffe12c,#ffb900)!important;color:#061b35!important;border:1px solid #fff09a!important;border-radius:14px!important;font-size:17px!important;font-weight:900!important}
+#accountSection .account-switch-text{text-align:center!important;color:#e4efff!important;margin:12px 0 4px!important}
+#accountSection .account-secondary{min-height:48px!important;margin-top:7px!important;background:#001a34!important;color:#ffda29!important;border:1.5px solid #ffcf16!important;border-radius:13px!important;font-weight:900!important}
+#accountSection .account-welcome{display:flex!important;align-items:center!important;gap:14px!important;padding:18px!important;margin-bottom:15px!important;background:linear-gradient(110deg,#00152b,#063d70,#00152b)!important;border:1.5px solid #ffcf16!important;border-radius:20px!important}
+#accountSection .account-avatar{width:64px!important;height:64px!important;display:grid!important;place-items:center!important;font-size:38px!important;flex-shrink:0!important;background:#ffcf16!important;color:#03182f!important;border:2px solid #fff0a0!important;border-radius:50%!important}
+#accountSection .account-welcome h3{color:#ffda29!important;font-size:23px!important;font-weight:900!important;margin:3px 0!important}
+#accountSection .account-welcome p{margin:6px 0!important;color:#fff!important;overflow-wrap:anywhere!important}
+#accountSection #profileEmail{background:#164b7b!important;border:1px solid #d6eaff!important;color:#fff!important;border-radius:10px!important;padding:9px!important;direction:ltr!important;text-align:center!important}
+#accountSection .account-member-badge{display:inline-block!important;padding:5px 12px!important;background:linear-gradient(90deg,#ffe66b,#ffbd05)!important;color:#06203d!important;border-radius:24px!important;font-weight:900!important}
+#accountSection .account-shortcuts{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:14px 0!important}
+#accountSection .account-shortcut{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-width:0!important;min-height:112px!important;padding:12px 6px!important;text-align:center!important;text-decoration:none!important;background:linear-gradient(145deg,#073c70,#00182f)!important;border:1.5px solid #55baff!important;border-radius:16px!important;color:#fff!important}
+#accountSection .account-shortcut span{font-size:31px!important;color:#ffda29!important}
+#accountSection .account-shortcut strong{font-size:13px!important;color:#ffda29!important;font-weight:900!important}
+#accountSection .account-shortcut small{font-size:10px!important;color:#d6eaff!important;line-height:1.4!important}
+#accountSection .account-profile-panel,#accountSection .wholesale-panel{margin-top:14px!important}
+#accountSection .account-logout{width:100%!important;min-height:50px!important;margin:12px 0 0!important;background:linear-gradient(90deg,#b91f2a,#e22b36)!important;color:#fff!important;border:1.5px solid #ffd5d5!important;border-radius:14px!important;font-weight:900!important}
+.bottom-nav{left:10px!important;right:10px!important;bottom:8px!important;width:auto!important;padding:8px 5px calc(8px + env(safe-area-inset-bottom))!important;background:linear-gradient(100deg,#00152b,#062d55,#00152b)!important;border:1.5px solid #ffcf16!important;border-radius:20px!important;box-shadow:0 8px 28px #0006!important}
+.bottom-nav-item{color:#f5f8ff!important}.bottom-nav-item.active{color:#ffda29!important;background:transparent!important}.bottom-nav-item.active small{color:#ffda29!important;font-weight:900!important}
+body{padding-bottom:105px!important}
+@media(max-width:600px){
+ #accountSection.store-page{width:calc(100% - 16px)!important;padding:9px!important;margin:10px auto 20px!important;border-radius:17px!important}
+ #accountSection .account-hero{min-height:112px!important;padding:14px!important;gap:12px!important;border-radius:16px!important}
+ #accountSection .account-hero-icon{width:54px!important;height:54px!important;font-size:31px!important}
+ #accountSection .account-hero h2{font-size:25px!important}
+ #accountSection .account-hero p{font-size:12px!important}
+ #accountSection .account-panel{padding:13px!important;border-radius:16px!important}
+ #accountSection .account-panel h3{font-size:17px!important}
+ #accountSection .account-panel label{font-size:12px!important}
+ #accountSection .account-panel input{min-height:45px!important;font-size:13px!important}
+ #accountSection .account-panel button[type=submit]{min-height:48px!important;font-size:15px!important}
+ #accountSection .account-welcome{padding:12px!important;gap:10px!important}
+ #accountSection .account-avatar{width:48px!important;height:48px!important;font-size:29px!important}
+ #accountSection .account-welcome h3{font-size:19px!important}
+ #accountSection .account-shortcuts{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+ #accountSection .account-shortcut{min-height:94px!important;padding:9px 3px!important}
+ #accountSection .account-shortcut span{font-size:25px!important}
+ #accountSection .account-shortcut strong{font-size:11px!important}
+ #accountSection .account-shortcut small{font-size:9px!important}
+ .bottom-nav{left:6px!important;right:6px!important;bottom:5px!important;border-radius:16px!important}
+ .bottom-nav-item span{font-size:22px!important}.bottom-nav-item small{font-size:10px!important}
+}
