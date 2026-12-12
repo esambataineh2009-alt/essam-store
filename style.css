@@ -1732,3 +1732,374 @@ body {
         height: 46px;
     }
 }
+
+
+
+
+/* ===================================
+   تصميم صفحة حسابي - كحلي وذهبي
+=================================== */
+
+.account-section {
+    --account-navy: #031a35;
+    --account-blue: #07335d;
+    --account-gold: #ffd500;
+    --account-border: #e9c900;
+    background:
+        radial-gradient(ellipse at top, #104879 0%, #031a35 55%, #010d1d 100%);
+    color: #fff;
+    padding: 16px 12px 30px;
+    border-radius: 20px;
+    font-family: 'Cairo', sans-serif;
+    overflow: hidden;
+}
+
+/* بانر الحساب */
+.account-section .account-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 24px 20px;
+    margin-bottom: 20px;
+    border: 1px solid var(--account-gold);
+    border-radius: 22px;
+    background: linear-gradient(110deg, #041a32, #0a3a67, #03172d);
+    box-shadow: 0 0 18px rgba(255, 213, 0, .12);
+}
+
+.account-section .account-hero-icon {
+    width: 75px;
+    height: 75px;
+    min-width: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 42px;
+    color: var(--account-gold);
+    border: 2px solid var(--account-gold);
+    border-radius: 50%;
+    background: #092b50;
+}
+
+.account-section .account-hero-content {
+    text-align: right;
+    flex: 1;
+}
+
+.account-section .account-eyebrow {
+    color: var(--account-gold);
+    font-weight: 800;
+    font-size: 15px;
+}
+
+.account-section .account-hero h2 {
+    color: var(--account-gold);
+    font-size: 32px;
+    font-weight: 900;
+    margin: 3px 0;
+}
+
+.account-section .account-hero p {
+    color: #fff;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* الحاوية الرئيسية */
+.account-section .account-box {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* البطاقات */
+.account-section .account-panel {
+    background: linear-gradient(145deg, #07365f, #031a35);
+    border: 1px solid #55b9f7;
+    border-radius: 20px;
+    padding: 20px;
+    margin: 18px 0;
+    color: #fff;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .22);
+}
+
+.account-section .account-panel h3 {
+    color: #fff;
+    font-size: 21px;
+    font-weight: 900;
+    margin: 0 0 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid rgba(255,255,255,.15);
+}
+
+/* حقول الإدخال */
+.account-section .account-panel label {
+    display: block;
+    color: #fff;
+    font-weight: 800;
+    margin: 12px 0 7px;
+}
+
+.account-section .account-panel input {
+    width: 100%;
+    box-sizing: border-box;
+    background: #16436b;
+    color: #fff;
+    border: 1px solid #b9d9ef;
+    border-radius: 12px;
+    padding: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 16px;
+    margin-bottom: 10px;
+    text-align: right;
+}
+
+.account-section .account-panel input::placeholder {
+    color: #d5e5f2;
+}
+
+.account-section .account-panel input:focus {
+    outline: none;
+    border-color: var(--account-gold);
+    box-shadow: 0 0 0 3px rgba(255,213,0,.15);
+}
+
+/* الأزرار الذهبية */
+.account-section .account-panel button,
+.account-section .account-secondary {
+    width: 100%;
+    background: linear-gradient(180deg, #ffe900, #ffb900);
+    color: #061a32;
+    border: 1px solid #fff0a0;
+    border-radius: 13px;
+    padding: 14px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.account-section .account-panel button:hover,
+.account-section .account-secondary:hover {
+    filter: brightness(1.08);
+}
+
+/* زر إنشاء حساب */
+.account-section .account-secondary {
+    background: #031a35;
+    color: #fff;
+    border: 1px solid var(--account-gold);
+}
+
+/* نص التبديل */
+.account-section .account-switch-text {
+    text-align: center;
+    color: #fff;
+    margin: 18px 0 5px;
+}
+
+/* بطاقة الترحيب */
+.account-section .account-welcome {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid var(--account-gold);
+    border-radius: 20px;
+    background: linear-gradient(110deg, #031a35, #0b4676);
+    margin: 18px 0;
+}
+
+.account-section .account-avatar {
+    width: 78px;
+    height: 78px;
+    min-width: 78px;
+    border: 2px solid var(--account-gold);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #06264b;
+    font-size: 38px;
+}
+
+.account-section .account-welcome-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.account-section .account-welcome h3 {
+    color: #fff;
+    margin: 4px 0;
+    font-size: 21px;
+}
+
+.account-section #profileEmail {
+    color: #e5f4ff;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+    direction: ltr;
+    text-align: right;
+    margin: 8px 0;
+}
+
+.account-section .account-member-badge {
+    display: inline-block;
+    background: #ffe000;
+    color: #071a31;
+    border-radius: 20px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 900;
+}
+
+/* البطاقات المختصرة */
+.account-section .account-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.account-section .account-shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    text-decoration: none;
+    padding: 16px 8px;
+    min-height: 125px;
+    background: linear-gradient(145deg, #0b3d68, #031a35);
+    border: 1px solid var(--account-gold);
+    border-radius: 18px;
+    color: #fff;
+    transition: .2s;
+}
+
+.account-section .account-shortcut:hover {
+    transform: translateY(-3px);
+    border-color: #fff;
+}
+
+.account-section .account-shortcut span {
+    font-size: 32px;
+    margin-bottom: 8px;
+}
+
+.account-section .account-shortcut strong {
+    color: #fff;
+    font-size: 15px;
+    font-weight: 900;
+}
+
+.account-section .account-shortcut small {
+    color: #d7e7f5;
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+/* تسجيل الخروج */
+.account-section .account-logout {
+    width: 100%;
+    background: linear-gradient(90deg, #bd1726, #e21f2d);
+    color: #fff;
+    border: 1px solid #ffb2b2;
+    border-radius: 13px;
+    padding: 15px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    cursor: pointer;
+    margin: 20px 0;
+}
+
+/* رسائل الحساب */
+.account-section #accountMessage {
+    color: #ffe000;
+    font-weight: 800;
+    text-align: center;
+}
+
+/* الهواتف */
+@media (max-width: 600px) {
+
+    .account-section {
+        padding: 10px 8px 25px;
+        border-radius: 14px;
+    }
+
+    .account-section .account-hero {
+        padding: 18px 12px;
+        gap: 10px;
+        border-radius: 18px;
+    }
+
+    .account-section .account-hero-icon {
+        width: 60px;
+        height: 60px;
+        min-width: 60px;
+        font-size: 32px;
+    }
+
+    .account-section .account-hero h2 {
+        font-size: 27px;
+    }
+
+    .account-section .account-hero p {
+        font-size: 12px;
+    }
+
+    .account-section .account-panel {
+        padding: 15px 12px;
+        border-radius: 16px;
+    }
+
+    .account-section .account-welcome {
+        padding: 15px 10px;
+        gap: 10px;
+    }
+
+    .account-section .account-avatar {
+        width: 58px;
+        height: 58px;
+        min-width: 58px;
+        font-size: 30px;
+    }
+
+    .account-section .account-welcome h3 {
+        font-size: 17px;
+    }
+
+    .account-section #profileEmail {
+        font-size: 12px;
+    }
+
+    .account-section .account-shortcuts {
+        gap: 7px;
+    }
+
+    .account-section .account-shortcut {
+        padding: 12px 4px;
+        min-height: 112px;
+        border-radius: 14px;
+    }
+
+    .account-section .account-shortcut span {
+        font-size: 27px;
+    }
+
+    .account-section .account-shortcut strong {
+        font-size: 13px;
+    }
+
+    .account-section .account-shortcut small {
+        font-size: 10px;
+    }
+}
+
