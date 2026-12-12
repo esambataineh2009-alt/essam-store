@@ -1341,3 +1341,51 @@ body {
         font-size: 10px;
     }
 }
+
+/* إصلاح تداخل البريد الإلكتروني في صفحة حسابي */
+#profileEmail {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+    margin: 12px 0 20px !important;
+    padding: 12px !important;
+    background: #f5f8fd !important;
+    border: 1px solid #e5ebf4 !important;
+    border-radius: 12px !important;
+    direction: rtl !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+    word-break: break-word !important;
+    float: none !important;
+    transform: none !important;
+}
+
+.account-welcome {
+    position: relative !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.account-welcome p {
+    max-width: 100% !important;
+    overflow-wrap: anywhere !important;
+}
+
+.account-section,
+.account-box,
+.account-panel {
+    min-width: 0 !important;
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+@media (max-width: 600px) {
+    #profileEmail {
+        font-size: 12px !important;
+        padding: 10px !important;
+    }
+}
