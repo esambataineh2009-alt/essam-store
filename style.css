@@ -2103,3 +2103,131 @@ body {
     }
 }
 
+
+/* إصلاح ألوان صفحة الحساب لتطابق المرجع */
+.account-section {
+    background: linear-gradient(180deg, #03172e 0%, #062b50 55%, #03172e 100%) !important;
+    color: #ffffff !important;
+}
+
+/* الحاوية الداخلية */
+.account-section .account-box {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+/* جميع البطاقات */
+.account-section .account-panel,
+.account-section .account-profile-panel,
+.account-section .wholesale-panel {
+    background: linear-gradient(145deg, #07365f, #031a35) !important;
+    border: 1px solid #e9ca00 !important;
+    color: #ffffff !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, .25) !important;
+}
+
+/* العناوين */
+.account-section .account-panel h3 {
+    color: #ffd900 !important;
+}
+
+/* أسماء الحقول */
+.account-section .account-panel label {
+    color: #ffffff !important;
+}
+
+/* حقول الإدخال */
+.account-section .account-panel input {
+    background: #123f68 !important;
+    color: #ffffff !important;
+    border: 1px solid #b7d7ee !important;
+}
+
+.account-section .account-panel input::placeholder {
+    color: #d6e7f5 !important;
+}
+
+/* بطاقات طلباتي وبياناتي وتاجر الجملة */
+.account-section .account-shortcut {
+    background: linear-gradient(145deg, #0a3c68, #031a35) !important;
+    border: 1px solid #ffd900 !important;
+    color: #ffffff !important;
+}
+
+.account-section .account-shortcut strong {
+    color: #ffd900 !important;
+}
+
+.account-section .account-shortcut small {
+    color: #e1edf8 !important;
+}
+
+/* بطاقة الترحيب */
+.account-section .account-welcome {
+    background: linear-gradient(110deg, #031a35, #0a3c68) !important;
+    border: 1px solid #ffd900 !important;
+}
+
+.account-section .account-welcome h3 {
+    color: #ffffff !important;
+}
+
+/* خلفية أيقونة الحساب */
+.account-section .account-avatar {
+    background: #062b50 !important;
+    border-color: #ffd900 !important;
+}
+
+/* أزرار ذهبية */
+.account-section .account-panel button,
+.account-section .account-secondary {
+    background: linear-gradient(180deg, #ffe900, #ffb900) !important;
+    color: #03172e !important;
+    border: 1px solid #fff1a0 !important;
+}
+
+/* زر إنشاء حساب */
+.account-section .account-secondary {
+    background: #031a35 !important;
+    color: #ffd900 !important;
+    border: 1px solid #ffd900 !important;
+}
+
+/* زر تسجيل الخروج */
+.account-section .account-logout {
+    background: linear-gradient(90deg, #bd1726, #e21f2d) !important;
+    color: #ffffff !important;
+    border: 1px solid #ffb2b2 !important;
+}
+
+/* شريط التنقل السفلي */
+.bottom-nav {
+    background: linear-gradient(180deg, #031a35, #010d1d) !important;
+    border: 1px solid #ffd900 !important;
+}
+
+.bottom-nav .bottom-nav-item {
+    color: #ffffff !important;
+}
+
+.bottom-nav .bottom-nav-item.active {
+    color: #ffd900 !important;
+}
+
+/* إلغاء الخلفية البيضاء من عناصر التنقل */
+.bottom-nav .bottom-nav-item.active {
+    background: transparent !important;
+}
+
+/* نص البريد */
+.account-section #profileEmail {
+    color: #ffffff !important;
+}
+
+/* رسالة الحالة */
+.account-section #wholesaleStatus {
+    color: #ffffff !important;
+}
+
+
