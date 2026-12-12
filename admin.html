@@ -81,6 +81,49 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 .product-form{grid-template-columns:1fr}
 .product-form textarea{grid-column:auto}
 }
+
+/* === لوحة الإدارة: التصميم الجديد الكحلي والذهبي === */
+body{background:radial-gradient(ellipse at 15% 0%,#06386c 0,#031a35 44%,#020b18 100%)!important;color:#f4f8ff!important}
+.admin-top{background:linear-gradient(100deg,#03152d,#052b55 55%,#03152d)!important;border-bottom:1px solid #13baff;box-shadow:0 5px 22px #00aaff30!important;position:relative}
+.admin-brand{font-size:25px!important;text-shadow:0 0 12px #ffd21b55}
+.admin-brand small{color:#ffd21b!important}
+.admin-top a{background:linear-gradient(135deg,#ffe45a,#ffb900)!important;color:#061b37!important;border-radius:12px;box-shadow:0 0 15px #ffc40045}
+.admin-layout{grid-template-columns:250px minmax(0,1fr)!important;max-width:1600px!important;gap:18px!important;margin:18px auto!important}
+.admin-sidebar{background:linear-gradient(180deg,#031a35,#052c57 50%,#03152d)!important;border:1px solid #14baff;border-radius:17px!important;box-shadow:0 0 22px #00aaff20;min-height:70vh}
+.sidebar-title{border-bottom:1px solid #13baff55!important}
+.sidebar-title strong{color:#fff}
+.sidebar-title small{color:#ffd21b!important}
+.sidebar-link{border-bottom:1px solid #28aaff22!important;border-radius:10px!important;transition:.2s}
+.sidebar-link:hover,.sidebar-link.active{background:linear-gradient(90deg,#ffda24,#ffb900)!important;color:#031a35!important;box-shadow:0 0 16px #ffc40055}
+.admin-main{min-width:0}
+.welcome-box,.panel{background:linear-gradient(145deg,#052a51,#03172f 70%,#062b50)!important;border:1px solid #1bbaff!important;border-radius:17px!important;box-shadow:0 0 18px #009dff18,inset 0 0 18px #009dff08!important;color:#f3f8ff!important}
+.welcome-box{border-top:2px solid #ffd21b!important}
+.welcome-box h1,.panel h2,#loginPanel h1{color:#ffd21b!important}
+.welcome-box p{color:#d5e9ff!important}
+.welcome-icon{filter:drop-shadow(0 0 10px #ffd21b)}
+.admin-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:13px!important}
+.stat-card{background:linear-gradient(145deg,#073968,#031a35)!important;border:1px solid #20baff!important;border-radius:15px!important;color:#f4f8ff!important;box-shadow:0 0 13px #009dff25!important;transition:transform .2s,box-shadow .2s}
+.stat-card:hover{transform:translateY(-3px);box-shadow:0 0 20px #00baff55!important}
+.stat-card span{font-size:30px;filter:drop-shadow(0 0 7px #ffd21b)}
+.stat-card strong{color:#fff!important}
+.stat-card small{color:#9edbff!important}
+.panel input,.panel select,.product-form input,.product-form textarea,#loginForm input{background:#082d52!important;color:#fff!important;border:1px solid #55bfff!important;border-radius:10px!important}
+.panel input::placeholder,.product-form input::placeholder,.product-form textarea::placeholder,#loginForm input::placeholder{color:#b5d1ec!important}
+.panel button,.product-form button,#loginForm button{background:linear-gradient(135deg,#ffe34b,#ffb900)!important;color:#031a35!important;border:1px solid #ffe45b!important;box-shadow:0 0 10px #ffc40025;font-weight:900}
+.panel button.secondary,.secondary{background:linear-gradient(135deg,#0b467b,#06294e)!important;color:#eaf7ff!important;border:1px solid #31baff!important}
+.order{background:linear-gradient(135deg,#082c50,#031a35)!important;border:1px solid #38baff!important;border-right:4px solid #ffd21b!important;color:#fff!important}
+.order p{color:#d5e9ff!important}
+.order select{background:#082d52!important;color:#fff!important;border:1px solid #55bfff!important}
+.status{background:#173e64!important;color:#ffe15a!important;border:1px solid #ffd21b}
+.cartline{border-bottom:1px solid #1e85bf55!important;color:#f4f8ff!important}
+.admin-footer{color:#8dbde5!important}
+#loginPanel{background:linear-gradient(145deg,#052a51,#03172f)!important;border:1px solid #1bbaff!important;box-shadow:0 0 22px #009dff20!important}
+#loginPanel p{color:#d7eaff}
+#loginMsg,#productMsg{color:#ffd21b!important}
+hr{border-color:#2a8fc455!important}
+@media(max-width:850px){.admin-layout{grid-template-columns:1fr!important}.admin-sidebar{position:static;min-height:0;display:flex;flex-wrap:wrap;gap:5px}.sidebar-title{width:100%}.sidebar-link{flex:1 1 130px;text-align:center}}
+@media(max-width:550px){.admin-top{padding:13px 4%!important}.admin-brand{font-size:17px!important}.admin-layout{padding:0 10px!important}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stat-card{padding:12px!important}.panel{padding:14px!important}.welcome-box{padding:15px!important}.admin-sidebar{padding:10px!important}.sidebar-link{font-size:12px!important}}
+
 </style>
 </head>
 
@@ -96,7 +139,17 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 
 <main class="admin-layout">
 
-  <aside></aside>
+  <aside class="admin-sidebar">
+<div class="sidebar-title"><strong>⚡ توزيعات عصام البطاينة</strong><small>لوحة تحكم المدير</small></div>
+<a class="sidebar-link active" href="#" onclick="goToPanel('homePanel');return false">🏠 لوحة التحكم</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('ordersPanel');return false">🛒 إدارة الطلبات</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('productsPanel');return false">📦 إدارة المنتجات</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('productPanel');return false">➕ إضافة منتج</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('categoriesPanel');return false">🗂️ التصنيفات</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('wholesalePanel');return false">🏪 تجار الجملة</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('createMerchantPanel');return false">👤 إنشاء حساب تاجر</a>
+<a class="sidebar-link" href="index.html">🌐 واجهة المتجر</a>
+</aside>
 
   <div class="admin-main">
 
