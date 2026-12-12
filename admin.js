@@ -1016,15 +1016,7 @@ document.getElementById('merchantCreateForm').addEventListener('submit', async e
 });
 
 
-        body: {
-            full_name: f.get('full_name'),
-            email: f.get('email'),
-            phone: f.get('phone'),
-            store_name: f.get('store_name'),
-            city: f.get('city'),
-            password: f.get('password')
-        }
-    });
+        
 
     if (error) {
         msg.textContent = 'تعذر إنشاء الحساب: ' + error.message;
