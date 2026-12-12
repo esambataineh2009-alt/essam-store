@@ -1389,3 +1389,58 @@ body {
         padding: 10px !important;
     }
 }
+
+/* إصلاح نهائي لتداخل بطاقة الترحيب والبريد */
+.account-welcome {
+    display: grid !important;
+    grid-template-columns: 60px minmax(0, 1fr) !important;
+    align-items: center !important;
+    gap: 12px !important;
+    padding: 18px !important;
+    width: 100% !important;
+    overflow: hidden !important;
+}
+
+.account-avatar {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 55px !important;
+    height: 55px !important;
+}
+
+.account-welcome h3 {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    margin: 0 !important;
+    font-size: 17px !important;
+}
+
+.account-welcome p,
+#profileEmail {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    background: #f5f8fd !important;
+    border-radius: 10px !important;
+    text-align: center !important;
+    direction: ltr !important;
+    overflow-wrap: anywhere !important;
+    float: none !important;
+}
+
+@media (max-width: 600px) {
+    .account-welcome {
+        grid-template-columns: 50px minmax(0, 1fr) !important;
+        padding: 12px !important;
+    }
+
+    .account-avatar {
+        width: 48px !important;
+        height: 48px !important;
+    }
+}
