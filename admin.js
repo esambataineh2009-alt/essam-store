@@ -165,6 +165,21 @@ async function loadOrders() {
 
                     <p><b>المجموع: ${money(o.total)} د.أ</b></p>
 
+
+
+<div style="display:flex;gap:10px;margin:15px 0;">
+    <button onclick="printInvoice(${o.id})"
+        style="background:#0d3b78;color:white;padding:10px 15px;border:0;border-radius:8px;cursor:pointer;">
+        🖨️ طباعة الفاتورة
+    </button>
+
+    <button onclick="deleteOrder(${o.id})"
+        style="background:#dc2626;color:white;padding:10px 15px;border:0;border-radius:8px;cursor:pointer;">
+        🗑️ حذف الفاتورة
+    </button>
+</div>
+
+
                     <label>حالة الطلب</label>
 
                     <select onchange="updateStatus(${o.id},this.value)">
