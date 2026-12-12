@@ -269,6 +269,46 @@ body{margin:0;background:#eef3fa;color:#102b50;font-family:'Cairo',Tahoma,Arial,
 
       </section>
 
+
+
+<!-- إنشاء حساب تاجر جملة -->
+<section class="panel" id="createMerchantPanel" hidden>
+
+  <button type="button" class="secondary"
+    onclick="goToPanel('homePanel')">
+    🏠 رجوع للرئيسية
+  </button>
+
+  <h2>➕ إنشاء حساب تاجر جملة جديد</h2>
+
+  <form id="merchantCreateForm" class="product-form">
+
+    <input name="full_name" placeholder="اسم التاجر الكامل" required>
+
+    <input name="email" type="email"
+      placeholder="البريد الإلكتروني" required>
+
+    <input name="phone" type="tel"
+      placeholder="رقم الهاتف" required>
+
+    <input name="store_name"
+      placeholder="اسم المحل" required>
+
+    <input name="city" placeholder="المدينة">
+
+    <input name="password" type="text"
+      placeholder="كلمة المرور التي ستحددها للتاجر"
+      minlength="6" required>
+
+    <button type="submit">إنشاء حساب التاجر</button>
+
+    <p id="merchantCreateMsg"></p>
+
+  </form>
+</section>
+
+
+
     </section>
   </div>
 </main>
