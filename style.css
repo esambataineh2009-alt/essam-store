@@ -2442,3 +2442,266 @@ body {
 main {
     background: transparent !important;
 }
+
+
+/* === DESIGN SYSTEM: navy + electric gold, based on approved references === */
+:root {
+  --design-navy: #03182f;
+  --design-deep: #001226;
+  --design-blue: #073b70;
+  --design-blue-light: #0b5796;
+  --design-gold: #ffcc18;
+  --design-gold-bright: #ffd929;
+  --design-white: #f6f9ff;
+  --design-border: rgba(255, 211, 42, .78);
+}
+html { scroll-behavior: smooth; }
+body {
+  color: var(--design-white) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(13, 89, 153, .72), transparent 44%),
+    linear-gradient(180deg, #06294e 0%, #031a34 52%, #001226 100%) !important;
+  background-attachment: fixed !important;
+  font-family: 'Cairo', sans-serif !important;
+}
+.announcement {
+  background: linear-gradient(90deg, #001226, #082e59, #001226) !important;
+  color: var(--design-gold) !important;
+  border-bottom: 1px solid rgba(255, 211, 42, .35) !important;
+  font-weight: 800 !important;
+}
+.site-header {
+  background: linear-gradient(135deg, #08477f 0%, #062b54 52%, #03182f 100%) !important;
+  border-bottom: 2px solid rgba(255, 204, 24, .45) !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.28) !important;
+}
+.brand, .brand strong { color: #fff !important; }
+.brand small { color: var(--design-gold) !important; }
+.brand-mark {
+  color: #061b35 !important;
+  background: linear-gradient(145deg, #ffe66b, #ffb900) !important;
+  border: 1px solid #fff0a1 !important;
+  border-radius: 18px !important;
+  box-shadow: 0 0 20px rgba(255,204,24,.25) !important;
+}
+.main-nav a { color: #f6f9ff !important; font-weight: 800 !important; }
+.main-nav a:hover { color: var(--design-gold) !important; }
+.admin-link {
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.75) !important;
+  background: rgba(0,18,38,.35) !important;
+  border-radius: 30px !important;
+}
+.admin-link span { color: var(--design-gold) !important; }
+
+.page-wrap { color: var(--design-white) !important; }
+.hero {
+  background: linear-gradient(115deg, rgba(2,20,41,.96), rgba(5,54,102,.95), rgba(1,23,46,.97)) !important;
+  border: 2px solid var(--design-border) !important;
+  border-radius: 30px !important;
+  box-shadow: 0 14px 38px rgba(0,0,0,.34), 0 0 20px rgba(255,204,24,.08) !important;
+  overflow: hidden !important;
+}
+.hero .eyebrow {
+  color: var(--design-gold) !important;
+  background: rgba(18,75,127,.72) !important;
+  border: 1px solid rgba(255,204,24,.22) !important;
+  border-radius: 30px !important;
+}
+.hero h1 { color: #fff !important; }
+.hero h1 em { color: var(--design-gold) !important; font-style: normal !important; }
+.hero p { color: #e5efff !important; }
+.hero-button {
+  background: linear-gradient(180deg, #ffdf4d, #ffb900) !important;
+  color: #061b35 !important;
+  border: 1px solid #fff09a !important;
+  border-radius: 18px !important;
+  font-weight: 900 !important;
+  box-shadow: 0 5px 18px rgba(255,185,0,.18) !important;
+}
+.hero-button b { color: #061b35 !important; }
+.hero-art { background: radial-gradient(circle, rgba(255,204,24,.12), transparent 70%) !important; }
+.hero-art .bulb { filter: drop-shadow(0 0 18px rgba(255,204,24,.5)); }
+.hero-stamp { color: var(--design-gold) !important; border-color: var(--design-gold) !important; }
+.hero-lines { opacity: .25 !important; }
+
+.benefits { gap: 16px !important; }
+.benefits > div {
+  background: linear-gradient(145deg, #0b477f, #031b36) !important;
+  border: 1px solid rgba(205,229,255,.75) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 6px 20px rgba(0,0,0,.22) !important;
+  color: #fff !important;
+}
+.benefits > div b {
+  color: #071d39 !important;
+  background: linear-gradient(145deg, #ffe778, #ffbf08) !important;
+  border-radius: 50% !important;
+}
+.benefits strong { color: #fff !important; }
+.benefits small { color: #dbeaff !important; }
+
+.section-heading, .catalog-title, .categories-section > h2,
+#categoryProductsPage h2, #customerOrdersSection h3 {
+  color: #fff !important;
+}
+.section-heading .eyebrow, .eyebrow.dark {
+  color: var(--design-gold) !important;
+  background: rgba(7,61,111,.7) !important;
+}
+.section-heading p, .catalog-title span { color: #d9e9ff !important; }
+.heading-star { color: var(--design-gold) !important; }
+.categories-grid > *, .products > *, .feature-card, .advantage-card {
+  background: linear-gradient(145deg, #0b477f, #031b36) !important;
+  color: #fff !important;
+  border: 1px solid rgba(190,222,255,.55) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 7px 20px rgba(0,0,0,.2) !important;
+}
+.toolbar {
+  background: rgba(2,22,44,.82) !important;
+  border: 1px solid rgba(255,204,24,.38) !important;
+  border-radius: 18px !important;
+}
+.toolbar input, .toolbar select {
+  background: #0b3765 !important;
+  color: #fff !important;
+  border: 1px solid #83bfff !important;
+}
+input, textarea, select {
+  background-color: #0b3765 !important;
+  color: #fff !important;
+  border-color: #7dbdff !important;
+}
+input::placeholder, textarea::placeholder { color: #c6ddf5 !important; }
+button, .secondary {
+  border-radius: 14px !important;
+}
+button[type="submit"], .primary, .hero-button {
+  font-weight: 900 !important;
+}
+.cartbox, #customerOrdersSection, #customerOrders,
+#ordersPageMessage, .total {
+  background: linear-gradient(145deg, #062447, #0a3766) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,204,24,.55) !important;
+  border-radius: 22px !important;
+}
+.cartbox h2, .cartbox h3, .cart-heading { color: var(--design-gold) !important; }
+.total strong { color: var(--design-gold) !important; }
+footer {
+  background: linear-gradient(180deg, #031a34, #001226) !important;
+  color: #dceaff !important;
+  border-top: 1px solid rgba(255,204,24,.45) !important;
+}
+.footer-brand { color: var(--design-gold) !important; }
+
+/* Account page matching approved login/profile screenshots */
+#accountSection { color: #fff !important; }
+#accountSection .account-hero {
+  display: flex !important;
+  align-items: center !important;
+  gap: 18px !important;
+  background: linear-gradient(110deg, #00152b 0%, #063d70 52%, #00152b 100%) !important;
+  border: 2px solid var(--design-border) !important;
+  border-radius: 26px !important;
+  box-shadow: 0 10px 26px rgba(0,0,0,.3) !important;
+  overflow: hidden !important;
+}
+#accountSection .account-hero h2 { color: var(--design-gold) !important; }
+#accountSection .account-hero p { color: #f1f6ff !important; }
+#accountSection .account-hero-icon {
+  background: linear-gradient(145deg, #ffe66b, #ffb900) !important;
+  color: #041a34 !important;
+  border: 2px solid #fff0a1 !important;
+  border-radius: 50% !important;
+}
+#accountSection .account-eyebrow { color: var(--design-gold) !important; }
+#accountSection .account-box { background: transparent !important; border: 0 !important; }
+#accountSection .account-panel {
+  background: linear-gradient(140deg, #063a6c, #00182f) !important;
+  border: 1.5px solid #35baff !important;
+  border-radius: 22px !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.22) !important;
+}
+#accountSection .account-panel h3,
+#accountSection .account-panel label { color: #fff !important; }
+#accountSection .account-panel input {
+  background: linear-gradient(90deg, #164b7b, #0a3157) !important;
+  border: 1px solid #d6eaff !important;
+  border-radius: 12px !important;
+  color: #fff !important;
+}
+#accountSection .account-panel input::placeholder { color: #d7e9fb !important; }
+#accountSection .account-panel button[type="submit"] {
+  background: linear-gradient(180deg, #ffe12c, #ffb900) !important;
+  color: #061b35 !important;
+  border: 1px solid #fff09a !important;
+  border-radius: 14px !important;
+  font-weight: 900 !important;
+}
+#accountSection .account-secondary {
+  background: #001a34 !important;
+  color: #fff !important;
+  border: 1.5px solid var(--design-gold) !important;
+}
+#accountSection .account-welcome {
+  background: linear-gradient(110deg, #00152b, #063d70, #00152b) !important;
+  border: 2px solid var(--design-border) !important;
+}
+#accountSection .account-welcome h3 { color: #fff !important; }
+#accountSection .account-member-badge {
+  background: linear-gradient(90deg, #ffe66b, #ffbd05) !important;
+  color: #06203d !important;
+  border-radius: 24px !important;
+  font-weight: 900 !important;
+}
+#accountSection .account-shortcut {
+  background: linear-gradient(145deg, #073c70, #00182f) !important;
+  border: 1.5px solid #55baff !important;
+  border-radius: 18px !important;
+  color: #fff !important;
+}
+#accountSection .account-shortcut strong { color: #fff !important; }
+#accountSection .account-shortcut small { color: #d6eaff !important; }
+#accountSection .account-logout {
+  background: linear-gradient(90deg, #b91f2a, #e22b36) !important;
+  color: #fff !important;
+  border: 1.5px solid #ffd5d5 !important;
+  border-radius: 14px !important;
+}
+#accountSection #profileEmail {
+  background: #164b7b !important;
+  border-color: #d6eaff !important;
+  color: #fff !important;
+}
+
+/* Persistent bottom navigation in the visual language of the references */
+.bottom-nav {
+  background: linear-gradient(100deg, #00152b, #062d55, #00152b) !important;
+  border: 1.5px solid var(--design-gold) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 8px 28px rgba(0,0,0,.38) !important;
+}
+.bottom-nav-item { color: #f5f8ff !important; }
+.bottom-nav-item.active { color: var(--design-gold) !important; }
+.bottom-nav-item.active small { color: var(--design-gold) !important; font-weight: 900 !important; }
+.bottom-nav-item span { filter: drop-shadow(0 1px 2px rgba(0,0,0,.18)); }
+.floating-cart {
+  background: linear-gradient(145deg, #063d70, #00182f) !important;
+  color: var(--design-gold) !important;
+  border: 1px solid rgba(255,204,24,.7) !important;
+  box-shadow: 0 7px 22px rgba(0,0,0,.3) !important;
+}
+
+/* Small screens: compact and clean, preserve the existing responsive layout */
+@media (max-width: 600px) {
+  .site-header { background: linear-gradient(180deg, #063d70, #00182f) !important; }
+  .hero { border-radius: 22px !important; }
+  .hero h1 { line-height: 1.35 !important; }
+  .benefits > div { border-radius: 17px !important; }
+  #accountSection .account-hero { border-radius: 20px !important; }
+  #accountSection .account-hero-icon { flex: 0 0 auto !important; }
+  #accountSection .account-panel { padding: 15px !important; }
+  .bottom-nav { border-radius: 18px !important; }
+}
