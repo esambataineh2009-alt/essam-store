@@ -1001,12 +1001,19 @@ document.getElementById('merchantCreateForm').addEventListener('submit', async e
         return;
     }
 
-    const { data, error } = await
-
-
- 
-sb.functions.invoke('clever-responder', {
-
+    const { data, error } = await sb.functions.invoke('clever-responder', {
+    headers: {
+        Authorization: `Bearer ${session.access_token}`
+    },
+    body: {
+        full_name: f.get('full_name'),
+        email: f.get('email'),
+        phone: f.get('phone'),
+        store_name: f.get('store_name'),
+        city: f.get('city'),
+        password: f.get('password')
+    }
+});
 
 
         body: {
