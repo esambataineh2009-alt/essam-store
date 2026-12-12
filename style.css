@@ -2230,4 +2230,169 @@ body {
     color: #ffffff !important;
 }
 
+/* ===== حسابي: التصميم الأزرق والكحلي والذهبي ===== */
+
+#accountSection {
+    background: linear-gradient(180deg, #03182f 0%, #082b5c 50%, #03182f 100%) !important;
+    color: #ffffff !important;
+    border: 1px solid #ffd700 !important;
+    border-radius: 24px !important;
+    padding: 20px !important;
+}
+
+/* الهيدر */
+#accountSection .account-hero {
+    background: linear-gradient(135deg, #03182f, #064080) !important;
+    border: 2px solid #ffd700 !important;
+    border-radius: 22px !important;
+    color: #ffffff !important;
+    padding: 25px !important;
+    margin-bottom: 25px !important;
+}
+
+#accountSection .account-hero h2,
+#accountSection .account-hero span {
+    color: #ffd700 !important;
+}
+
+/* صندوق الحساب */
+#accountSection .account-box {
+    background: #062447 !important;
+    border: 2px solid #ffd700 !important;
+    border-radius: 22px !important;
+    padding: 20px !important;
+    color: #ffffff !important;
+}
+
+/* بطاقة الترحيب */
+#accountSection .account-welcome {
+    background: linear-gradient(135deg, #03182f, #0a3b70) !important;
+    border: 2px solid #ffd700 !important;
+    border-radius: 20px !important;
+    padding: 20px !important;
+    color: #ffffff !important;
+}
+
+#accountSection .account-welcome h3 {
+    color: #ffd700 !important;
+}
+
+#accountSection #profileEmail {
+    background: #0b3765 !important;
+    color: #ffffff !important;
+    border: 1px solid #ffd700 !important;
+    border-radius: 12px !important;
+    padding: 15px !important;
+    direction: ltr !important;
+    text-align: center !important;
+    overflow-wrap: anywhere !important;
+}
+
+/* الاختصارات */
+#accountSection .account-shortcut {
+    background: linear-gradient(180deg, #0a3766, #03182f) !important;
+    border: 2px solid #ffd700 !important;
+    border-radius: 18px !important;
+    color: #ffffff !important;
+    padding: 18px 10px !important;
+}
+
+#accountSection .account-shortcut strong {
+    color: #ffd700 !important;
+}
+
+#accountSection .account-shortcut small {
+    color: #dceaff !important;
+}
+
+/* جميع البطاقات الداخلية */
+#accountSection .account-panel {
+    background: linear-gradient(135deg, #062447, #0a3766) !important;
+    border: 2px solid #ffd700 !important;
+    border-radius: 20px !important;
+    color: #ffffff !important;
+    padding: 20px !important;
+    margin-top: 20px !important;
+}
+
+#accountSection .account-panel h3,
+#accountSection .account-panel label {
+    color: #ffd700 !important;
+}
+
+/* حقول الإدخال بدون الأبيض */
+#accountSection input,
+#accountSection textarea,
+#accountSection select {
+    background: #0b3765 !important;
+    color: #ffffff !important;
+    border: 1px solid #7dbdff !important;
+    border-radius: 12px !important;
+    padding: 14px !important;
+}
+
+#accountSection input::placeholder,
+#accountSection textarea::placeholder {
+    color: #c6ddf5 !important;
+}
+
+/* الأزرار */
+#accountSection .account-panel button,
+#accountSection #customerLoginForm button,
+#accountSection #customerSignupForm button {
+    background: linear-gradient(135deg, #0b4d91, #062447) !important;
+    color: #ffd700 !important;
+    border: 2px solid #ffd700 !important;
+    border-radius: 12px !important;
+    font-weight: 800 !important;
+}
+
+/* زر إنشاء الحساب */
+#accountSection .account-secondary {
+    background: #062447 !important;
+    color: #ffd700 !important;
+    border: 2px solid #ffd700 !important;
+}
+
+/* زر الخروج */
+#accountSection .account-logout {
+    background: linear-gradient(135deg, #082b5c, #03182f) !important;
+    color: #ffd700 !important;
+    border: 2px solid #ffd700 !important;
+    border-radius: 14px !important;
+    width: 100% !important;
+    margin-top: 20px !important;
+}
+
+/* النصوص */
+#accountSection p {
+    color: #e4efff !important;
+}
+
+/* مظهر الهاتف */
+@media (max-width: 600px) {
+    #accountSection {
+        padding: 10px !important;
+    }
+
+    #accountSection .account-box {
+        padding: 12px !important;
+    }
+
+    #accountSection .account-hero {
+        padding: 18px !important;
+    }
+
+    #accountSection .account-panel {
+        padding: 15px !important;
+    }
+
+    #accountSection .account-shortcuts {
+        gap: 8px !important;
+    }
+
+    #accountSection .account-shortcut {
+        padding: 12px 6px !important;
+    }
+}
 
