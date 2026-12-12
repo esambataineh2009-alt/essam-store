@@ -929,4 +929,135 @@ body {
     font-weight: 900;
     font-family: 'Cairo', sans-serif;
     padding: 0 4px;
+
+
+
+
+
 }
+
+
+
+/* تصميم صفحة حسابي الجديد */
+.account-section {
+    padding-bottom: 35px;
+}
+
+.account-section .section-heading {
+    margin-bottom: 22px;
+}
+
+.account-box {
+    background: #fff;
+    border: 1px solid #e8edf4;
+    border-radius: 22px;
+    padding: 22px;
+    box-shadow: 0 8px 30px rgba(8, 43, 92, 0.07);
+    max-width: 650px;
+    margin: auto;
+}
+
+#accountProfile > h3:first-child {
+    background: linear-gradient(135deg, #082b5c, #14539a);
+    color: white;
+    padding: 28px 20px;
+    border-radius: 18px;
+    margin: 0 0 20px;
+    font-size: 21px;
+}
+
+#profileEmail {
+    color: #718096;
+    direction: ltr;
+    text-align: right;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.account-box h3 {
+    color: #082b5c;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+.account-box input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 49px;
+    padding: 12px 15px;
+    border: 1px solid #dce4ef;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-family: inherit;
+    margin-bottom: 12px;
+}
+
+.account-box input:focus {
+    outline: none;
+    border-color: #d5a51d;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(255,191,24,.13);
+}
+
+.account-box button {
+    width: 100%;
+    min-height: 48px;
+    border: none;
+    border-radius: 12px;
+    background: #082b5c;
+    color: white;
+    font-family: inherit;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 9px;
+}
+
+.account-box button:hover {
+    background: #10447f;
+}
+
+#logoutBtn {
+    background: #fff2f0;
+    color: #c0392b;
+    border: 1px solid #ffd8d2;
+}
+
+#wholesaleSection {
+    background: #f6f8fc;
+    border: 1px solid #e5eaf2;
+    border-radius: 16px;
+    padding: 17px;
+    margin-top: 24px;
+}
+
+#wholesaleSection hr {
+    display: none;
+}
+
+#wholesaleSection h3 {
+    color: #082b5c;
+    margin-top: 0;
+}
+
+#wholesaleStatus {
+    color: #68778b;
+    line-height: 1.8;
+}
+
+#accountMessage {
+    color: #b77900;
+    font-weight: 700;
+    line-height: 1.7;
+}
+
+@media (max-width: 600px) {
+    .account-box {
+        padding: 16px;
+        border-radius: 18px;
+    }
+
+    #accountProfile > h3:first-child {
+        padding: 23px 16px;
+    }
+}
+
