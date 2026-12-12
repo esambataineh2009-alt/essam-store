@@ -986,6 +986,47 @@ async function rejectWholesale(id) {
 // بدء تشغيل لوحة الإدارة
 // ==============================
 
+document.getElementById('merchantCreateForm').addEventListener('submit', async e => {
+    e.preventDefault();
+
+    const f = new FormData(e.target);
+    const msg = document.getElementById('merchantCreateMsg');
+
+    msg.textContent = 'جارٍ إنشاء الحساب...';
+
+    const { data: { session }, error: sessionError } = await sb.auth.getSession();
+
+    if (sessionError || !session) {
+        msg.textContent = 'يرجى تسجيل الدخول من جديد';
+        return;
+    }
+
+    const { data, error } = await sb.functions.invoke('create-wholesale-merchant', {
+        body: {
+            full_name: f.get('full_name'),
+            email: f.get('email'),
+            phone: f.get('phone'),
+            store_name: f.get('store_name'),
+            city: f.get('city'),
+            password: f.get('password')
+        }
+    });
+
+    if (error) {
+        msg.textContent = 'تعذر إنشاء الحساب: ' + error.message;
+        return;
+    }
+
+    if (data?.error) {
+        msg.textContent = 'تعذر إنشاء الحساب: ' + data.error;
+        return;
+    }
+
+    msg.textContent = 'تم إنشاء حساب التاجر بنجاح.';
+    e.target.reset();
+});
+
+
 checkSession();
 
 
