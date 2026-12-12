@@ -1287,6 +1287,26 @@ async function loadCustomerOrders() {
                 transform: scale(0.97);
             }
 
+            /* وضوح الكتابات داخل طلبات الزبون */
+            #customerOrders .customer-order,
+            #customerOrders .customer-order * {
+                opacity: 1 !important;
+                text-shadow: none !important;
+            }
+            #customerOrders .customer-order-number,
+            #customerOrders .customer-order-date,
+            #customerOrders .customer-order-table td,
+            #customerOrders .customer-order-total {
+                color: #102b50 !important;
+            }
+            #customerOrders .customer-order-table th {
+                color: #ffbf18 !important;
+            }
+            #customerOrders .customer-order-table td {
+                background: #ffffff !important;
+                font-weight: 700 !important;
+            }
+
             @media(max-width:480px) {
                 .customer-order {
                     padding: 11px;
