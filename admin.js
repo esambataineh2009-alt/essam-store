@@ -1001,7 +1001,14 @@ document.getElementById('merchantCreateForm').addEventListener('submit', async e
         return;
     }
 
-    const { data, error } = await sb.functions.invoke('create-wholesale-merchant', {
+    const { data, error } = await
+
+
+ 
+sb.functions.invoke('create-wholesale-merchant-v2', {
+
+
+
         body: {
             full_name: f.get('full_name'),
             email: f.get('email'),
