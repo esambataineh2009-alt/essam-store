@@ -1132,6 +1132,21 @@ async function loadCustomerProfile() {
     document.getElementById('profilePhoneInput').value =
         data.phone || '';
 
+
+
+
+// تعبئة بيانات الطلب تلقائياً من الحساب
+document.getElementById('orderCustomerName').value =
+    data.full_name || '';
+
+document.getElementById('orderPhone').value =
+    data.phone || '';
+
+document.getElementById('orderShopName').value =
+    data.store_name || data.full_name || '';
+
+
+
     const wholesaleForm = document.getElementById('wholesaleForm');
     const wholesaleStatus = document.getElementById('wholesaleStatus');
 
