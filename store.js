@@ -1649,6 +1649,26 @@ document.getElementById('wholesaleForm').addEventListener(
             return;
         }
 
+        // منع التاجر الذي تمت الموافقة عليه من تقديم طلب جملة مرة أخرى
+        const { data: currentProfile, error: profileCheckError } = await sb
+            .from('customer_profiles')
+            .select('merchant_status')
+            .eq('id', user.id)
+            .maybeSingle();
+
+        if (profileCheckError) {
+            alert('تعذر التحقق من حالة حساب تاجر الجملة. حاول مرة أخرى.');
+            return;
+        }
+
+        if (currentProfile?.merchant_status === 'approved') {
+            alert('حسابك معتمد كتاجر جملة بالفعل، ولا يمكنك إرسال طلب جديد.');
+            document.getElementById('wholesaleForm').hidden = true;
+            document.getElementById('wholesaleStatus').textContent =
+                '✅ تمت الموافقة على حسابك كتاجر جملة. لا يمكن تقديم طلب جديد.';
+            return;
+        }
+
         const { error } = await sb
             .from('customer_profiles')
             .update({
