@@ -2396,3 +2396,32 @@ body {
     }
 }
 
+/* خلفية الموقع المتناسقة */
+body {
+    background: linear-gradient(
+        180deg,
+        #eef3fa 0%,
+        #e4edf8 50%,
+        #dbe7f5 100%
+    ) !important;
+}
+
+/* خلفيات الأقسام */
+main,
+section {
+    background-color: transparent;
+}
+
+/* بطاقات المميزات */
+.feature-card,
+.advantage-card {
+    background: linear-gradient(145deg, #f7faff, #e7eff9);
+    border: 1px solid #d5e1f0;
+    border-radius: 22px;
+}
+
+/* لمسة ذهبية */
+.feature-card,
+.advantage-card {
+    box-shadow: 0 4px 12px rgba(8, 43, 92, 0.08);
+}
