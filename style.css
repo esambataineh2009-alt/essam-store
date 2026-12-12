@@ -1061,3 +1061,283 @@ body {
     }
 }
 
+
+/* ===== تصميم صفحة حسابي الجديد ===== */
+
+.account-section {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.account-hero {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 25px;
+    margin-bottom: 20px;
+    color: #fff;
+    background: linear-gradient(135deg, #061f43, #0d3b78);
+    border: 2px solid #ffbf18;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px #082b5c18;
+}
+
+.account-hero-icon {
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    flex-shrink: 0;
+    background: #ffbf18;
+    color: #082b5c;
+    border-radius: 18px;
+    font-size: 35px;
+}
+
+.account-hero span {
+    color: #ffbf18;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.account-hero h2 {
+    margin: 3px 0;
+    font-size: 27px;
+    font-weight: 900;
+}
+
+.account-hero p {
+    margin: 0;
+    color: #d5e1f2;
+    font-size: 13px;
+}
+
+.account-box {
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #e5ebf4;
+    border-radius: 20px;
+    box-shadow: 0 7px 25px #082b5c0c;
+}
+
+.account-panel {
+    padding: 20px;
+    margin-bottom: 18px;
+    background: #f7f9fd;
+    border: 1px solid #e5ebf4;
+    border-radius: 16px;
+}
+
+.account-panel h3 {
+    margin: 0 0 16px;
+    color: #082b5c;
+    font-size: 18px;
+    font-weight: 900;
+}
+
+.account-panel label {
+    display: block;
+    margin: 10px 0 5px;
+    color: #52647d;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.account-panel input,
+.account-box form input {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    margin: 10px 0;
+    border: 1px solid #d8e1ed;
+    border-radius: 10px;
+    background: #fff;
+    color: #102b50;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.account-panel input:focus,
+.account-box form input:focus {
+    border-color: #ffbf18;
+    box-shadow: 0 0 0 3px #ffbf1820;
+}
+
+.account-box button {
+    width: 100%;
+    padding: 12px 15px;
+    border: none;
+    border-radius: 10px;
+    background: #082b5c;
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.account-box button:hover {
+    background: #0d3b78;
+    transform: translateY(-1px);
+}
+
+.account-box .account-secondary {
+    background: #fff3cf;
+    color: #082b5c;
+    border: 1px solid #ffbf18;
+}
+
+.account-welcome {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 18px;
+    background: linear-gradient(135deg, #fff8e5, #fff);
+    border: 1px solid #ffbf18;
+    border-radius: 15px;
+}
+
+.account-avatar {
+    display: grid;
+    place-items: center;
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #ffbf18;
+    font-size: 27px;
+}
+
+.account-welcome h3 {
+    margin: 0;
+    color: #082b5c;
+    font-size: 18px;
+}
+
+.account-welcome p {
+    margin: 4px 0 0;
+    color: #718096;
+    font-size: 12px;
+    direction: ltr;
+    text-align: right;
+}
+
+.account-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.account-shortcut {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    padding: 17px 10px;
+    text-align: center;
+    text-decoration: none;
+    background: #fff;
+    border: 1px solid #e5ebf4;
+    border-radius: 15px;
+    transition: 0.2s;
+}
+
+.account-shortcut:hover {
+    border-color: #ffbf18;
+    background: #fffaf0;
+    transform: translateY(-3px);
+}
+
+.account-shortcut span {
+    font-size: 30px;
+}
+
+.account-shortcut strong {
+    color: #082b5c;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.account-shortcut small {
+    color: #718096;
+    font-size: 11px;
+}
+
+.wholesale-panel {
+    border-color: #ffbf18;
+    background: #fffaf0;
+}
+
+#wholesaleStatus {
+    color: #52647d;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.account-box .account-logout {
+    margin-top: 5px;
+    background: #fff;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+}
+
+.account-box .account-logout:hover {
+    background: #fee2e2;
+}
+
+#accountMessage {
+    color: #b91c1c;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+/* موبايل */
+@media (max-width: 600px) {
+    .account-hero {
+        padding: 18px;
+        gap: 12px;
+    }
+
+    .account-hero-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 27px;
+    }
+
+    .account-hero h2 {
+        font-size: 22px;
+    }
+
+    .account-box {
+        padding: 12px;
+    }
+
+    .account-panel {
+        padding: 14px;
+    }
+
+    .account-shortcuts {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 7px;
+    }
+
+    .account-shortcut {
+        padding: 12px 5px;
+    }
+
+    .account-shortcut span {
+        font-size: 25px;
+    }
+
+    .account-shortcut strong {
+        font-size: 12px;
+    }
+
+    .account-shortcut small {
+        font-size: 10px;
+    }
+}
