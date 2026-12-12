@@ -1668,3 +1668,22 @@ document.getElementById('wholesaleForm').addEventListener(
         await loadCustomerProfile();
     }
 );
+
+
+// تسجيل الخروج
+document.getElementById('logoutBtn').addEventListener('click', async () => {
+    const { error } = await sb.auth.signOut();
+
+    if (error) {
+        alert('تعذر تسجيل الخروج: ' + error.message);
+        return;
+    }
+
+    accountProfile.hidden = true;
+    accountLogin.hidden = false;
+    accountSignup.hidden = true;
+
+    accountMessage.textContent = 'تم تسجيل الخروج بنجاح.';
+
+    await loadProducts();
+});
