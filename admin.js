@@ -1014,3 +1014,94 @@ async function deleteOrder(orderId) {
     alert('تم حذف الفاتورة بنجاح');
     loadOrders();
 }
+
+
+function printInvoice(orderId) {
+    const order = document.querySelector(
+        `.order h3`
+    );
+
+    const orders = document.querySelectorAll('.order');
+
+    let selectedOrder = null;
+
+    orders.forEach(el => {
+        if (el.querySelector('h3').textContent.includes(`طلب #${orderId}`)) {
+            selectedOrder = el;
+        }
+    });
+
+    if (!selectedOrder) {
+        alert('لم يتم العثور على الفاتورة');
+        return;
+    }
+
+    const printWindow = window.open('', '_blank');
+
+    if (!printWindow) {
+        alert('اسمح بفتح النوافذ المنبثقة للطباعة');
+        return;
+    }
+
+    printWindow.document.write(`
+        <!DOCTYPE html>
+        <html lang="ar" dir="rtl">
+        <head>
+            <meta charset="UTF-8">
+            <title>فاتورة طلب ${orderId}</title>
+            <style>
+                body {
+                    font-family: Arial, sans-serif;
+                    padding: 25px;
+                    color: #082b5c;
+                }
+
+                h1, h2 {
+                    text-align: center;
+                }
+
+                .invoice {
+                    border: 2px solid #082b5c;
+                    border-radius: 12px;
+                    padding: 20px;
+                }
+
+                img {
+                    width: 60px;
+                    height: 60px;
+                    object-fit: contain;
+                }
+
+                button, select, label {
+                    display: none !important;
+                }
+
+                .order {
+                    border: none !important;
+                }
+
+                @media print {
+                    body {
+                        padding: 0;
+                    }
+                }
+            </style>
+        </head>
+        <body>
+            <div class="invoice">
+                <h1>فاتورة متجر</h1>
+                <h2>طلب رقم ${orderId}</h2>
+                ${selectedOrder.innerHTML}
+            </div>
+
+            <script>
+                window.onload = function() {
+                    window.print();
+                };
+            <\/script>
+        </body>
+        </html>
+    `);
+
+    printWindow.document.close();
+}
