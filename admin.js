@@ -984,3 +984,33 @@ async function rejectWholesale(id) {
 // ==============================
 
 checkSession();
+
+
+async function deleteOrder(orderId) {
+    if (!confirm('هل أنت متأكد من حذف الفاتورة والطلب بالكامل؟')) {
+        return;
+    }
+
+    const { error: itemsError } = await sb
+        .from('order_items')
+        .delete()
+        .eq('order_id', orderId);
+
+    if (itemsError) {
+        alert('تعذر حذف تفاصيل الطلب: ' + itemsError.message);
+        return;
+    }
+
+    const { error } = await sb
+        .from('orders')
+        .delete()
+        .eq('id', orderId);
+
+    if (error) {
+        alert('تعذر حذف الطلب: ' + error.message);
+        return;
+    }
+
+    alert('تم حذف الفاتورة بنجاح');
+    loadOrders();
+}
