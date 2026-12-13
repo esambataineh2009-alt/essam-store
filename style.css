@@ -2812,3 +2812,41 @@ body{padding-bottom:105px!important}
  .quantity-control button{width:34px;min-width:34px}
  .cartbox{border-radius:13px}
 }
+
+
+/* رفع وضوح النصوص على الخلفية الكحلية */
+.category-card h3{
+  color:#ffffff!important;
+  font-size:clamp(15px,2.6vw,21px)!important;
+  font-weight:900!important;
+  text-shadow:0 2px 5px #00142d,0 0 10px #00142d!important;
+  background:rgba(4,27,57,.82)!important;
+  border:1px solid #ffd04d!important;
+  border-radius:10px!important;
+  padding:8px 10px!important;
+  margin:10px 8px 12px!important;
+  opacity:1!important;
+}
+.category-card{color:#fff!important}
+.category-card.active h3{background:#ffd04d!important;color:#06294c!important;text-shadow:none!important}
+.product h3{
+  color:#ffffff!important;
+  font-weight:900!important;
+  font-size:17px!important;
+  text-shadow:0 1px 3px #00152b!important;
+  opacity:1!important;
+}
+.product .muted{
+  color:#dceaff!important;
+  font-size:14px!important;
+  font-weight:700!important;
+  opacity:1!important;
+}
+.quantity-label{color:#e8f2ff!important;font-weight:900!important}
+.catalog-title span{color:#ffdf75!important}
+#selectedCategoryTitle{color:#fff!important;text-shadow:0 2px 5px #00142d!important}
+@media(max-width:600px){
+ .category-card h3{font-size:14px!important;padding:7px 8px!important;margin:8px 5px 10px!important}
+ .product h3{font-size:14px!important}
+ .product .muted{font-size:12px!important}
+}
