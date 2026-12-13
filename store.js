@@ -707,200 +707,97 @@ async function downloadInvoice(orderId, customer, items) {
     if (!window.html2canvas) {
         await new Promise((resolve, reject) => {
             const script = document.createElement('script');
-
-            script.src =
-                'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-
+            script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
             script.onload = resolve;
             script.onerror = reject;
-
             document.head.appendChild(script);
         });
     }
 
-    const subtotal = items.reduce(
-        (s, x) => s + Number(x.p.price || 0) * x.qty,
-        0
-    );
-
-    const total = items.reduce(
-        (s, x) => s + finalPrice(x.p) * x.qty,
-        0
-    );
-
+    const subtotal = items.reduce((s, x) => s + Number(x.p.price || 0) * x.qty, 0);
+    const total = items.reduce((s, x) => s + finalPrice(x.p) * x.qty, 0);
     const discount = subtotal - total;
 
     const invoice = document.createElement('div');
-
     invoice.dir = 'rtl';
-
-    invoice.style.cssText = `
-        width:750px;
-        max-width:100%;
-        padding:30px;
-        background:white;
-        color:#10264a;
-        font-family:Arial,sans-serif;
-        box-sizing:border-box;
-    `;
+    invoice.style.cssText = 'width:794px;height:1122px;padding:22px;background:#f5f9ff;color:#061f42;font-family:Cairo,Arial,sans-serif;box-sizing:border-box;overflow:hidden;display:flex;flex-direction:column;';
 
     invoice.innerHTML = `
-        <div style="background:linear-gradient(135deg,#061b45,#0b3978);color:white;padding:25px 15px;border-radius:15px;text-align:center;border-bottom:6px solid #ffcc00">
-            <div style="font-size:55px">💡⚡</div>
-            <h1 style="margin:0;font-size:30px">توزيعات عصام البطاينه</h1>
-            <h3 style="color:#ffcc00">للأدوات الكهربائية والإنارة</h3>
-
-            <div style="background:#ffcc00;color:#082b5c;padding:10px;border-radius:30px;font-size:23px;font-weight:bold;display:inline-block">
-                📞 0781399164
-            </div>
-
-            <p>جودة مضمونة • أسعار منافسة</p>
+      <div style="height:125px;flex:none;background:#06294c;color:white;border-radius:18px 18px 0 0;border-bottom:7px solid #ffc928;padding:18px 25px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between">
+        <div style="display:flex;align-items:center;gap:14px"><span style="font-size:48px">🛒</span><div><h1 style="font-size:29px;margin:0;font-weight:900">توزيعات عصام البطاينه</h1><div style="font-size:17px;margin-top:5px">للأدوات الكهربائية والإنارة</div><div style="font-size:14px;color:#ffd12a;margin-top:4px">0781399164</div></div></div>
+        <div style="background:#ffcc28;color:#06294c;border-radius:50px;padding:12px 24px;font-size:28px;font-weight:900">🧾 فاتورة</div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 12px;font-size:16px">
+        <div style="background:#e5edf7;border:1px solid #9eb2c9;border-radius:28px;padding:9px 18px">📅 التاريخ: ${new Date().toLocaleDateString('ar-JO')}</div>
+        <div style="background:#06294c;color:white;border-radius:28px;padding:9px 20px;font-weight:800">رقم الطلب: ${esc(orderId)} 📄</div>
+      </div>
+      <div style="display:flex;gap:14px;margin-bottom:12px;flex:none">
+        <div style="width:50%;border:1px solid #aebfd1;border-radius:14px;overflow:hidden;background:#fff">
+          <div style="background:#e4edf6;padding:9px 14px;font-size:17px;font-weight:900">👤 بيانات الزبون</div>
+          <div style="padding:12px 15px;line-height:1.8;font-size:15px"><b>الاسم:</b> ${esc(customer.customer_name)}<br><b>الهاتف:</b> ${esc(customer.phone)}<br><b>العنوان:</b> ${esc(customer.address || '—')}</div>
         </div>
-
-        <h2 style="text-align:center;margin:25px">🧾 فاتورة طلب</h2>
-
-        <div style="background:#e7eef7;border:1px solid #9fb3ca;border-radius:12px;padding:16px 20px;margin:16px 0;text-align:center;color:#082b5c">
-            <h3 style="margin:0 0 8px;color:#082b5c">🏪 بيانات المحل</h3>
-            <div style="font-size:22px;font-weight:900">توزيعات عصام البطاينه</div>
-            <div style="font-size:15px;font-weight:700;margin-top:4px">للأدوات الكهربائية والإنارة</div>
-            <div style="margin-top:8px;color:#082b5c;font-weight:800">📞 0781399164</div>
+        <div style="width:50%;border:1px solid #aebfd1;border-radius:14px;overflow:hidden;background:#fff;text-align:center">
+          <div style="background:#e4edf6;padding:9px 14px;font-size:17px;font-weight:900">🏪 بيانات المحل</div>
+          <div style="padding:16px 12px;font-size:23px;font-weight:900">توزيعات عصام البطاينه</div>
+          <div style="width:115px;height:5px;background:#ffcc28;border-radius:5px;margin:0 auto 12px"></div>
         </div>
-
-        <div style="background:#eef3ff;padding:22px;border-radius:12px;line-height:2.2;border-right:6px solid #ffcc00;margin-top:20px">
-            <h3 style="color:#082b5c;margin-top:0">📋 بيانات الطلب</h3>
-            <b>رقم الطلب:</b> ${esc(orderId)}<br>
-            <b>تاريخ الطلب:</b> ${new Date().toLocaleDateString('ar-JO')}<br>
-            <b>اسم المحل:</b> ${esc(customer.shop_name)}<br>
-            <b>اسم المسؤول:</b> ${esc(customer.customer_name)}<br>
-            <b>رقم الهاتف:</b> ${esc(customer.phone)}<br>
-            <b>العنوان:</b> ${esc(customer.address || 'غير محدد')}
-        </div>
-
-        <h3 style="color:#082b5c;margin-top:25px">🛒 تفاصيل المنتجات</h3>
-
-        <table style="width:100%;border-collapse:collapse;margin-top:12px;text-align:center;font-size:14px">
-            <thead>
-                <tr style="background:#082b5c;color:white">
-                    <th style="padding:12px 5px">المنتج</th>
-                    <th style="padding:12px 5px">الكمية</th>
-                    <th style="padding:12px 5px">السعر الأصلي</th>
-                    <th style="padding:12px 5px">الخصم</th>
-                    <th style="padding:12px 5px">بعد الخصم</th>
-                    <th style="padding:12px 5px">الإجمالي</th>
-                </tr>
-            </thead>
-
-            <tbody>
-                ${items.map((x, i) => `
-                    <tr style="background:${i % 2 === 0 ? '#f1f5fb' : '#ffffff'};color:#10264a">
-                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;font-weight:bold">
-                            ${esc(x.p.name)}
-                        </td>
-                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef">
-                            ${x.qty}
-                        </td>
-                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef">
-                            ${money(x.p.price)}
-                        </td>
-                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;color:#dc2626">
-                            ${hasWholesalePrice(x.p)
-                                ? 'سعر جملة'
-                                : Number(x.p.discount_percent || 0) + '%'}
-                        </td>
-                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;color:#16833b;font-weight:bold">
-                            ${money(finalPrice(x.p))}
-                        </td>
-                        <td style="padding:13px 5px;border-bottom:1px solid #dce4ef;font-weight:bold">
-                            ${money(finalPrice(x.p) * x.qty)} د.أ
-                        </td>
-                    </tr>
-                `).join('')}
-            </tbody>
-        </table>
-
-        <div style="margin-top:25px;background:#eef3ff;padding:22px;border-radius:12px;line-height:2.2;border-right:6px solid #16833b">
-            ${items.some(x => !hasWholesalePrice(x.p))
-                ? `المجموع قبل الخصم: ${money(subtotal)} د.أ<br>قيمة الخصم: ${money(discount)} د.أ`
-                : ''}
-
-            <h2 style="color:#16833b;margin-bottom:0">
-                المجموع النهائي: ${money(total)} د.أ
-            </h2>
-        </div>
-
-        <h2 style="text-align:center;color:#082b5c;margin-top:30px">
-            شكراً لثقتكم بنا ❤️
-        </h2>
+      </div>
+      <div style="text-align:center;margin:4px 0 10px;font-size:18px;font-weight:900"><span style="background:#e5edf7;border-radius:30px;padding:8px 22px">حالة الطلب: <span style="color:#16833b">✓ مكتمل</span></span></div>
+      <table style="width:100%;border-collapse:collapse;text-align:center;font-size:15px;table-layout:fixed;flex:none">
+        <thead><tr style="background:#06294c;color:white">
+          <th style="padding:11px 5px;width:8%">#</th><th style="padding:11px 5px;width:37%">المنتج</th><th style="padding:11px 5px;width:13%">الكمية</th><th style="padding:11px 5px;width:14%">سعر الوحدة</th><th style="padding:11px 5px;width:14%">الخصم</th><th style="padding:11px 5px;width:14%">الإجمالي</th>
+        </tr></thead>
+        <tbody>
+          ${items.map((x,i)=>`<tr style="background:${i%2===0?'#e8f0f8':'#ffffff'};color:#071f42">
+            <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:800">${i+1}</td>
+            <td style="padding:11px 5px;border:1px solid #bdcbd9;font-weight:800;word-break:break-word">${esc(x.p.name)}</td>
+            <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:800">${x.qty}</td>
+            <td style="padding:11px 4px;border:1px solid #bdcbd9">${money(finalPrice(x.p))} د.أ</td>
+            <td style="padding:11px 4px;border:1px solid #bdcbd9;color:#16833b">${hasWholesalePrice(x.p)?'سعر جملة':Number(x.p.discount_percent||0)+'%'}</td>
+            <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:900">${money(finalPrice(x.p)*x.qty)} د.أ</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>
+      <div style="margin:18px 0 0 auto;width:75%;background:#06294c;border-radius:15px;padding:13px 16px;box-sizing:border-box;color:white;flex:none">
+        <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:4px 8px"><span>إجمالي الأصناف:</span><span>${money(subtotal)} د.أ</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:8px;margin:5px 0;background:#104675;border-radius:10px"><span>الخصم:</span><span>${money(discount)} د.أ</span></div>
+        <div style="display:flex;justify-content:space-between;font-size:23px;font-weight:900;padding:10px 12px;background:#ffcc28;color:#061f42;border-radius:10px"><span>المجموع النهائي:</span><span>${money(total)} د.أ</span></div>
+      </div>
+      <div style="margin-top:auto;background:#06294c;color:white;border-top:6px solid #ffcc28;border-radius:0 0 18px 18px;text-align:center;padding:18px;font-size:24px;font-weight:900;flex:none">🛍️ شكراً لثقتكم بنا</div>
     `;
 
     const preview = document.createElement('div');
-
     preview.id = 'invoicePreview';
-
-    preview.style.cssText =
-        'margin:25px auto;padding:15px;background:#f1f5f9;border-radius:12px;text-align:center;max-width:850px';
-
+    preview.style.cssText = 'margin:25px auto;padding:15px;background:#f1f5f9;border-radius:12px;text-align:center;max-width:850px';
     const heading = document.createElement('h2');
     heading.textContent = '🧾 فاتورتك';
-
     preview.appendChild(heading);
     preview.appendChild(invoice);
-
     const oldPreview = document.getElementById('invoicePreview');
     if (oldPreview) oldPreview.remove();
-
     const msg = document.getElementById('message');
-
     msg.insertAdjacentElement('afterend', preview);
 
     try {
-        const canvas = await html2canvas(invoice, {
-            scale: 2,
-            backgroundColor: '#ffffff',
-            useCORS: true
-        });
-
+        const canvas = await html2canvas(invoice,{scale:2,backgroundColor:'#ffffff',useCORS:true});
         const imageURL = canvas.toDataURL('image/png');
-
         const image = document.createElement('img');
-
         image.src = imageURL;
         image.alt = 'فاتورة الطلب';
-
-        image.style.cssText =
-            'width:100%;max-width:750px;height:auto;border-radius:8px;display:block;margin:auto';
-
+        image.style.cssText = 'width:100%;max-width:794px;height:auto;display:block;margin:auto';
         invoice.replaceWith(image);
-
         const saveButton = document.createElement('button');
-
         saveButton.type = 'button';
         saveButton.textContent = '📥 حفظ صورة الفاتورة';
-
-        saveButton.style.cssText =
-            'background:#16833b;color:white;padding:14px 25px;border:0;border-radius:10px;font-size:17px;font-weight:bold;margin:15px auto;display:block;cursor:pointer';
-
-        saveButton.onclick = () => {
-            const link = document.createElement('a');
-
-            link.href = imageURL;
-            link.download = `invoice-${orderId}.png`;
-
-            link.click();
-        };
-
+        saveButton.style.cssText = 'background:#16833b;color:white;padding:14px 25px;border:0;border-radius:10px;font-size:17px;font-weight:bold;margin:15px auto;display:block;cursor:pointer';
+        saveButton.onclick = () => { const link=document.createElement('a'); link.href=imageURL; link.download=`invoice-${orderId}.png`; link.click(); };
         preview.appendChild(saveButton);
-
-        preview.scrollIntoView({ behavior: 'smooth' });
-
-    } catch (error) {
+        preview.scrollIntoView({behavior:'smooth'});
+    } catch(error) {
         console.error(error);
-
-        preview.innerHTML +=
-            '<p style="color:red">تعذر إنشاء صورة الفاتورة. حاول تحديث الصفحة.</p>';
+        preview.innerHTML += '<p style="color:red">تعذر إنشاء صورة الفاتورة. حاول تحديث الصفحة.</p>';
     }
 }
-
 
 // البحث والتصنيف
 document.getElementById('search').addEventListener('input', renderProducts);
