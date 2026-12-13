@@ -1089,26 +1089,29 @@ function printInvoice(orderId) {
 
     printWindow.document.write(`
       <!DOCTYPE html><html lang="ar" dir="rtl"><head>
-      <meta charset="UTF-8"><title>فاتورة طلب ${orderId}</title>
+      <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+      <title>فاتورة طلب ${orderId}</title>
       <style>
         *{box-sizing:border-box}
-        @page{size:A4;margin:7mm}
-        body{margin:0;padding:0;font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#061b36;background:#fff;font-size:11px}
-        .invoice{width:100%;border:1px solid #b9c9dc;border-radius:12px;overflow:hidden;background:#f8fbff;padding:0 10px 10px}
-        .invoice:before{content:"🛒  محلات ابو معين | للمواد الكهربائية والإنارة                         فاتورة";display:block;background:linear-gradient(110deg,#031a35,#073968);color:#fff;border-bottom:4px solid #ffc400;padding:15px 12px;text-align:center;font-size:19px;font-weight:900;margin:0 -10px 10px}
-        .invoice h1{background:#e8eef6;border:1px solid #c6d4e5;border-radius:9px;color:#082b5c;text-align:center;font-size:17px;padding:8px;margin:0 0 8px}
-        .invoice h2{background:#082b5c;color:#fff;border-radius:8px;text-align:center;padding:7px;margin:0 0 8px;font-size:13px}
-        .order{margin:0!important;padding:8px!important;border:0!important;border-right:4px solid #ffc400!important;border-radius:8px!important;background:transparent!important;color:#061b36!important}
-        .admin-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #cbd8e7;padding:5px 0 8px;margin-bottom:8px}
-        .admin-head h3{font-size:13px!important;color:#082b5c!important;margin:0}
-        .status{display:inline-block;background:#e5f6e9!important;color:#08752b!important;border:1px solid #b8e4c4;border-radius:18px;padding:4px 8px;font-weight:900;font-size:10px}
-        .order p{font-size:10.5px!important;line-height:1.5!important;color:#17395e!important;margin:5px 0!important}
-        .order-items{margin:8px 0!important;display:grid;grid-template-columns:1fr;gap:5px}
-        .order-items>div{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:5px 8px!important;border:1px solid #c8d5e5!important;border-radius:7px!important;background:#fff!important;color:#061b36!important;break-inside:avoid;min-height:52px}
-        .order-items img{width:42px!important;height:42px!important;object-fit:contain;background:#fff;border-radius:5px;padding:2px;flex:0 0 42px}
-        .order-items b{font-size:11px!important;color:#082b5c!important}
-        .order-items div div{font-size:10px!important;line-height:1.45!important;color:#243f60!important}
-        .order>p:last-of-type{background:linear-gradient(90deg,#082b5c,#0a3970)!important;color:#fff!important;border:1px solid #ffc400!important;border-radius:8px!important;padding:9px!important;font-size:15px!important;font-weight:900!important;text-align:left!important;margin-top:8px!important}
+        @page{size:A4;margin:8mm}
+        body{margin:0;font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#061b36;background:#f4f8fd;font-size:12px}
+        .invoice{width:100%;border:1px solid #b7c9df;border-radius:16px;overflow:hidden;background:#fff;padding:0 14px 16px}
+        .invoice:before{content:"🛒  محلات ابو معين  |  للمواد الكهربائية والإنارة     •     فاتورة";display:block;background:linear-gradient(110deg,#031a35,#073968);color:#fff;border-bottom:5px solid #ffc400;padding:22px 14px;text-align:center;font-size:22px;font-weight:900;margin:0 -14px 14px}
+        .invoice h1{background:#e8eef6;border:1px solid #c6d4e5;border-radius:30px;color:#082b5c;text-align:center;font-size:18px;padding:10px;margin:0 0 12px}
+        .invoice h2{background:#082b5c;color:#fff;border-radius:30px;text-align:center;padding:10px;margin:0 0 14px;font-size:15px}
+        .order{margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#061b36!important}
+        .admin-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border:1px solid #c5d3e4;border-radius:12px;background:#edf3fa;padding:12px;margin-bottom:12px}
+        .admin-head h3{font-size:14px!important;color:#082b5c!important;margin:0}
+        .status{display:inline-block;background:#08752b!important;color:#fff!important;border:1px solid #08752b;border-radius:22px;padding:6px 14px;font-weight:900;font-size:12px}
+        .order p{font-size:12px!important;line-height:1.7!important;color:#17395e!important;margin:8px 0!important}
+        .order-items{margin:12px 0!important;display:grid;grid-template-columns:1fr;gap:0;border:1px solid #b7c9df;border-radius:12px;overflow:hidden}
+        .order-items>div{display:flex!important;align-items:center;gap:12px;margin:0!important;padding:9px 12px!important;border:0!important;border-bottom:1px solid #c5d3e4!important;border-radius:0!important;background:#fff!important;color:#061b36!important;break-inside:avoid;min-height:65px}
+        .order-items>div:nth-child(odd){background:#f1f6fc!important}
+        .order-items>div:last-child{border-bottom:0!important}
+        .order-items img{width:54px!important;height:54px!important;object-fit:contain;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:3px;flex:0 0 54px}
+        .order-items b{font-size:13px!important;color:#082b5c!important}
+        .order-items div div{font-size:12px!important;line-height:1.6!important;color:#243f60!important}
+        .order>p:last-of-type{background:linear-gradient(110deg,#ffc400,#ffda58)!important;color:#061b36!important;border:0!important;border-radius:12px!important;padding:14px!important;font-size:20px!important;font-weight:900!important;text-align:center!important;margin-top:14px!important}
         button,select,label{display:none!important}
         @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.invoice{break-inside:avoid}}
       </style></head><body>
