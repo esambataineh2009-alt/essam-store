@@ -2889,3 +2889,5 @@ body{padding-bottom:105px!important}
 @media(max-width:600px){
  .floating-whatsapp{left:12px;bottom:82px;padding:10px 14px;font-size:13px}
 }
+
+.floating-whatsapp .whatsapp-icon{width:22px;height:22px;flex:0 0 22px;display:block}
