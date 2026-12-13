@@ -124,6 +124,60 @@ hr{border-color:#2a8fc455!important}
 @media(max-width:850px){.admin-layout{grid-template-columns:1fr!important}.admin-sidebar{position:static;min-height:0;display:flex;flex-wrap:wrap;gap:5px}.sidebar-title{width:100%}.sidebar-link{flex:1 1 130px;text-align:center}}
 @media(max-width:550px){.admin-top{padding:13px 4%!important}.admin-brand{font-size:17px!important}.admin-layout{padding:0 10px!important}.admin-stats{grid-template-columns:repeat(2,minmax(0,1fr))!important}.stat-card{padding:12px!important}.panel{padding:14px!important}.welcome-box{padding:15px!important}.admin-sidebar{padding:10px!important}.sidebar-link{font-size:12px!important}}
 
+
+/* إصلاح وضوح النصوص داخل إدارة المنتجات والأصناف */
+#adminProducts .cartline{
+  background:linear-gradient(145deg,#073968,#031a35)!important;
+  color:#f7fbff!important;border:1px solid #35baff!important;
+  border-radius:16px!important;box-shadow:0 5px 16px #0004!important;
+}
+#adminProducts .cartline h3,
+#adminProducts .cartline label,
+#adminProducts .cartline p,
+#adminProducts .cartline b,
+#adminProducts .cartline span{
+  color:#fff!important;opacity:1!important;text-shadow:none!important;
+}
+#adminProducts .cartline label{
+  display:block!important;margin:12px 0 6px!important;
+  color:#ffda29!important;font-weight:900!important;font-size:14px!important;
+}
+#adminProducts .cartline input,
+#categoryForm input,
+#categoryForm select,
+#productForm input,
+#productForm select,
+#productForm textarea{
+  background:#f8fbff!important;color:#09294c!important;
+  border:1.5px solid #39baff!important;border-radius:11px!important;
+  opacity:1!important;font-weight:700!important;
+}
+#adminProducts .cartline input::placeholder,
+#categoryForm input::placeholder,
+#productForm input::placeholder,
+#productForm textarea::placeholder{color:#526982!important;opacity:1!important}
+#adminProducts .cartline button{
+  color:#071d38!important;background:linear-gradient(135deg,#ffe34b,#ffb900)!important;
+  border:1px solid #fff09a!important;opacity:1!important;
+}
+#categoryForm label,#productForm label{
+  color:#ffda29!important;font-weight:900!important;
+}
+#categoryForm #categoryMsg,#productForm #productMsg,
+#categoryForm p,#productForm p{color:#ffda29!important;font-weight:900!important}
+#adminCategories>*{
+  color:#fff!important;opacity:1!important;
+}
+#adminCategories input,#adminCategories select,#adminCategories textarea{
+  background:#f8fbff!important;color:#09294c!important;
+  border:1.5px solid #39baff!important;
+}
+@media(max-width:550px){
+ #adminProducts .cartline{padding:13px!important}
+ #adminProducts .cartline label{font-size:13px!important}
+ #adminProducts .cartline input{min-height:48px!important;font-size:16px!important}
+}
+
 </style>
 </head>
 
