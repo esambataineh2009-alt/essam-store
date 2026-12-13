@@ -1263,7 +1263,7 @@ async function loadCustomerOrders() {
 
     const { data: orders, error } = await sb
         .from('orders')
-        .select('id, shop_name, total, status, created_at, order_items(product_id, product_name, quantity, price, subtotal)')
+        .select('id, shop_name, total, status, created_at')
         .eq('user_id', user.id)
         .order('created_at', { ascending: false });
 
@@ -1278,6 +1278,30 @@ async function loadCustomerOrders() {
             '<p class="muted">لا توجد طلبات سابقة حتى الآن.</p>';
         return;
     }
+
+    // جلب تفاصيل الأصناف باستعلام مستقل لضمان ظهورها في سجل الطلبات
+    const orderIds = orders.map(order => order.id);
+    const { data: orderItems, error: itemsError } = await sb
+        .from('order_items')
+        .select('order_id, product_id, product_name, quantity, price, subtotal')
+        .in('order_id', orderIds);
+
+    if (itemsError) {
+        container.innerHTML =
+            '<p>تعذر تحميل أصناف الطلبات: ' + esc(itemsError.message) + '</p>';
+        return;
+    }
+
+    const itemsByOrder = {};
+    (orderItems || []).forEach(item => {
+        const key = String(item.order_id);
+        if (!itemsByOrder[key]) itemsByOrder[key] = [];
+        itemsByOrder[key].push(item);
+    });
+
+    orders.forEach(order => {
+        order.order_items = itemsByOrder[String(order.id)] || [];
+    });
 
     const statusNames = {
         new: 'طلب جديد',
