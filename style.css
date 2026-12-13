@@ -2850,3 +2850,14 @@ body{padding-bottom:105px!important}
  .product h3{font-size:14px!important}
  .product .muted{font-size:12px!important}
 }
+
+
+/* وضوح اسم المنتج فقط دون تغيير التصميم */
+.product h3{
+  color:#ffffff!important;
+  font-size:16px!important;
+  font-weight:950!important;
+  text-shadow:0 2px 4px rgba(0,0,0,.95),0 0 2px #000!important;
+  opacity:1!important;
+  letter-spacing:.15px;
+}
