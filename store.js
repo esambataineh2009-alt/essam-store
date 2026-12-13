@@ -759,6 +759,13 @@ async function downloadInvoice(orderId, customer, items) {
 
         <h2 style="text-align:center;margin:25px">🧾 فاتورة طلب</h2>
 
+        <div style="background:#e7eef7;border:1px solid #9fb3ca;border-radius:12px;padding:16px 20px;margin:16px 0;text-align:center;color:#082b5c">
+            <h3 style="margin:0 0 8px;color:#082b5c">🏪 بيانات المحل</h3>
+            <div style="font-size:22px;font-weight:900">توزيعات عصام البطاينه</div>
+            <div style="font-size:15px;font-weight:700;margin-top:4px">للأدوات الكهربائية والإنارة</div>
+            <div style="margin-top:8px;color:#082b5c;font-weight:800">📞 0781399164</div>
+        </div>
+
         <div style="background:#eef3ff;padding:22px;border-radius:12px;line-height:2.2;border-right:6px solid #ffcc00;margin-top:20px">
             <h3 style="color:#082b5c;margin-top:0">📋 بيانات الطلب</h3>
             <b>رقم الطلب:</b> ${esc(orderId)}<br>
