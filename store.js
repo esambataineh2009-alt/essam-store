@@ -127,7 +127,6 @@ if (user) {
 
 
     renderProducts();
-    renderDailyOffers();
     renderCart();
 }
 
@@ -438,76 +437,6 @@ const oldPrice = hasWholesalePrice(p)
             `;
         }).join('')
         : '<p>لا توجد منتجات مطابقة.</p>';
-}
-
-
-// العروض اليومية
-function renderDailyOffers() {
-    const section = document.getElementById('dailyOffersSection');
-    const host = document.getElementById('dailyOffers');
-
-    if (!section || !host) return;
-
-    const offers = allProducts.filter(p =>
-        Number(p.discount_percent || 0) > 0
-    );
-
-    if (!offers.length) {
-        section.hidden = true;
-        return;
-    }
-
-    section.hidden = false;
-
-    host.innerHTML = offers.map(p => {
-        const discount = Number(p.discount_percent || 0);
-        const final = finalPrice(p);
-
-        return `
-            <article class="product">
-                ${p.image_url
-                    ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`
-                    : ''}
-
-                ${hasWholesalePrice(p) ? `
-                    <span style="display:inline-block;background:#16833b;color:white;padding:5px 10px;border-radius:8px;font-weight:bold">
-                        🏪 سعر الجملة
-                    </span>
-                ` : `
-                    <span style="display:inline-block;background:#dc2626;color:white;padding:5px 10px;border-radius:8px;font-weight:bold">
-                        🔥 خصم ${discount}%
-                    </span>
-                `}
-
-                <h3>${esc(p.name)}</h3>
-                <p class="muted">${esc(p.description || p.category || '')}</p>
-
-                <div class="price">
-                    ${!hasWholesalePrice(p) ? `
-                        <span style="text-decoration:line-through;color:#888">
-                            ${money(p.price)} د.أ
-                        </span>
-                    ` : ''}
-
-                    <div style="color:#16a34a;font-size:22px;font-weight:bold">
-                        ${money(final)} د.أ
-                    </div>
-                </div>
-
-                <label class="quantity-label" for="offer-qty-${p.id}">
-                    الكمية المطلوبة
-                </label>
-
-                <div class="quantity-control">
-                    <button type="button" onclick="changeOfferQty(${p.id}, 1)">+</button>
-                    <input class="quantity-input" id="offer-qty-${p.id}" type="number" min="1" step="1" value="1">
-                    <button type="button" onclick="changeOfferQty(${p.id}, -1)">−</button>
-                </div>
-
-                <button onclick="addOfferToCart(${p.id})">أضف للسلة 🛒</button>
-            </article>
-        `;
-    }).join('');
 }
 
 
