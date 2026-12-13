@@ -312,6 +312,10 @@ hr{border-color:#2a8fc455!important}
           <button id="refresh" class="secondary">🔄 تحديث الطلبات</button>
         </div>
 
+        <label for="orderStatusFilter" style="display:block;margin:14px 0 6px;font-weight:900;color:#ffd21b">تصفية حسب حالة الطلب</label>
+        <select id="orderStatusFilter" onchange="loadOrders()" style="max-width:100%;width:100%;padding:11px;border-radius:10px;margin-bottom:12px">
+          <option value="all">كل الطلبات</option><option value="new">جديد</option><option value="processing">قيد التجهيز</option><option value="completed">مكتمل</option><option value="cancelled">ملغي</option>
+        </select>
         <div id="orders">جارٍ تحميل الطلبات…</div>
       </section>
 
