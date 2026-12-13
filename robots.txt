@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://falling-wood-c3f9.esambataineh2009.workers.dev/sitemap.xml
