@@ -105,8 +105,11 @@ async function loadOrders() {
         return;
     }
 
-    host.innerHTML = (data || []).length
-        ? data.map(o => {
+    const selectedStatus = document.getElementById('orderStatusFilter')?.value || 'all';
+    const filteredOrders = (data || []).filter(o => selectedStatus === 'all' || o.status === selectedStatus);
+
+    host.innerHTML = filteredOrders.length
+        ? filteredOrders.map(o => {
             const labels = {
                 new: 'جديد',
                 processing: 'قيد التجهيز',
@@ -192,7 +195,7 @@ async function loadOrders() {
                 </article>
             `;
         }).join('')
-        : 'لا توجد طلبات حتى الآن.';
+        : (selectedStatus === 'all' ? 'لا توجد طلبات حتى الآن.' : 'لا توجد طلبات بهذه الحالة.');
 }
 
 async function updateStatus(id, status) {
