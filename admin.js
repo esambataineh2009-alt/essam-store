@@ -167,7 +167,8 @@ async function loadOrders() {
 
 
 
-<div style="display:flex;gap:10px;margin:15px 0;">
+<div style="display:flex;gap:10px;margin:15px 0;flex-wrap:wrap;">
+    <a href="https://wa.me/${String(o.phone || '').replace(/\\D/g,'').replace(/^0/,'962')}?text=${encodeURIComponent('مرحباً ' + (o.customer_name || '') + '، بخصوص طلبك رقم #' + o.id + ' من توزيعات عصام البطاينه. حالة الطلب: ' + (labels[o.status] || o.status))}" target="_blank" rel="noopener" style="display:inline-block;background:#16a34a;color:white;padding:10px 15px;border:0;border-radius:8px;text-decoration:none;font-weight:bold;">💬 تواصل واتساب</a>
     <button onclick="printInvoice(${o.id})"
         style="background:#0d3b78;color:white;padding:10px 15px;border:0;border-radius:8px;cursor:pointer;">
         🖨️ طباعة الفاتورة
