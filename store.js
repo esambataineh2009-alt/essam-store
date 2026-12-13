@@ -792,6 +792,25 @@ async function downloadInvoice(orderId, customer, items) {
         saveButton.style.cssText = 'background:#16833b;color:white;padding:14px 25px;border:0;border-radius:10px;font-size:17px;font-weight:bold;margin:15px auto;display:block;cursor:pointer';
         saveButton.onclick = () => { const link=document.createElement('a'); link.href=imageURL; link.download=`invoice-${orderId}.png`; link.click(); };
         preview.appendChild(saveButton);
+
+        const pdfButton = document.createElement('button');
+        pdfButton.type = 'button';
+        pdfButton.textContent = '📄 حفظ الفاتورة PDF';
+        pdfButton.style.cssText = 'background:#06294c;color:#ffcc28;padding:14px 25px;border:0;border-radius:10px;font-size:17px;font-weight:bold;margin:8px auto 15px;display:block;cursor:pointer';
+        pdfButton.onclick = async () => {
+            if (window.html2pdf) {
+                await window.html2pdf().set({
+                    margin: 0,
+                    filename: `invoice-${orderId}.pdf`,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff' },
+                    jsPDF: { unit: 'px', format: [794, 1122], orientation: 'portrait' }
+                }).from(image).save();
+            } else {
+                alert('ميزة PDF غير متاحة حالياً. احفظ صورة الفاتورة بدلاً منها.');
+            }
+        };
+        preview.appendChild(pdfButton);
         preview.scrollIntoView({behavior:'smooth'});
     } catch(error) {
         console.error(error);
