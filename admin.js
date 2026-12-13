@@ -30,7 +30,7 @@ async function checkSession() {
         return;
     }
 
-    alert(session?.user?.email || 'لا يوجد إيميل داخل الجلسة');
+    // تم إلغاء نافذة عرض البريد عند فتح/تحديث لوحة الإدارة
 
     if (session) {
         loginPanel.hidden = true;
