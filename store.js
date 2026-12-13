@@ -198,7 +198,7 @@ function renderCategories() {
                 <div class="category-card ${selected === c.name ? 'active' : ''}"
                      onclick="selectCategory('${esc(c.name).replace(/'/g, '&#39;')}')">
                     ${c.image_url
-                        ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}">`
+                        ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" loading="lazy" decoding="async">`
                         : '<div style="font-size:45px;padding:25px">📦</div>'}
                     <h3>${esc(c.name)}</h3>
                 </div>
@@ -237,7 +237,7 @@ function selectOffers() {
             return `
                 <article class="product">
                     ${p.image_url
-                        ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
+                        ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`
                         : ''}
 
 
@@ -383,7 +383,7 @@ const oldPrice = hasWholesalePrice(p)
             return `
                 <article class="product">
                     ${p.image_url
-                        ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
+                        ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`
                         : ''}
 
                     <h3>${esc(p.name)}</h3>
@@ -466,7 +466,7 @@ function renderDailyOffers() {
         return `
             <article class="product">
                 ${p.image_url
-                    ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}">`
+                    ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" decoding="async">`
                     : ''}
 
                 ${hasWholesalePrice(p) ? `
@@ -798,6 +798,16 @@ async function downloadInvoice(orderId, customer, items) {
         pdfButton.textContent = '📄 حفظ الفاتورة PDF';
         pdfButton.style.cssText = 'background:#06294c;color:#ffcc28;padding:14px 25px;border:0;border-radius:10px;font-size:17px;font-weight:bold;margin:8px auto 15px;display:block;cursor:pointer';
         pdfButton.onclick = async () => {
+            if (!window.html2pdf) {
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+                script.async = true;
+                document.body.appendChild(script);
+                await new Promise((resolve, reject) => {
+                    script.onload = resolve;
+                    script.onerror = reject;
+                });
+            }
             if (window.html2pdf) {
                 await window.html2pdf().set({
                     margin: 0,
