@@ -1077,77 +1077,43 @@ async function deleteOrder(orderId) {
 
 
 function printInvoice(orderId) {
-    const order = document.querySelector(
-        `.order h3`
-    );
-
     const orders = document.querySelectorAll('.order');
-
     let selectedOrder = null;
-
     orders.forEach(el => {
-        if (el.querySelector('h3').textContent.includes(`طلب #${orderId}`)) {
-            selectedOrder = el;
-        }
+        const heading = el.querySelector('h3');
+        if (heading && heading.textContent.includes(`طلب #${orderId}`)) selectedOrder = el;
     });
-
-    if (!selectedOrder) {
-        alert('لم يتم العثور على الفاتورة');
-        return;
-    }
-
+    if (!selectedOrder) { alert('لم يتم العثور على الفاتورة'); return; }
     const printWindow = window.open('', '_blank');
-
-    if (!printWindow) {
-        alert('اسمح بفتح النوافذ المنبثقة للطباعة');
-        return;
-    }
+    if (!printWindow) { alert('اسمح بفتح النوافذ المنبثقة للطباعة'); return; }
 
     printWindow.document.write(`
-        <!DOCTYPE html>
-        <html lang="ar" dir="rtl">
-        <head>
-            <meta charset="UTF-8">
-            <title>فاتورة طلب ${orderId}</title>
-            <style>
-                *{box-sizing:border-box}
-                body{font-family:Arial,Tahoma,sans-serif;padding:18px;color:#061d3b;background:#fff;direction:rtl}
-                h1,h2{text-align:center;margin:0}
-                .invoice{border:2px solid #082b5c;border-radius:16px;padding:22px;background:#fff;overflow:hidden}
-                .invoice:before{content:"محلات أبو معين | للأدوات الكهربائية والإنارة";display:block;text-align:center;background:linear-gradient(110deg,#031a35,#0a3970);color:#fff;padding:18px 12px;border-radius:12px;border-bottom:5px solid #ffc400;font-size:23px;font-weight:900;margin-bottom:18px}
-                .invoice h1{display:inline-block;width:100%;background:#f0f5fb;color:#082b5c;border:1px solid #c7d6e8;border-radius:12px;padding:12px;margin:0 0 12px;font-size:25px}
-                .invoice h2{background:#082b5c;color:#fff;border-radius:10px;padding:10px;margin-bottom:16px;font-size:18px}
-                .order{border:1px solid #c8d5e5!important;border-right:5px solid #ffc400!important;border-radius:13px!important;padding:16px!important;margin:0!important;background:#fff!important;color:#061d3b!important}
-                .admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;border-bottom:1px solid #dce5ef;padding-bottom:12px;margin-bottom:12px}
-                .admin-head h3{font-size:18px;color:#082b5c!important}
-                .status{display:inline-block;background:#e5f6e9!important;color:#08752b!important;border:1px solid #b8e4c4;border-radius:22px;padding:6px 12px;font-weight:800}
-                .order p{font-size:13px;line-height:1.8;color:#17395e!important;margin:8px 0}
-                .order-items{margin-top:14px}
-                .order-items>div{display:flex!important;align-items:center;gap:12px;margin:9px 0!important;padding:10px!important;border:1px solid #d6e0eb!important;border-radius:10px!important;background:#f7faff!important;color:#061d3b!important;break-inside:avoid}
-                .order-items img{width:68px!important;height:68px!important;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
-                .order-items b{font-size:15px;color:#082b5c}
-                .order-items div div{font-size:13px;line-height:1.8;color:#243f60}
-                .order>p:last-of-type{background:#082b5c!important;color:#fff!important;border-radius:10px;padding:12px;font-size:19px;font-weight:900;text-align:left}
-                button,select,label{display:none!important}
-                @page{size:A4;margin:12mm}
-                @media print{body{padding:0;background:#fff}.invoice{border-radius:12px}}
-            </style>
-        </head>
-        <body>
-            <div class="invoice">
-                <h1>فاتورة متجر</h1>
-                <h2>طلب رقم ${orderId}</h2>
-                ${selectedOrder.innerHTML}
-            </div>
-
-            <script>
-                window.onload = function() {
-                    window.print();
-                };
-            <\/script>
-        </body>
-        </html>
-    `);
-
+      <!DOCTYPE html><html lang="ar" dir="rtl"><head>
+      <meta charset="UTF-8"><title>فاتورة طلب ${orderId}</title>
+      <style>
+        *{box-sizing:border-box}
+        @page{size:A4;margin:7mm}
+        body{margin:0;padding:0;font-family:Tahoma,Arial,sans-serif;direction:rtl;color:#061b36;background:#fff;font-size:11px}
+        .invoice{width:100%;border:1px solid #b9c9dc;border-radius:12px;overflow:hidden;background:#f8fbff;padding:0 10px 10px}
+        .invoice:before{content:"🛒  محلات ابو معين | للمواد الكهربائية والإنارة                         فاتورة";display:block;background:linear-gradient(110deg,#031a35,#073968);color:#fff;border-bottom:4px solid #ffc400;padding:15px 12px;text-align:center;font-size:19px;font-weight:900;margin:0 -10px 10px}
+        .invoice h1{background:#e8eef6;border:1px solid #c6d4e5;border-radius:9px;color:#082b5c;text-align:center;font-size:17px;padding:8px;margin:0 0 8px}
+        .invoice h2{background:#082b5c;color:#fff;border-radius:8px;text-align:center;padding:7px;margin:0 0 8px;font-size:13px}
+        .order{margin:0!important;padding:8px!important;border:0!important;border-right:4px solid #ffc400!important;border-radius:8px!important;background:transparent!important;color:#061b36!important}
+        .admin-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;border-bottom:1px solid #cbd8e7;padding:5px 0 8px;margin-bottom:8px}
+        .admin-head h3{font-size:13px!important;color:#082b5c!important;margin:0}
+        .status{display:inline-block;background:#e5f6e9!important;color:#08752b!important;border:1px solid #b8e4c4;border-radius:18px;padding:4px 8px;font-weight:900;font-size:10px}
+        .order p{font-size:10.5px!important;line-height:1.5!important;color:#17395e!important;margin:5px 0!important}
+        .order-items{margin:8px 0!important;display:grid;grid-template-columns:1fr;gap:5px}
+        .order-items>div{display:flex!important;align-items:center;gap:8px;margin:0!important;padding:5px 8px!important;border:1px solid #c8d5e5!important;border-radius:7px!important;background:#fff!important;color:#061b36!important;break-inside:avoid;min-height:52px}
+        .order-items img{width:42px!important;height:42px!important;object-fit:contain;background:#fff;border-radius:5px;padding:2px;flex:0 0 42px}
+        .order-items b{font-size:11px!important;color:#082b5c!important}
+        .order-items div div{font-size:10px!important;line-height:1.45!important;color:#243f60!important}
+        .order>p:last-of-type{background:linear-gradient(90deg,#082b5c,#0a3970)!important;color:#fff!important;border:1px solid #ffc400!important;border-radius:8px!important;padding:9px!important;font-size:15px!important;font-weight:900!important;text-align:left!important;margin-top:8px!important}
+        button,select,label{display:none!important}
+        @media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact}.invoice{break-inside:avoid}}
+      </style></head><body>
+      <div class="invoice"><h1>فاتورة متجر</h1><h2>رقم الطلب: ${orderId}</h2>${selectedOrder.innerHTML}</div>
+      <script>window.onload=function(){window.print();};<\/script>
+      </body></html>`);
     printWindow.document.close();
 }
