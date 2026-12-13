@@ -1332,7 +1332,7 @@ async function loadCustomerOrders() {
                     </div>
 
                     <div class="customer-order-date">
-                        🏪 ${esc(order.shop_name || '')}
+                        🏪 اسم محل الزبون: ${esc(order.shop_name || '—')}
                     </div>
                 </div>
 
@@ -1723,7 +1723,7 @@ async function printCustomerInvoice(orderId) {
     </style></head><body><main class="sheet">
     <header><div><h1>توزيعات عصام البطاينه</h1><small>للأدوات الكهربائية والإنارة | 0781399164</small></div><b>🧾 فاتورة</b></header>
     <div class="meta"><span>التاريخ: ${new Date(order.created_at).toLocaleString('ar-JO')}</span><span>رقم الطلب: #${order.id}</span></div>
-    <div class="details"><section><b>بيانات الزبون</b><p>الاسم: ${safe(order.customer_name)}<br>الهاتف: ${safe(order.phone)}<br>العنوان: ${safe(order.address)}</p></section><section><b>بيانات المحل</b><p>${safe(order.shop_name || 'توزيعات عصام البطاينه')}</p></section></div>
+    <div class="details"><section><b>بيانات الزبون</b><p>الاسم: ${safe(order.customer_name)}<br>الهاتف: ${safe(order.phone)}<br>العنوان: ${safe(order.address)}</p></section><section><b>بيانات المتجر</b><p>توزيعات عصام البطاينه<br>للأدوات الكهربائية والإنارة<br>الهاتف: 0781399164</p></section></div>
     <p><b>حالة الطلب:</b> ${safe(statusNames[order.status] || order.status)}</p>
     <table><thead><tr><th>#</th><th>المنتج</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="total">المجموع النهائي: ${money(order.total)} د.أ</div><footer>شكراً لثقتكم بنا ❤️</footer></main><script>window.onload=()=>window.print();<\\/script></body></html>`);
