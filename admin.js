@@ -824,77 +824,99 @@ async function deleteCategory(id) {
  // ==============================
 async function generateCatalog(type) {
     const msg = document.getElementById('catalogMsg');
+    const buttons = document.querySelectorAll('#catalogPanel button[onclick*="generateCatalog"]');
     if (!msg) return;
-    msg.textContent = 'جارٍ تجهيز الكتالوج...';
+    buttons.forEach(b => b.disabled = true);
+    msg.textContent = 'جارٍ تجهيز ملف PDF للتحميل...';
 
-    const { data: products, error } = await sb.from('products')
-        .select('id,name,price,image_url,category,description,is_active')
-        .eq('is_active', true)
-        .order('category', { ascending: true });
+    try {
+        const { data: products, error } = await sb.from('products')
+            .select('id,name,price,image_url,category,discount_percent,is_active')
+            .eq('is_active', true)
+            .order('category', { ascending: true });
+        if (error) throw new Error('تعذر تحميل المنتجات: ' + error.message);
 
-    if (error) {
-        msg.textContent = 'تعذر تحميل المنتجات: ' + error.message;
-        return;
-    }
-
-    let wholesaleMap = new Map();
-    if (type === 'wholesale') {
-        const { data, error: priceError } = await sb.from('product_wholesale_prices')
-            .select('product_id,wholesale_price');
-        if (priceError) {
-            msg.textContent = 'تعذر تحميل أسعار الجملة: ' + priceError.message;
-            return;
+        let wholesaleMap = new Map();
+        if (type === 'wholesale') {
+            const { data, error: priceError } = await sb.from('product_wholesale_prices')
+                .select('product_id,wholesale_price');
+            if (priceError) throw new Error('تعذر تحميل أسعار الجملة: ' + priceError.message);
+            wholesaleMap = new Map((data || []).map(x => [Number(x.product_id), Number(x.wholesale_price)]));
         }
-        wholesaleMap = new Map((data || []).map(x => [Number(x.product_id), Number(x.wholesale_price)]));
-    }
 
-    const list = (products || []).filter(p =>
-        type === 'retail' || wholesaleMap.has(Number(p.id))
-    );
-    if (!list.length) {
-        msg.textContent = type === 'retail' ? 'لا توجد منتجات نشطة.' : 'لا توجد منتجات لها سعر جملة محدد.';
-        return;
-    }
+        const list = (products || []).filter(p => type === 'retail' || wholesaleMap.has(Number(p.id)));
+        if (!list.length) throw new Error(type === 'retail' ? 'لا توجد منتجات نشطة.' : 'لا توجد منتجات لها سعر جملة محدد.');
 
-    const title = type === 'retail' ? 'كتالوج أسعار المفرق' : 'كتالوج أسعار الجملة';
-    const cards = list.map(p => {
-        const price = type === 'retail'
-            ? Number(p.price || 0) * (1 - Number(p.discount_percent || 0) / 100)
-            : wholesaleMap.get(Number(p.id));
-        return `<article class="product">
-          ${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : '<div class="noimg">💡</div>'}
-          <h3>${esc(p.name)}</h3>
-          ${p.category ? `<div class="category">${esc(p.category)}</div>` : ''}
-          <strong>${money(price)} د.أ</strong>
-        </article>`;
-    }).join('');
+        const title = type === 'retail' ? 'كتالوج أسعار المفرق' : 'كتالوج أسعار الجملة';
+        const cards = list.map(p => {
+            const price = type === 'retail'
+                ? Number(p.price || 0) * (1 - Number(p.discount_percent || 0) / 100)
+                : wholesaleMap.get(Number(p.id));
+            return `<article class="product">
+              ${p.image_url ? `<img crossorigin="anonymous" src="${esc(p.image_url)}" alt="">` : '<div class="noimg">💡</div>'}
+              <h3>${esc(p.name)}</h3>
+              ${p.category ? `<div class="category">${esc(p.category)}</div>` : ''}
+              <strong>${money(price)} د.أ</strong>
+            </article>`;
+        }).join('');
 
-    const w = window.open('', '_blank');
-    if (!w) {
-        msg.textContent = 'اسمح بالنوافذ المنبثقة حتى تفتح صفحة الكتالوج.';
-        return;
+        if (!window.html2pdf) {
+            msg.textContent = 'تحميل أداة إنشاء PDF...';
+            await new Promise((resolve, reject) => {
+                const script = document.createElement('script');
+                script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js';
+                script.onload = resolve;
+                script.onerror = () => reject(new Error('تعذر تحميل أداة PDF. تحقق من الإنترنت وحاول مرة أخرى.'));
+                document.head.appendChild(script);
+            });
+        }
+
+        const holder = document.createElement('div');
+        holder.style.cssText = 'position:fixed;left:-12000px;top:0;width:794px;background:white;z-index:-1;';
+        holder.innerHTML = `<div dir="rtl" style="font-family:Tahoma,Arial;color:#082b5c;background:#fff">
+          <header style="background:#082b5c;color:white;padding:22px;text-align:center;border-bottom:6px solid #ffbf18">
+            <h1 style="margin:0 0 8px;font-size:25px">💡 توزيعات عصام البطاينه</h1>
+            <p style="margin:0">للأدوات الكهربائية والإنارة — ${title}</p>
+          </header>
+          <main class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px">${cards}</main>
+          <footer style="text-align:center;padding:18px;font-weight:bold">© توزيعات عصام البطاينه للأدوات الكهربائية والإنارة</footer>
+        </div>`;
+        const style = document.createElement('style');
+        style.textContent = '.product{border:1px solid #d7e2ef;border-radius:12px;padding:12px;text-align:center;break-inside:avoid;min-height:210px}.product img{width:100%;height:120px;object-fit:contain}.noimg{height:120px;font-size:50px;display:grid;place-items:center}h3{font-size:16px;margin:8px 0}.category{color:#687b91;font-size:12px;margin-bottom:6px}strong{display:inline-block;background:#fff3c4;color:#082b5c;padding:7px 12px;border-radius:8px;font-size:17px}';
+        holder.appendChild(style);
+        document.body.appendChild(holder);
+
+        await Promise.all([...holder.querySelectorAll('img')].map(img => {
+            if (img.complete) return Promise.resolve();
+            return new Promise(resolve => { img.onload = resolve; img.onerror = resolve; });
+        }));
+
+        msg.textContent = 'جارٍ إنشاء ملف PDF...';
+        const blob = await window.html2pdf().set({
+            margin: 8,
+            filename: type === 'retail' ? 'catalog-retail.pdf' : 'catalog-wholesale.pdf',
+            image: { type: 'jpeg', quality: 0.92 },
+            html2canvas: { scale: 1.5, useCORS: true, backgroundColor: '#ffffff' },
+            jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+            pagebreak: { mode: ['css', 'legacy'] }
+        }).from(holder).outputPdf('blob');
+
+        holder.remove();
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = type === 'retail' ? 'catalog-retail.pdf' : 'catalog-wholesale.pdf';
+        link.style.display = 'none';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 60000);
+        msg.textContent = 'تم إنشاء ملف PDF وبدء تنزيله. افحص مجلد التنزيلات في هاتفك.';
+    } catch (error) {
+        msg.textContent = error?.message || 'حدث خطأ أثناء إنشاء الكتالوج.';
+    } finally {
+        buttons.forEach(b => b.disabled = false);
     }
-    w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
-      <title>${title}</title><style>
-      *{box-sizing:border-box}body{font-family:Tahoma,Arial;margin:0;color:#082b5c;background:#fff}
-      header{background:#082b5c;color:#fff;padding:22px;text-align:center;border-bottom:6px solid #ffbf18}
-      header h1{margin:0 0 8px;font-size:25px}header p{margin:0}
-      .actions{text-align:center;padding:14px}.actions button{background:#ffbf18;color:#082b5c;border:0;padding:10px 18px;border-radius:8px;font-weight:bold;font-size:16px;cursor:pointer}
-      .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px}
-      .product{border:1px solid #d7e2ef;border-radius:12px;padding:12px;text-align:center;break-inside:avoid;min-height:210px}
-      .product img{width:100%;height:120px;object-fit:contain}.noimg{height:120px;font-size:50px;display:grid;place-items:center}
-      h3{font-size:16px;margin:8px 0}.category{color:#687b91;font-size:12px;margin-bottom:6px}
-      strong{display:inline-block;background:#fff3c4;color:#082b5c;padding:7px 12px;border-radius:8px;font-size:17px}
-      footer{text-align:center;padding:18px;color:#082b5c;font-weight:bold}
-      @media(max-width:600px){.grid{grid-template-columns:repeat(2,1fr);gap:8px;padding:8px}.product{padding:8px}.product img{height:90px}}
-      @media print{.actions{display:none}header{-webkit-print-color-adjust:exact;print-color-adjust:exact}strong{ -webkit-print-color-adjust:exact;print-color-adjust:exact}}
-      </style></head><body>
-      <header><h1>💡 توزيعات عصام البطاينه</h1><p>للأدوات الكهربائية والإنارة — ${title}</p></header>
-      <div class="actions"><button onclick="window.print()">🖨️ طباعة / حفظ PDF</button><p>من نافذة الطباعة اختر «حفظ كـ PDF»</p></div>
-      <main class="grid">${cards}</main><footer>© توزيعات عصام البطاينه للأدوات الكهربائية والإنارة</footer>
-      </body></html>`);
-    w.document.close();
-    msg.textContent = 'تم تجهيز الكتالوج. من صفحة الكتالوج اضغط طباعة ثم اختر حفظ كـ PDF.';
 }
 
 // ==============================
