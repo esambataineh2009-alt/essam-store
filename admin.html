@@ -221,6 +221,7 @@ hr{border-color:#2a8fc455!important}
 <a class="sidebar-link" href="#" onclick="goToPanel('productsPanel');return false">📦 إدارة المنتجات</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('productPanel');return false">➕ إضافة منتج</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('categoriesPanel');return false">🗂️ التصنيفات</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('catalogPanel');return false">📚 كتالوجات PDF</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('wholesalePanel');return false">🏪 تجار الجملة</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('createMerchantPanel');return false">👤 إنشاء حساب تاجر</a>
 <a class="sidebar-link" href="index.html">🌐 واجهة المتجر</a>
@@ -377,6 +378,17 @@ hr{border-color:#2a8fc455!important}
 
         <h2>الأصناف الحالية</h2>
         <div id="adminCategories"></div>
+      </section>
+
+      <section class="panel" id="catalogPanel" hidden>
+        <button type="button" class="secondary" onclick="goToPanel('homePanel')">🏠 رجوع للرئيسية</button>
+        <h2>📚 كتالوجات المنتجات PDF</h2>
+        <p>إنشاء كتالوج محدث من المنتجات المتوفرة وأسعارها الحالية.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button type="button" onclick="generateCatalog('retail')">📘 تحميل كتالوج المفرق PDF</button>
+          <button type="button" onclick="generateCatalog('wholesale')">📗 تحميل كتالوج الجملة PDF</button>
+        </div>
+        <p id="catalogMsg" style="font-weight:900;color:#ffd21b;margin-top:12px"></p>
       </section>
 
       <!-- قسم طلبات تجار الجملة -->
