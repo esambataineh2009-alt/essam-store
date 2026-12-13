@@ -1097,9 +1097,9 @@ function printInvoice(orderId) {
  .summary{width:84%;margin-right:auto;background:#05294f;color:white;border-radius:18px;padding:10px;margin-top:12px}.line{display:flex;justify-content:space-between;padding:9px;font-size:17px;font-weight:bold}.final{background:linear-gradient(90deg,#ffe16a,#ffc000);color:#071d3b;border-radius:12px;font-size:19px}
  .foot{margin:auto -14px -14px;padding:24px 18px;background:#05294f;border-top:6px solid #ffc000;border-radius:45% 45% 0 0 / 18% 18% 0 0;text-align:center;color:white;font-size:20px;font-weight:bold}
  @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><main class="sheet">
- <header class="head"><div class="brand">🛒 محلات ابو معين<small>للمواد الكهربائية والإنارة</small></div><div class="badge">فاتورة ▤</div></header>
+ <header class="head"><div class="brand">🛒 توزيعات عصام البطاينه<small>للأدوات الكهربائية والإنارة</small></div><div class="badge">فاتورة ▤</div></header>
  <div class="meta"><div class="date">${date}</div><div class="num">رقم الطلب: ${orderId} ▤</div></div>
- <div class="boxes"><section class="box"><h3>🏬 بيانات المحل</h3><p style="text-align:center;font-size:18px">محلات ابو معين<br><span style="color:#ffc000">━━━━━━</span></p></section><section class="box"><h3>👤 بيانات الزبون</h3><p>${customer}</p></section></div>
+ <div class="boxes"><section class="box"><h3>🏬 بيانات المحل</h3><p style="text-align:center;font-size:18px">توزيعات عصام البطاينه<br><span style="color:#ffc000">━━━━━━</span></p></section><section class="box"><h3>👤 بيانات الزبون</h3><p>${customer}</p></section></div>
  <div class="state">حالة الطلب: <span>${status}</span></div>
  <table><thead><tr><th>#</th><th>المنتج</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td><div class="prod"><img src="${x[1]}"><span>${x[2]}</span></div></td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td></tr>`).join('')}</tbody></table>
  <div class="summary"><div class="line"><span>إجمالي الأصناف:</span><span>${total.replace('المجموع:','').trim()}</span></div><div class="line final"><span>المجموع النهائي:</span><span>${total.replace('المجموع:','').trim()}</span></div></div>
