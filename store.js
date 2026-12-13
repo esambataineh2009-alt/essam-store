@@ -742,7 +742,7 @@ async function downloadInvoice(orderId, customer, items) {
           <div style="width:115px;height:5px;background:#ffcc28;border-radius:5px;margin:0 auto 12px"></div>
         </div>
       </div>
-      <div style="text-align:center;margin:4px 0 10px;font-size:18px;font-weight:900"><span style="background:#e5edf7;border-radius:30px;padding:8px 22px">حالة الطلب: <span style="color:#16833b">✓ مكتمل</span></span></div>
+      <div style="text-align:center;margin:4px 0 10px;font-size:18px;font-weight:900"><span style="background:#e5edf7;border-radius:30px;padding:8px 22px">حالة الطلب: <span style="color:#b77900">⏳ طلب جديد</span></span></div>
       <table style="width:100%;border-collapse:collapse;text-align:center;font-size:15px;table-layout:fixed;flex:none">
         <thead><tr style="background:#06294c;color:white">
           <th style="padding:11px 5px;width:8%">#</th><th style="padding:11px 5px;width:37%">المنتج</th><th style="padding:11px 5px;width:13%">الكمية</th><th style="padding:11px 5px;width:14%">سعر الوحدة</th><th style="padding:11px 5px;width:14%">الخصم</th><th style="padding:11px 5px;width:14%">الإجمالي</th>
