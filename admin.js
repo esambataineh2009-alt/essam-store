@@ -1086,16 +1086,16 @@ function printInvoice(orderId) {
  const total=order.querySelector('p:last-of-type')?.textContent.trim()||'';
  const w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ المنبثقة للطباعة');return}
  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة ${orderId}</title><style>
- *{box-sizing:border-box}@page{size:A4;margin:5mm}body{margin:0;font-family:Tahoma,Arial;color:#071d3b;background:white;font-size:21px}.sheet{min-height:287mm;display:flex;flex-direction:column}
+ *{box-sizing:border-box}@page{size:A4;margin:4mm}body{margin:0;font-family:Tahoma,Arial;color:#071d3b;background:white;font-size:16px}.sheet{height:289mm;display:flex;flex-direction:column;page-break-inside:avoid;break-inside:avoid}
  .sheet{border:1px solid #bdcbdc;border-radius:14px;padding:0 14px 14px;overflow:hidden}
- .head{margin:0 -14px 14px;padding:30px 22px;background:#06264a;color:#fff;border-bottom:5px solid #f5c126;display:flex;justify-content:space-between;align-items:center}
- .brand{font-weight:bold;font-size:25px;line-height:1.6}.brand small{display:block;font-size:17px}.badge{background:#ffce37;color:#06264a;border-radius:30px;padding:12px 28px;font-size:30px;font-weight:bold}
- .meta{display:flex;justify-content:space-between;gap:8px;margin-bottom:12px}.date{background:#edf3fa;border:1px solid #bdcbdc;border-radius:25px;padding:17px;font-size:20px}.num{background:#06264a;color:white;border-radius:25px;padding:17px 22px;font-weight:bold;font-size:21px}
- .boxes{display:grid;grid-template-columns:1fr 1fr;gap:10px}.box{border:1px solid #bdcbdc;border-radius:12px;overflow:hidden;min-height:160px}.box h3{margin:0;background:#e7edf5;padding:17px;font-size:22px}.box p{padding:20px;line-height:1.9;margin:0;font-weight:bold;font-size:21px}
- .state{text-align:center;margin:26px;font-weight:bold;font-size:25px}.state span{background:#08752b;color:white;border-radius:25px;padding:10px 22px}
- table{width:100%;border-collapse:collapse;margin:25px 0;border:1px solid #bdcbdc;font-size:21px}th{background:#06264a;color:white;padding:18px;font-size:22px}td{border:1px solid #bdcbdc;padding:19px;text-align:center;font-weight:bold;font-size:21px}tr:nth-child(even){background:#f0f5fb}.prod{display:flex;align-items:center;text-align:right;gap:8px}.prod img{width:65px;height:65px;object-fit:contain}
- .summary{width:62%;background:#06264a;color:white;border-radius:12px;padding:16px;margin-top:26px}.line{display:flex;justify-content:space-between;padding:18px;font-size:24px;font-weight:bold}.final{background:#ffce37;color:#071d3b;border-radius:8px;font-size:19px}
- .foot{margin:auto -14px -14px;padding:32px;background:#06264a;border-top:5px solid #f5c126;text-align:center;color:white;font-size:20px;font-weight:bold}
+ .head{margin:0 -14px 14px;padding:16px 18px;background:#06264a;color:#fff;border-bottom:5px solid #f5c126;display:flex;justify-content:space-between;align-items:center}
+ .brand{font-weight:bold;font-size:20px;line-height:1.4}.brand small{display:block;font-size:14px}.badge{background:#ffce37;color:#06264a;border-radius:30px;padding:8px 20px;font-size:23px;font-weight:bold}
+ .meta{display:flex;justify-content:space-between;gap:8px;margin-bottom:8px}.date{background:#edf3fa;border:1px solid #bdcbdc;border-radius:25px;padding:9px;font-size:15px}.num{background:#06264a;color:white;border-radius:25px;padding:9px 14px;font-weight:bold;font-size:16px}
+ .boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box{border:1px solid #bdcbdc;border-radius:12px;overflow:hidden;min-height:105px}.box h3{margin:0;background:#e7edf5;padding:9px;font-size:16px}.box p{padding:10px;line-height:1.6;margin:0;font-weight:bold;font-size:16px}
+ .state{text-align:center;margin:10px;font-weight:bold;font-size:17px}.state span{background:#08752b;color:white;border-radius:25px;padding:6px 14px}
+ table{width:100%;border-collapse:collapse;margin:10px 0;border:1px solid #bdcbdc;font-size:15px}th{background:#06264a;color:white;padding:9px;font-size:16px}td{border:1px solid #bdcbdc;padding:8px;text-align:center;font-weight:bold;font-size:15px}tr:nth-child(even){background:#f0f5fb}.prod{display:flex;align-items:center;text-align:right;gap:8px}.prod img{width:48px;height:48px;object-fit:contain}
+ .summary{width:62%;background:#06264a;color:white;border-radius:12px;padding:9px;margin-top:10px}.line{display:flex;justify-content:space-between;padding:9px;font-size:17px;font-weight:bold}.final{background:#ffce37;color:#071d3b;border-radius:8px;font-size:19px}
+ .foot{margin:auto -14px -14px;padding:18px;background:#06264a;border-top:5px solid #f5c126;text-align:center;color:white;font-size:20px;font-weight:bold}
  @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><main class="sheet">
  <header class="head"><div class="brand">🛒 محلات ابو معين<small>للمواد الكهربائية والإنارة</small></div><div class="badge">فاتورة ▤</div></header>
  <div class="meta"><div class="date">${date}</div><div class="num">رقم الطلب: ${orderId} ▤</div></div>
