@@ -1344,6 +1344,7 @@ async function loadCustomerOrders() {
                 💰 المجموع الكلي: ${money(order.total)} د.أ
             </div>
 
+            <button type="button" class="customer-edit-btn" onclick="printCustomerInvoice(${order.id})">🖨️ إعادة طباعة الفاتورة</button>
             ${['new', 'pending'].includes(order.status) ? `
                 <button type="button" class="customer-edit-btn"
                     onclick="editCustomerOrder(${order.id})">
@@ -1650,3 +1651,57 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
 
     await loadProducts();
 });
+
+// إعادة طباعة فاتورة طلب سابق من سجل الزبون (تنسيق A4)
+async function printCustomerInvoice(orderId) {
+    const { data: { user }, error: authError } = await sb.auth.getUser();
+    if (authError || !user) {
+        alert('يرجى تسجيل الدخول أولاً.');
+        return;
+    }
+
+    const { data: order, error } = await sb
+        .from('orders')
+        .select('id, shop_name, customer_name, phone, address, total, status, created_at, order_items(product_name, quantity, price, subtotal)')
+        .eq('id', orderId)
+        .eq('user_id', user.id)
+        .single();
+
+    if (error || !order) {
+        alert('تعذر تحميل الفاتورة السابقة.');
+        return;
+    }
+
+    const statusNames = {new:'جديد',pending:'قيد الانتظار',processing:'قيد التجهيز',completed:'مكتمل',cancelled:'ملغي'};
+    const safe = value => esc(value ?? '—');
+    const w = window.open('', '_blank');
+    if (!w) {
+        alert('اسمح بفتح النوافذ المنبثقة لإعادة طباعة الفاتورة.');
+        return;
+    }
+
+    const rows = (order.order_items || []).map((item, i) => `
+        <tr><td>${i+1}</td><td>${safe(item.product_name)}</td><td>${Number(item.quantity||0)}</td>
+        <td>${money(item.price)} د.أ</td><td>${money(item.subtotal)} د.أ</td></tr>`).join('');
+
+    w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>فاتورة #${order.id}</title>
+    <style>
+    *{box-sizing:border-box}body{font-family:Cairo,Tahoma,Arial;margin:0;color:#082b5c;background:#fff}
+    .sheet{width:100%;min-height:280mm;padding:12mm;border:2px solid #082b5c}
+    header{background:#082b5c;color:#fff;border-bottom:7px solid #ffbf18;padding:18px;display:flex;justify-content:space-between;align-items:center}
+    h1{font-size:24px;margin:0}header small{display:block;font-size:14px;margin-top:5px}
+    .meta,.details{display:flex;justify-content:space-between;gap:12px;margin:15px 0}.details section{width:50%;border:1px solid #b8c8da;border-radius:10px;padding:12px}
+    .meta span{background:#eaf1fb;padding:8px 12px;border-radius:20px}
+    table{width:100%;border-collapse:collapse;margin:18px 0}th{background:#082b5c;color:#ffbf18}th,td{border:1px solid #c5d2e1;padding:10px;text-align:center}
+    .total{background:#082b5c;color:#fff;font-size:22px;font-weight:bold;padding:15px;text-align:center;border-radius:10px}
+    footer{text-align:center;margin-top:35px;padding:18px;border-top:5px solid #ffbf18;font-weight:bold}
+    @page{size:A4;margin:8mm}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.sheet{border:0}}
+    </style></head><body><main class="sheet">
+    <header><div><h1>توزيعات عصام البطاينه</h1><small>للأدوات الكهربائية والإنارة | 0781399164</small></div><b>🧾 فاتورة</b></header>
+    <div class="meta"><span>التاريخ: ${new Date(order.created_at).toLocaleString('ar-JO')}</span><span>رقم الطلب: #${order.id}</span></div>
+    <div class="details"><section><b>بيانات الزبون</b><p>الاسم: ${safe(order.customer_name)}<br>الهاتف: ${safe(order.phone)}<br>العنوان: ${safe(order.address)}</p></section><section><b>بيانات المحل</b><p>${safe(order.shop_name || 'توزيعات عصام البطاينه')}</p></section></div>
+    <p><b>حالة الطلب:</b> ${safe(statusNames[order.status] || order.status)}</p>
+    <table><thead><tr><th>#</th><th>المنتج</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="total">المجموع النهائي: ${money(order.total)} د.أ</div><footer>شكراً لثقتكم بنا ❤️</footer></main><script>window.onload=()=>window.print();<\\/script></body></html>`);
+    w.document.close();
+}
