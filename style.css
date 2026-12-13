@@ -2777,3 +2777,38 @@ body{padding-bottom:105px!important}
  .bottom-nav{left:6px!important;right:6px!important;bottom:5px!important;border-radius:16px!important}
  .bottom-nav-item span{font-size:22px!important}.bottom-nav-item small{font-size:10px!important}
 }
+
+
+/* تحسينات واجهة المتجر: كحلي وذهبي + تجربة هاتف أنعم */
+:root{--store-gold:#ffd04d;--store-navy:#061f43}
+.site-header{border-bottom:3px solid var(--store-gold)}
+.brand-mark{box-shadow:0 5px 16px #ffbf1838;transition:transform .2s}
+.brand:hover .brand-mark{transform:rotate(-7deg) scale(1.04)}
+.main-nav a{transition:background .2s,color .2s,transform .2s}
+.main-nav a:hover{transform:translateY(-2px)}
+.hero{border:1px solid #2b5d98;box-shadow:0 12px 35px #061f431c}
+.hero-button{box-shadow:0 5px 14px #ffbf1830;transition:transform .2s,box-shadow .2s}
+.hero-button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #ffbf1850}
+.benefits>div{border:1px solid #e2eaf4;border-radius:14px;background:linear-gradient(145deg,#fff,#f5f8fc);box-shadow:0 4px 14px #092c5b08}
+.categories-grid .category-card{border:1px solid #e2eaf4;box-shadow:0 5px 16px #092c5b0b;transition:transform .2s,border-color .2s,box-shadow .2s}
+.categories-grid .category-card:hover{transform:translateY(-3px);border-color:#ffca28;box-shadow:0 9px 22px #092c5b15}
+.product{border-color:#e1e9f4;box-shadow:0 6px 18px #092c5b0c}
+.product img{transition:transform .25s;background:linear-gradient(145deg,#f8fbff,#edf3fa)}
+.product:hover img{transform:scale(1.025)}
+.product button{background:linear-gradient(135deg,#082b5c,#0b427d);border:1px solid #164c89;transition:filter .2s,transform .2s}
+.product button:hover{filter:brightness(1.12);transform:translateY(-1px)}
+.quantity-control{display:flex;align-items:center;gap:6px}
+.quantity-control .quantity-input{flex:1;min-width:0;margin:0}
+.quantity-control button{width:38px;min-width:38px;margin:0;padding:7px!important;border-radius:8px;font-size:18px!important}
+.cartbox{border-top:3px solid var(--store-gold)}
+#orderForm input,#orderForm textarea{box-sizing:border-box;width:100%;border:1px solid #d8e3f0;border-radius:10px;padding:12px;font:inherit;margin:6px 0;background:#fbfdff;transition:border-color .2s,box-shadow .2s}
+#orderForm input:focus,#orderForm textarea:focus{outline:none;border-color:#1b65a5;box-shadow:0 0 0 3px #1b65a51a}
+#orderForm button[type=submit]{background:linear-gradient(135deg,#ffd84a,#ffb900);color:#082b5c;font-weight:900;border:0;box-shadow:0 5px 15px #ffbf1828}
+@media(max-width:600px){
+ .benefits>div{border-radius:11px}
+ .categories-grid .category-card{padding:8px}
+ .product{box-shadow:0 4px 12px #092c5b0a}
+ .product img{background:#f5f8fc}
+ .quantity-control button{width:34px;min-width:34px}
+ .cartbox{border-radius:13px}
+}
