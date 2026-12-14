@@ -878,9 +878,9 @@ async function generateCatalog(type) {
         }
 
         const holder = document.createElement('div');
-        holder.style.cssText = 'position:fixed;left:0;top:0;width:794px;min-width:794px;max-width:794px;min-height:100px;background:#fff;z-index:2147483647;pointer-events:none;display:block;visibility:visible;opacity:1;overflow:visible;';
-        holder.innerHTML = `<div dir="rtl" style="width:794px;min-width:794px;max-width:794px;box-sizing:border-box;font-family:Tahoma,Arial;color:#082b5c;background:#fff;direction:rtl">
-          <header style="display:block;width:794px;box-sizing:border-box;background:#082b5c;color:white;padding:22px;text-align:center;border-bottom:6px solid #ffbf18">
+        holder.style.cssText = 'position:fixed;left:0;top:0;width:740px;min-width:740px;max-width:740px;min-height:100px;background:#fff;z-index:2147483647;pointer-events:none;display:block;visibility:visible;opacity:1;overflow:visible;';
+        holder.innerHTML = `<div dir="rtl" style="width:740px;min-width:740px;max-width:740px;box-sizing:border-box;font-family:Tahoma,Arial;color:#082b5c;background:#fff;direction:rtl">
+          <header style="display:block;width:740px;box-sizing:border-box;background:#082b5c;color:white;padding:22px;text-align:center;border-bottom:6px solid #ffbf18">
             <h1 style="margin:0 0 8px;font-size:25px">💡 توزيعات عصام البطاينه</h1>
             <p style="margin:0">للأدوات الكهربائية والإنارة — ${title}</p>
           </header>
@@ -901,10 +901,10 @@ async function generateCatalog(type) {
         await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
         const catalogContent = holder.firstElementChild;
         const blob = await window.html2pdf().set({
-            margin: 8,
+            margin: 5,
             filename: type === 'retail' ? 'catalog-retail.pdf' : 'catalog-wholesale.pdf',
             image: { type: 'jpeg', quality: 0.96 },
-            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 794, windowWidth: 794, scrollX: 0, scrollY: 0, logging: false },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 740, windowWidth: 794, scrollX: 0, scrollY: 0, logging: false },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
             pagebreak: { mode: ['css'], avoid: ['.product'] }
         }).from(catalogContent).outputPdf('blob');
