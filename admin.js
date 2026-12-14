@@ -844,7 +844,13 @@ async function generateCatalog(type) {
             wholesaleMap = new Map((data || []).map(x => [Number(x.product_id), Number(x.wholesale_price)]));
         }
 
-        const list = (products || []).filter(p => type === 'retail' || wholesaleMap.has(Number(p.id)));
+        const list = (products || [])
+            .filter(p => type === 'retail' || wholesaleMap.has(Number(p.id)))
+            .sort((a, b) => {
+                const categoryCompare = String(a.category || '').localeCompare(String(b.category || ''), 'ar');
+                if (categoryCompare !== 0) return categoryCompare;
+                return String(a.name || '').localeCompare(String(b.name || ''), 'ar');
+            });
         if (!list.length) throw new Error(type === 'retail' ? 'لا توجد منتجات نشطة.' : 'لا توجد منتجات لها سعر جملة محدد.');
 
         const title = type === 'retail' ? 'كتالوج أسعار المفرق' : 'كتالوج أسعار الجملة';
