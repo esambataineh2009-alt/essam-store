@@ -22,7 +22,7 @@ const dash = document.getElementById('dashboard');
 // تسجيل الدخول والجلسة
 // ==============================
 
-const ADMIN_EMAIL = 'esambataineh2009@gmail.com';
+const ADMIN_EMAIL = 'esambataineh2002@gmail.com';
 
 async function checkSession() {
     const { data: { session }, error } = await sb.auth.getSession();
