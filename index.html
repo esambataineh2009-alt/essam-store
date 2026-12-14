@@ -395,10 +395,17 @@ async function goToOrders(event) {
 
 <script>
 if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./service-worker.js')
-            .then(() => console.log('تم تشغيل التطبيق بنجاح'))
-            .catch(error => console.error('خطأ:', error));
+    window.addEventListener('load', async () => {
+        try {
+            // فحص التحديث تلقائياً للتطبيقات المثبتة دون إعادة تثبيتها
+            const registration = await navigator.serviceWorker.register('./service-worker.js', {
+                updateViaCache: 'none'
+            });
+            await registration.update();
+            console.log('تم تشغيل التطبيق وفحص التحديث');
+        } catch (error) {
+            console.error('تعذر تحديث التطبيق:', error);
+        }
     });
 }
 </script>
