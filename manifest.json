@@ -1,11 +1,10 @@
-
 {
   "name": "توزيعات عصام البطاينه",
   "short_name": "توزيعات عصام",
   "description": "للأدوات الكهربائية والإنارة",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#f5f7fc",
