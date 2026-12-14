@@ -22,15 +22,26 @@ const dash = document.getElementById('dashboard');
 // تسجيل الدخول والجلسة
 // ==============================
 
+const ADMIN_EMAIL = 'esambataineh2009@gmail.com';
+
 async function checkSession() {
     const { data: { session }, error } = await sb.auth.getSession();
 
     if (error) {
-        alert('تعذر التحقق من الجلسة: ' + error.message);
+        loginPanel.hidden = false;
+        dash.hidden = true;
+        document.getElementById('loginMsg').textContent = 'تعذر التحقق من الجلسة: ' + error.message;
         return;
     }
 
-    // تم إلغاء نافذة عرض البريد عند فتح/تحديث لوحة الإدارة
+    // السماح فقط بحساب المدير المحدد
+    if (session && (session.user?.email || '').trim().toLowerCase() !== ADMIN_EMAIL) {
+        await sb.auth.signOut();
+        loginPanel.hidden = false;
+        dash.hidden = true;
+        document.getElementById('loginMsg').textContent = 'هذا الحساب غير مخوّل لدخول لوحة الإدارة.';
+        return;
+    }
 
     if (session) {
         loginPanel.hidden = true;
@@ -46,9 +57,15 @@ document.getElementById('loginForm').addEventListener('submit', async e => {
     e.preventDefault();
 
     const f = new FormData(e.target);
+    const enteredEmail = String(f.get('email') || '').trim().toLowerCase();
+
+    if (enteredEmail !== ADMIN_EMAIL) {
+        document.getElementById('loginMsg').textContent = 'الدخول مسموح لحساب المدير فقط.';
+        return;
+    }
 
     const { error } = await sb.auth.signInWithPassword({
-        email: f.get('email'),
+        email: enteredEmail,
         password: f.get('password')
     });
 
