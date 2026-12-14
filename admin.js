@@ -884,11 +884,11 @@ async function generateCatalog(type) {
             <h1 style="margin:0 0 8px;font-size:25px">💡 توزيعات عصام البطاينه</h1>
             <p style="margin:0">للأدوات الكهربائية والإنارة — ${title}</p>
           </header>
-          <main class="grid" style="display:grid;width:794px;box-sizing:border-box;direction:rtl;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px">${cards}</main>
+          <main class="grid" style="display:grid;width:794px;box-sizing:border-box;direction:rtl;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:12px">${cards}</main>
           <footer style="display:block;width:794px;box-sizing:border-box;text-align:center;padding:18px;font-weight:bold">© توزيعات عصام البطاينه للأدوات الكهربائية والإنارة</footer>
         </div>`;
         const style = document.createElement('style');
-        style.textContent = '.product{box-sizing:border-box;width:100%;border:1px solid #d7e2ef;border-radius:12px;padding:12px;text-align:center;min-height:210px;page-break-inside:avoid!important;break-inside:avoid!important}.product img{display:block;width:100%;height:120px;object-fit:contain}.noimg{height:120px;font-size:50px;display:grid;place-items:center}h3{font-size:16px;margin:8px 0}.category{color:#687b91;font-size:12px;margin-bottom:6px}strong{display:inline-block;background:#fff3c4;color:#082b5c;padding:7px 12px;border-radius:8px;font-size:17px}';
+        style.textContent = '.product{box-sizing:border-box;width:100%;border:1px solid #d7e2ef;border-radius:10px;padding:8px;text-align:center;min-height:170px;page-break-inside:avoid!important;break-inside:avoid!important}.product img{display:block;width:100%;height:90px;object-fit:contain}.noimg{height:90px;font-size:38px;display:grid;place-items:center}h3{font-size:13px;margin:6px 0}.category{color:#687b91;font-size:12px;margin-bottom:6px}strong{display:inline-block;background:#fff3c4;color:#082b5c;padding:7px 12px;border-radius:8px;font-size:14px}';
         holder.appendChild(style);
         document.body.appendChild(holder);
 
