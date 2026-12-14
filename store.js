@@ -50,7 +50,7 @@ function hasWholesalePrice(p) {
 async function loadProducts() {
     const { data, error } = await sb
         .from('products')
-        .select('*')
+        .select('id,name,price,description,image_url,category,discount_percent,is_active')
         .eq('is_active', true)
         .order('name');
 
@@ -76,7 +76,8 @@ async function loadProducts() {
 
 
 
-    const { data: { user } } = await sb.auth.getUser();
+    const { data: { session } } = await sb.auth.getSession();
+const user = session?.user;
 
 if (user) {
     const { data: profile, error: profileError } = await sb
@@ -856,15 +857,10 @@ async function initializeStore() {
     try {
         console.log('بدأ تحميل الأصناف');
 
-        await loadCategories();
+        // تحميل الأصناف والمنتجات بالتوازي لتقليل وقت فتح الصفحة
+        await Promise.all([loadCategories(), loadProducts()]);
 
-        console.log('انتهى تحميل الأصناف');
-
-        console.log('بدأ تحميل المنتجات');
-
-        await loadProducts();
-
-        console.log('انتهى تحميل المنتجات');
+        console.log('انتهى تحميل الأصناف والمنتجات');
 
         renderCart();
 
