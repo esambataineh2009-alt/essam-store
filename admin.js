@@ -872,7 +872,7 @@ async function generateCatalog(type) {
         }
 
         const holder = document.createElement('div');
-        holder.style.cssText = 'position:fixed;left:0;top:0;width:794px;background:white;z-index:99999;pointer-events:none;';
+        holder.style.cssText = 'position:absolute;left:0;top:0;width:794px;min-height:100px;background:white;z-index:99999;pointer-events:none;';
         holder.innerHTML = `<div dir="rtl" style="font-family:Tahoma,Arial;color:#082b5c;background:#fff">
           <header style="background:#082b5c;color:white;padding:22px;text-align:center;border-bottom:6px solid #ffbf18">
             <h1 style="margin:0 0 8px;font-size:25px">💡 توزيعات عصام البطاينه</h1>
