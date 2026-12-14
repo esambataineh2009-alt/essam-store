@@ -872,17 +872,17 @@ async function generateCatalog(type) {
         }
 
         const holder = document.createElement('div');
-        holder.style.cssText = 'position:fixed;left:0;top:0;width:794px;min-height:100px;background:#fff;z-index:2147483647;pointer-events:none;display:block;visibility:visible;opacity:1;';
-        holder.innerHTML = `<div dir="rtl" style="font-family:Tahoma,Arial;color:#082b5c;background:#fff">
-          <header style="background:#082b5c;color:white;padding:22px;text-align:center;border-bottom:6px solid #ffbf18">
+        holder.style.cssText = 'position:fixed;left:0;top:0;width:794px;min-width:794px;max-width:794px;min-height:100px;background:#fff;z-index:2147483647;pointer-events:none;display:block;visibility:visible;opacity:1;overflow:visible;';
+        holder.innerHTML = `<div dir="rtl" style="width:794px;min-width:794px;max-width:794px;box-sizing:border-box;font-family:Tahoma,Arial;color:#082b5c;background:#fff;direction:rtl">
+          <header style="display:block;width:794px;box-sizing:border-box;background:#082b5c;color:white;padding:22px;text-align:center;border-bottom:6px solid #ffbf18">
             <h1 style="margin:0 0 8px;font-size:25px">💡 توزيعات عصام البطاينه</h1>
             <p style="margin:0">للأدوات الكهربائية والإنارة — ${title}</p>
           </header>
-          <main class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:16px">${cards}</main>
-          <footer style="text-align:center;padding:18px;font-weight:bold">© توزيعات عصام البطاينه للأدوات الكهربائية والإنارة</footer>
+          <main class="grid" style="display:grid;width:794px;box-sizing:border-box;direction:rtl;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:16px">${cards}</main>
+          <footer style="display:block;width:794px;box-sizing:border-box;text-align:center;padding:18px;font-weight:bold">© توزيعات عصام البطاينه للأدوات الكهربائية والإنارة</footer>
         </div>`;
         const style = document.createElement('style');
-        style.textContent = '.product{border:1px solid #d7e2ef;border-radius:12px;padding:12px;text-align:center;break-inside:avoid;min-height:210px}.product img{width:100%;height:120px;object-fit:contain}.noimg{height:120px;font-size:50px;display:grid;place-items:center}h3{font-size:16px;margin:8px 0}.category{color:#687b91;font-size:12px;margin-bottom:6px}strong{display:inline-block;background:#fff3c4;color:#082b5c;padding:7px 12px;border-radius:8px;font-size:17px}';
+        style.textContent = '.product{box-sizing:border-box;width:100%;border:1px solid #d7e2ef;border-radius:12px;padding:12px;text-align:center;min-height:210px;page-break-inside:avoid!important;break-inside:avoid!important}.product img{display:block;width:100%;height:120px;object-fit:contain}.noimg{height:120px;font-size:50px;display:grid;place-items:center}h3{font-size:16px;margin:8px 0}.category{color:#687b91;font-size:12px;margin-bottom:6px}strong{display:inline-block;background:#fff3c4;color:#082b5c;padding:7px 12px;border-radius:8px;font-size:17px}';
         holder.appendChild(style);
         document.body.appendChild(holder);
 
@@ -900,7 +900,7 @@ async function generateCatalog(type) {
             image: { type: 'jpeg', quality: 0.96 },
             html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 794, windowWidth: 794, scrollX: 0, scrollY: 0, logging: false },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-            pagebreak: { mode: ['css', 'legacy'], avoid: ['.product'] }
+            pagebreak: { mode: ['css'], avoid: ['.product'] }
         }).from(catalogContent).outputPdf('blob');
 
         holder.remove();
