@@ -872,7 +872,7 @@ async function generateCatalog(type) {
         }
 
         const holder = document.createElement('div');
-        holder.style.cssText = 'position:absolute;left:0;top:0;width:794px;min-height:100px;background:white;z-index:99999;pointer-events:none;';
+        holder.style.cssText = 'position:fixed;left:0;top:0;width:794px;min-height:100px;background:#fff;z-index:2147483647;pointer-events:none;display:block;visibility:visible;opacity:1;';
         holder.innerHTML = `<div dir="rtl" style="font-family:Tahoma,Arial;color:#082b5c;background:#fff">
           <header style="background:#082b5c;color:white;padding:22px;text-align:center;border-bottom:6px solid #ffbf18">
             <h1 style="margin:0 0 8px;font-size:25px">💡 توزيعات عصام البطاينه</h1>
@@ -892,14 +892,16 @@ async function generateCatalog(type) {
         }));
 
         msg.textContent = 'جارٍ إنشاء ملف PDF...';
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+        const catalogContent = holder.firstElementChild;
         const blob = await window.html2pdf().set({
             margin: 8,
             filename: type === 'retail' ? 'catalog-retail.pdf' : 'catalog-wholesale.pdf',
-            image: { type: 'jpeg', quality: 0.92 },
-            html2canvas: { scale: 1.5, useCORS: true, backgroundColor: '#ffffff' },
+            image: { type: 'jpeg', quality: 0.96 },
+            html2canvas: { scale: 2, useCORS: true, backgroundColor: '#ffffff', width: 794, windowWidth: 794, scrollX: 0, scrollY: 0, logging: false },
             jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
-            pagebreak: { mode: ['css', 'legacy'] }
-        }).from(holder).outputPdf('blob');
+            pagebreak: { mode: ['css', 'legacy'], avoid: ['.product'] }
+        }).from(catalogContent).outputPdf('blob');
 
         holder.remove();
         const url = URL.createObjectURL(blob);
