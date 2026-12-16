@@ -129,6 +129,12 @@
 <div class="cart-heading"><span class="cart-icon">🛒</span><div><h2>سلة مشترياتك</h2><small>راجع طلبك قبل الإرسال</small></div></div>
 <div id="cart"></div>
 <div class="total"><span>المجموع بعد خصم النقاط</span><strong><b id="total">0.00</b> د.أ</strong></div>
+<div id="customerDiscountCodeBox" hidden style="margin:12px 0;padding:14px;border:1px solid #16a34a;border-radius:12px;background:#f0fff5;color:#09294c">
+  <label for="discountCodeInput" style="display:block;font-weight:800;margin-bottom:7px">🎁 كود خصمك الخاص (20%)</label>
+  <input id="discountCodeInput" type="text" placeholder="أدخل كود الخصم" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #9ac9a8;border-radius:8px;font:inherit;text-transform:uppercase">
+  <small>يُطبق على المنتجات التي لا يوجد عليها خصم مسبق، ويُستخدم مرة واحدة.</small>
+  <p id="discountCodeMessage" style="margin:6px 0 0"></p>
+</div>
 <div id="redeemPointsBox" hidden style="margin:12px 0;padding:14px;border:1px solid #d6b64b;border-radius:12px;background:#fffdf4;color:#09294c">
   <label for="redeemPointsInput" style="display:block;font-weight:800;margin-bottom:7px">⭐ استخدام نقاط الولاء</label>
   <input id="redeemPointsInput" type="number" min="0" step="100" value="0" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #c9b36a;border-radius:8px;font:inherit">
@@ -295,6 +301,12 @@
 
                 <h3>⚙️ بياناتي الشخصية</h3>
 
+                <div id="myDiscountCodeCard" hidden style="margin:14px 0;padding:15px;border:1px solid #16a34a;border-radius:12px;background:#f0fff5">
+                    <h3>🎁 كود الخصم الخاص بك</h3>
+                    <p id="myDiscountCodeValue" style="font-size:22px;font-weight:900;letter-spacing:1px"></p>
+                    <p id="myDiscountCodeStatus"></p>
+                    <button type="button" id="copyMyDiscountCode">📋 نسخ الكود</button>
+                </div>
                 <form id="updateProfileForm">
 
                     <label for="profileNameInput">الاسم الكامل</label>
