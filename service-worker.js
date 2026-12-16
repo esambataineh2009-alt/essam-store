@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tawzeeat-essam-v9';
+const CACHE_NAME = 'tawzeeat-essam-v10';
 const IMAGE_CACHE_NAME = 'tawzeeat-essam-images-v1';
 const FILES_TO_CACHE = [
     './',
