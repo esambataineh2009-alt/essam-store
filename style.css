@@ -2903,3 +2903,26 @@ body{padding-bottom:105px!important}
 #loyaltyPointsCard #loyaltyPointsHistory>div{color:#fff!important;border-bottom-color:rgba(255,255,255,.22)!important}
 #loyaltyPointsCard #loyaltyPointsHistory span,#loyaltyPointsCard #loyaltyPointsHistory small{color:#fff!important}
 #loyaltyPointsCard #loyaltyPointsHistory b{font-weight:900}
+
+/* إصلاح نهائي لتعارض ألوان النص داخل مربعات نقاط الولاء */
+#accountSection #loyaltyPointsCard p,
+#accountSection #loyaltyPointsCard #loyaltyPointsHistory {
+  background: rgba(255,255,255,.08) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,.28) !important;
+  text-shadow: 0 1px 2px rgba(0,0,0,.35) !important;
+}
+#accountSection #loyaltyPointsCard #loyaltyPointsHistory p {
+  background: transparent !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  padding: 4px !important;
+}
+#accountSection #loyaltyPointsCard #loyaltyPointsHistory span,
+#accountSection #loyaltyPointsCard #loyaltyPointsHistory small {
+  color: #ffffff !important;
+  opacity: 1 !important;
+}
+#accountSection #loyaltyPointsCard #loyaltyPointsHistory > div {
+  background: transparent !important;
+}
