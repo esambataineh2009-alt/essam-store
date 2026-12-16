@@ -172,8 +172,8 @@ async function loadOrders() {
             <div>
                 <b>${esc(i.product_name)}</b>
                 <div>الكمية: ${i.quantity}</div>
-                <div>السعر: ${money(i.price)} د.أ</div>
-                <div>المجموع: ${money(i.subtotal)} د.أ</div>
+                <div>سعر الوحدة بعد الخصم: <b>${money(i.price)} د.أ</b></div>
+                <div>الإجمالي بعد الخصم: <b>${money(i.subtotal)} د.أ</b></div>
             </div>
         </div>
     `).join('')}
@@ -183,7 +183,7 @@ async function loadOrders() {
 
 
 
-                    <p><b>المجموع: ${money(o.total)} د.أ</b></p>
+                    <p><b>المجموع النهائي بعد الخصومات: ${money(o.total)} د.أ</b></p>
 
 
 
@@ -1285,7 +1285,7 @@ function printInvoice(orderId) {
  const customer=order.querySelector('p')?.textContent.trim()||'';
  const date=order.querySelectorAll('p')[1]?.textContent.trim()||'';
  const status=order.querySelector('.status')?.textContent.trim()||'—';
- const rows=[...order.querySelectorAll('.order-items>div')].map((el,i)=>{const img=el.querySelector('img');const name=el.querySelector('b')?.textContent.trim()||'';const d=[...el.querySelectorAll('div div')].map(x=>x.textContent.trim());return [i+1,img?.src||'',name,d.find(x=>x.startsWith('الكمية:'))?.split(':').slice(1).join(':').trim()||'',d.find(x=>x.startsWith('السعر:'))?.split(':').slice(1).join(':').trim()||'',d.find(x=>x.startsWith('المجموع:'))?.split(':').slice(1).join(':').trim()||'']});
+ const rows=[...order.querySelectorAll('.order-items>div')].map((el,i)=>{const img=el.querySelector('img');const name=el.querySelector('b')?.textContent.trim()||'';const d=[...el.querySelectorAll('div div')].map(x=>x.textContent.trim());return [i+1,img?.src||'',name,d.find(x=>x.startsWith('الكمية:'))?.split(':').slice(1).join(':').trim()||'',d.find(x=>x.startsWith('سعر الوحدة بعد الخصم:'))?.split(':').slice(1).join(':').trim()||'',d.find(x=>x.startsWith('الإجمالي بعد الخصم:'))?.split(':').slice(1).join(':').trim()||'']});
  const total=order.querySelector('p:last-of-type')?.textContent.trim()||'';
  const w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ المنبثقة للطباعة');return}
  w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة ${orderId}</title><style>
@@ -1304,7 +1304,7 @@ function printInvoice(orderId) {
  <div class="meta"><div class="date">${date}</div><div class="num">رقم الطلب: ${orderId} ▤</div></div>
  <div class="boxes"><section class="box"><h3>🏬 بيانات المحل</h3><p style="text-align:center;font-size:18px">توزيعات عصام البطاينه<br><span style="color:#ffc000">━━━━━━</span></p></section><section class="box"><h3>👤 بيانات الزبون</h3><p>${customer}</p></section></div>
  <div class="state">حالة الطلب: <span>${status}</span></div>
- <table><thead><tr><th>#</th><th>المنتج</th><th>الكمية</th><th>سعر الوحدة</th><th>الإجمالي</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td><div class="prod"><img src="${x[1]}"><span>${x[2]}</span></div></td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td></tr>`).join('')}</tbody></table>
+ <table><thead><tr><th>#</th><th>المنتج</th><th>الكمية</th><th>سعر الوحدة بعد الخصم</th><th>الإجمالي بعد الخصم</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td><div class="prod"><img src="${x[1]}"><span>${x[2]}</span></div></td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td></tr>`).join('')}</tbody></table>
  <div class="summary"><div class="line"><span>إجمالي الأصناف:</span><span>${total.replace('المجموع:','').trim()}</span></div><div class="line final"><span>المجموع النهائي:</span><span>${total.replace('المجموع:','').trim()}</span></div></div>
  <footer class="foot">✦ شكراً لثقتكم بنا ✦</footer></main><script>window.onload=()=>window.print();<\/script></body></html>`);
  w.document.close();
