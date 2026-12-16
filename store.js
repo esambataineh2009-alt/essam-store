@@ -679,8 +679,19 @@ async function downloadInvoice(orderId, customer, items, redeemPoints = 0, disco
     const subtotal = items.reduce((s, x) => s + Number(x.p.price || 0) * x.qty, 0);
     const total = items.reduce((s, x) => s + finalPrice(x.p) * x.qty, 0);
     const discount = subtotal - total;
+    const codeApplied = Boolean(String(discountCode || '').trim());
+    const eligibleForCode = codeApplied
+        ? items.reduce((sum, x) => sum + (getProductDiscount(x.p) === 0 ? finalPrice(x.p) * x.qty : 0), 0)
+        : 0;
+    const codeDiscount = Math.round(eligibleForCode * 0.20 * 100) / 100;
     const loyaltyDiscount = Number(redeemPoints || 0) / 100;
-    const finalTotal = Math.max(0, total - loyaltyDiscount);
+    const finalTotal = Math.max(0, total - codeDiscount - loyaltyDiscount);
+    const invoiceUnitPrice = p => {
+        const price = finalPrice(p);
+        return codeApplied && getProductDiscount(p) === 0
+            ? Math.round(price * 0.80 * 100) / 100
+            : price;
+    };
 
     const invoice = document.createElement('div');
     invoice.dir = 'rtl';
@@ -716,15 +727,16 @@ async function downloadInvoice(orderId, customer, items, redeemPoints = 0, disco
             <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:800">${i+1}</td>
             <td style="padding:11px 5px;border:1px solid #bdcbd9;font-weight:800;word-break:break-word">${esc(x.p.name)}</td>
             <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:800">${x.qty}</td>
-            <td style="padding:11px 4px;border:1px solid #bdcbd9">${money(finalPrice(x.p))} د.أ</td>
-            <td style="padding:11px 4px;border:1px solid #bdcbd9;color:#16833b">${hasWholesalePrice(x.p)?'سعر جملة':getProductDiscount(x.p)+'%'}</td>
-            <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:900">${money(finalPrice(x.p)*x.qty)} د.أ</td>
+            <td style="padding:11px 4px;border:1px solid #bdcbd9">${money(invoiceUnitPrice(x.p))} د.أ</td>
+            <td style="padding:11px 4px;border:1px solid #bdcbd9;color:#16833b">${codeApplied && getProductDiscount(x.p) === 0 ? 'كود 20%' : (hasWholesalePrice(x.p)?'سعر جملة':getProductDiscount(x.p)+'%')}</td>
+            <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:900">${money(invoiceUnitPrice(x.p)*x.qty)} د.أ</td>
           </tr>`).join('')}
         </tbody>
       </table>
       <div style="margin:18px 0 0 auto;width:75%;background:#06294c;border-radius:15px;padding:13px 16px;box-sizing:border-box;color:white;flex:none">
         <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:4px 8px"><span>إجمالي الأصناف:</span><span>${money(subtotal)} د.أ</span></div>
         <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:8px;margin:5px 0;background:#104675;border-radius:10px"><span>الخصم:</span><span>${money(discount)} د.أ</span></div>
+        ${codeDiscount > 0 ? `<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:7px 8px;background:#17603e;border-radius:10px"><span>خصم كود ${esc(discountCode)} (20%):</span><span>${money(codeDiscount)} د.أ</span></div>` : ''}
         ${loyaltyDiscount > 0 ? `<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:7px 8px;background:#17603e;border-radius:10px"><span>خصم نقاط الولاء (${redeemPoints} نقطة):</span><span>${money(loyaltyDiscount)} د.أ</span></div>` : ''}
         <div style="display:flex;justify-content:space-between;font-size:23px;font-weight:900;padding:10px 12px;background:#ffcc28;color:#061f42;border-radius:10px"><span>المجموع النهائي:</span><span>${money(finalTotal)} د.أ</span></div>
       </div>
