@@ -223,6 +223,7 @@ hr{border-color:#2a8fc455!important}
 <a class="sidebar-link" href="#" onclick="goToPanel('categoriesPanel');return false">🗂️ التصنيفات</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('catalogPanel');return false">📚 كتالوجات PDF</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('wholesalePanel');return false">🏪 تجار الجملة</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('loyaltyPanel');return false">⭐ نقاط الولاء</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('createMerchantPanel');return false">👤 إنشاء حساب تاجر</a>
 <a class="sidebar-link" href="index.html">🌐 واجهة المتجر</a>
 </aside>
@@ -389,6 +390,27 @@ hr{border-color:#2a8fc455!important}
           <button type="button" onclick="generateCatalog('wholesale')">📗 تحميل كتالوج الجملة PDF</button>
         </div>
         <p id="catalogMsg" style="font-weight:900;color:#ffd21b;margin-top:12px"></p>
+      </section>
+
+      <!-- إدارة نقاط الولاء -->
+      <section class="panel" id="loyaltyPanel" hidden>
+        <button type="button" class="secondary" onclick="goToPanel('homePanel')">🏠 رجوع للرئيسية</button>
+        <div class="admin-head">
+          <h2>⭐ إدارة نقاط الولاء</h2>
+          <button type="button" class="secondary" onclick="loadLoyaltyAdmin()">🔄 تحديث</button>
+        </div>
+        <p>كل 1 دينار مشتريات = نقطة، وكل 100 نقطة = دينار واحد. تُضاف نقاط الفاتورة تلقائياً عند تحويلها إلى مكتمل.</p>
+        <form id="loyaltyAdjustForm" class="product-form">
+          <select id="loyaltyCustomerSelect" required>
+            <option value="">اختر الزبون</option>
+          </select>
+          <input id="loyaltyAdjustPoints" type="number" step="1" placeholder="عدد النقاط (+ إضافة / - خصم)" required>
+          <input id="loyaltyAdjustReason" type="text" placeholder="سبب التعديل" required>
+          <button type="submit">حفظ تعديل النقاط</button>
+          <p id="loyaltyAdminMessage" style="grid-column:1/-1"></p>
+        </form>
+        <h3>آخر حركات النقاط</h3>
+        <div id="loyaltyAdminHistory">جارٍ تحميل الحركات...</div>
       </section>
 
       <!-- قسم طلبات تجار الجملة -->
