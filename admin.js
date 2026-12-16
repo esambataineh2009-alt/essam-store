@@ -378,6 +378,17 @@ function renderAdminProducts() {
                 د.أ
             </p>
 
+            <div style="margin:14px 0;padding:13px;border:1px solid #e0b83e;border-radius:12px;background:#fffdf3">
+                <strong style="display:block;color:#082b5c;margin-bottom:8px">🔥 عرض مؤقت بموعد انتهاء</strong>
+                <label>نسبة خصم العرض (%)</label>
+                <input type="number" id="offer-percent-${p.id}" value="${p.offer_discount_percent || 0}" min="0" max="100" step="1" placeholder="مثلاً 15">
+                <label>بداية العرض</label>
+                <input type="datetime-local" id="offer-start-${p.id}" value="${p.offer_start_at ? new Date(new Date(p.offer_start_at).getTime()-new Date(p.offer_start_at).getTimezoneOffset()*60000).toISOString().slice(0,16) : ''}">
+                <label>نهاية العرض</label>
+                <input type="datetime-local" id="offer-end-${p.id}" value="${p.offer_end_at ? new Date(new Date(p.offer_end_at).getTime()-new Date(p.offer_end_at).getTimezoneOffset()*60000).toISOString().slice(0,16) : ''}">
+                <button type="button" class="small-btn" onclick="saveTimedOffer(${p.id})">حفظ العرض المؤقت</button>
+                <button type="button" class="small-btn" onclick="clearTimedOffer(${p.id})">إيقاف / حذف العرض</button>
+            </div>
             <button class="small-btn" onclick="saveProductPrice(${p.id})">حفظ السعر والخصم</button>
             <button class="small-btn" onclick="toggleProduct(${p.id},${!p.is_active})">${p.is_active ? 'إخفاء' : 'إظهار'}</button>
             <button class="small-btn" onclick="deleteProduct(${p.id})">حذف</button>
@@ -491,6 +502,60 @@ async function saveProductPrice(id) {
     }
 
     alert('تم حفظ الأسعار والخصم بنجاح ❤️');
+    await loadProducts();
+}
+
+
+// ==============================
+// إدارة العروض المؤقتة
+// ==============================
+
+async function saveTimedOffer(id) {
+    const percent = Number(document.getElementById(`offer-percent-${id}`).value);
+    const startValue = document.getElementById(`offer-start-${id}`).value;
+    const endValue = document.getElementById(`offer-end-${id}`).value;
+
+    if (!Number.isFinite(percent) || percent <= 0 || percent > 100) {
+        alert('أدخل نسبة خصم للعرض بين 1 و100%.');
+        return;
+    }
+    if (!startValue || !endValue) {
+        alert('حدد تاريخ ووقت بداية العرض ونهايته.');
+        return;
+    }
+    const start = new Date(startValue);
+    const end = new Date(endValue);
+    if (Number.isNaN(start.getTime()) || Number.isNaN(end.getTime()) || end <= start) {
+        alert('تأكد أن نهاية العرض بعد بداية العرض.');
+        return;
+    }
+
+    const { error } = await sb.from('products').update({
+        offer_discount_percent: percent,
+        offer_start_at: start.toISOString(),
+        offer_end_at: end.toISOString()
+    }).eq('id', id);
+
+    if (error) {
+        alert('تعذر حفظ العرض. تأكد أولاً من تشغيل تحديث قاعدة البيانات اليومي. ' + error.message);
+        return;
+    }
+    alert('تم حفظ العرض المؤقت بنجاح. سيظهر تلقائياً خلال الفترة المحددة وينتهي وحده ❤️');
+    await loadProducts();
+}
+
+async function clearTimedOffer(id) {
+    if (!confirm('هل تريد إيقاف العرض المؤقت لهذا المنتج؟')) return;
+    const { error } = await sb.from('products').update({
+        offer_discount_percent: 0,
+        offer_start_at: null,
+        offer_end_at: null
+    }).eq('id', id);
+    if (error) {
+        alert('تعذر إيقاف العرض: ' + error.message);
+        return;
+    }
+    alert('تم إيقاف العرض المؤقت.');
     await loadProducts();
 }
 
