@@ -2926,3 +2926,15 @@ body{padding-bottom:105px!important}
 #accountSection #loyaltyPointsCard #loyaltyPointsHistory > div {
   background: transparent !important;
 }
+
+
+/* صور المنتجات في قائمة إدارة المنتجات */
+.admin-product-card{display:block!important;background:#fff!important;border:1px solid #d9e4f1!important;border-radius:15px!important}
+.admin-product-heading{display:flex;align-items:center;gap:14px;margin-bottom:15px;min-width:0}
+.admin-product-thumb,.admin-product-no-image{width:88px;height:88px;flex:0 0 88px;object-fit:contain;background:#f1f5fa;border:1px solid #dce5ef;border-radius:12px;padding:5px}
+.admin-product-no-image{place-items:center;font-size:34px;color:#52677f}
+.admin-product-title{min-width:0}
+.admin-product-title h3{margin:0 0 4px;color:#092b56;font-size:17px;font-weight:900;overflow-wrap:anywhere}
+.admin-product-title small{color:#60758e;font-size:12px;font-weight:700}
+.admin-no-products{padding:18px;text-align:center;background:#fff;border:1px dashed #aabbd0;border-radius:12px;color:#49627f;font-weight:800}
+@media(max-width:600px){.admin-product-thumb,.admin-product-no-image{width:76px;height:76px;flex-basis:76px}.admin-product-title h3{font-size:15px}}
