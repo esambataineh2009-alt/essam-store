@@ -221,6 +221,7 @@ hr{border-color:#2a8fc455!important}
 <a class="sidebar-link" href="#" onclick="goToPanel('productsPanel');return false">📦 إدارة المنتجات</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('productPanel');return false">➕ إضافة منتج</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('categoriesPanel');return false">🗂️ التصنيفات</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('legacyImagesPanel');return false">🖼️ ضغط الصور القديمة</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('catalogPanel');return false">📚 كتالوجات PDF</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('wholesalePanel');return false">🏪 تجار الجملة</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('loyaltyPanel');return false">⭐ نقاط الولاء</a>
@@ -389,7 +390,16 @@ hr{border-color:#2a8fc455!important}
         <div id="adminCategories"></div>
       </section>
 
-      <section class="panel" id="catalogPanel" hidden>
+      <section class="panel" id="legacyImagesPanel" hidden>
+  <button type="button" class="secondary" onclick="goToPanel('homePanel')">🏠 رجوع للرئيسية</button>
+  <h2>🖼️ ضغط الصور القديمة</h2>
+  <p>معالجة 5 صور فقط بكل مرة. يتم تحديث رابط الصورة بعد نجاح الرفع، وتبقى الصورة الأصلية محفوظة بدون حذف.</p>
+  <p>الصور الخارجية وWebP وGIF وSVG يتم تخطيها تلقائياً.</p>
+  <button type="button" id="legacyImagesRun" onclick="processLegacyImagesBatch()">▶️ معالجة دفعة من 5 صور</button>
+  <p id="legacyImagesStatus" style="font-weight:900;color:#ffd21b;margin-top:12px">جاهز. شغّل الدفعة الأولى عند الاستعداد.</p>
+</section>
+
+<section class="panel" id="catalogPanel" hidden>
         <button type="button" class="secondary" onclick="goToPanel('homePanel')">🏠 رجوع للرئيسية</button>
         <h2>📚 كتالوجات المنتجات PDF</h2>
         <p>إنشاء كتالوج محدث من المنتجات المتوفرة وأسعارها الحالية.</p>
@@ -493,6 +503,6 @@ hr{border-color:#2a8fc455!important}
 
 <script src="config.js"></script>
 
-<script src="admin.js?v=12"></script>
+<script src="admin.js?v=13"></script>
 </body>
 </html>
