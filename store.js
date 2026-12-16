@@ -386,7 +386,7 @@ function renderProducts() {
 
 
 
-         const discount = Number(p.discount_percent || 0);
+         const discount = getProductDiscount(p);
 const oldPrice = hasWholesalePrice(p)
     ? Number(p.wholesale_price)
     : Number(p.price || 0);
@@ -603,7 +603,7 @@ function renderCart() {
             const p = allProducts.find(x => x.id === Number(id));
             if (!p) return '';
 
-            const discount = Number(p.discount_percent || 0);
+            const discount = getProductDiscount(p);
             const final = finalPrice(p);
 
             return `
