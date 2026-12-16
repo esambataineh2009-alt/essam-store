@@ -665,7 +665,7 @@ function renderCart() {
 
 
 // إنشاء صورة الفاتورة
-async function downloadInvoice(orderId, customer, items, redeemPoints = 0) {
+async function downloadInvoice(orderId, customer, items, redeemPoints = 0, discountCode = '') {
     if (!window.html2canvas) {
         await new Promise((resolve, reject) => {
             const script = document.createElement('script');
@@ -882,7 +882,8 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
             p_address: f.get('address') || '',
             p_notes: f.get('notes') || '',
             p_items: rpcItems,
-            p_redeem_points: redeemPoints
+            p_redeem_points: redeemPoints,
+            p_discount_code: document.getElementById('discountCodeInput')?.value.trim() || null
         }
     );
 
@@ -899,7 +900,7 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
     };
 
     try {
-        await downloadInvoice(orderId, customer, items, redeemPoints);
+        await downloadInvoice(orderId, customer, items, redeemPoints, document.getElementById('discountCodeInput')?.value.trim() || '');
     } catch (invoiceError) {
         console.error('Invoice error:', invoiceError);
 
@@ -909,7 +910,7 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
     }
 
     cart = {};
-
+    if (document.getElementById('discountCodeInput')) document.getElementById('discountCodeInput').value = '';
     saveCart();
     renderCart();
 
@@ -1098,6 +1099,36 @@ async function loadCustomerLoyaltyPoints(userId) {
     renderCart();
 }
 
+
+// تحميل كود الخصم الخاص بزبون المفرق
+async function loadCustomerDiscountCode(profile) {
+    const card = document.getElementById('myDiscountCodeCard');
+    const codeEl = document.getElementById('myDiscountCodeValue');
+    const statusEl = document.getElementById('myDiscountCodeStatus');
+    const checkoutBox = document.getElementById('customerDiscountCodeBox');
+    if (!card || !checkoutBox) return;
+    if (profile?.account_type === 'wholesale' && profile?.merchant_status === 'approved') {
+        card.hidden = true; checkoutBox.hidden = true; return;
+    }
+    const { data, error } = await sb.rpc('get_my_discount_code');
+    if (error || !data?.length) {
+        card.hidden = true; checkoutBox.hidden = true;
+        console.error('Discount code load:', error);
+        return;
+    }
+    const item = data[0];
+    card.hidden = false; checkoutBox.hidden = false;
+    codeEl.textContent = item.code;
+    statusEl.textContent = item.used_at ? 'تم استخدام الكود مسبقاً.' : 'متاح للاستخدام مرة واحدة عند إتمام الطلب.';
+    const input = document.getElementById('discountCodeInput');
+    if (input && item.used_at) input.disabled = true;
+    const copy = document.getElementById('copyMyDiscountCode');
+    if (copy) copy.onclick = async () => {
+        try { await navigator.clipboard.writeText(item.code); copy.textContent = 'تم نسخ الكود'; }
+        catch (_) { alert('الكود: ' + item.code); }
+    };
+}
+
 // تحميل بيانات حساب الزبون
 async function loadCustomerProfile() {
     const { data: { user }, error: userError } = await sb.auth.getUser();
@@ -1181,6 +1212,7 @@ document.getElementById('orderShopName').value =
         wholesaleForm.hidden = false;
     }
 
+    await loadCustomerDiscountCode(data);
     await loadCustomerOrders();
     await loadCustomerLoyaltyPoints(user.id);
 
