@@ -297,6 +297,112 @@ function getImageUploadDetails(file, prefix = '') {
 
 const IMAGE_CACHE_SECONDS = '31536000';
 
+// ضغط الصور القديمة على دفعات آمنة
+let legacyImageBusy = false;
+
+function getManagedStoragePath(imageUrl) {
+    try {
+        const url = new URL(imageUrl);
+        if (url.origin !== new URL(STORE_CONFIG.SUPABASE_URL).origin) return null;
+        const prefix = '/storage/v1/object/public/product-images/';
+        if (!url.pathname.startsWith(prefix)) return null;
+        const path = decodeURIComponent(url.pathname.slice(prefix.length));
+        return path && !path.includes('..') ? path : null;
+    } catch { return null; }
+}
+
+async function compressLegacyImage(item) {
+    const row = item.row, table = item.table;
+    const oldPath = getManagedStoragePath(row.image_url);
+    if (!oldPath) return 'skip';
+    const ext = oldPath.split('.').pop().toLowerCase();
+    if (['webp','gif','svg'].includes(ext)) return 'skip';
+
+    const response = await fetch(row.image_url, { mode: 'cors', cache: 'no-store' });
+    if (!response.ok) throw new Error('تعذر تنزيل الصورة');
+    const original = await response.blob();
+    if (!original.type.startsWith('image/')) return 'skip';
+
+    const bitmap = await createImageBitmap(original);
+    const max = table === 'products' ? 1600 : 1000;
+    const scale = Math.min(1, max / Math.max(bitmap.width, bitmap.height));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(bitmap.width * scale));
+    canvas.height = Math.max(1, Math.round(bitmap.height * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) { bitmap.close?.(); throw new Error('Canvas غير متاح'); }
+    ctx.drawImage(bitmap, 0, 0, canvas.width, canvas.height);
+    bitmap.close?.();
+
+    const compressed = await new Promise(resolve => canvas.toBlob(resolve, 'image/webp', 0.76));
+    if (!compressed || compressed.type !== 'image/webp') throw new Error('تعذر تحويل الصورة');
+    if (compressed.size >= original.size) return 'skip';
+
+    const newPath = 'optimized/legacy-' + table + '-' + row.id + '-' +
+        Date.now() + '-' + Math.random().toString(36).slice(2) + '.webp';
+    const upload = await sb.storage.from('product-images').upload(newPath, compressed, {
+        cacheControl: IMAGE_CACHE_SECONDS, upsert: false, contentType: 'image/webp'
+    });
+    if (upload.error) throw upload.error;
+
+    const newUrl = sb.storage.from('product-images').getPublicUrl(newPath).data.publicUrl;
+    const update = await sb.from(table).update({ image_url: newUrl })
+        .eq('id', row.id).eq('image_url', row.image_url).select('id');
+    if (update.error || !update.data?.length) {
+        throw update.error || new Error('تغير سجل الصورة؛ لم نعدّل الرابط');
+    }
+    return 'done:' + (original.size - compressed.size);
+}
+
+async function processLegacyImagesBatch() {
+    if (legacyImageBusy) return;
+    const button = document.getElementById('legacyImagesRun');
+    const status = document.getElementById('legacyImagesStatus');
+    legacyImageBusy = true;
+    button.disabled = true;
+    let done = 0, skipped = 0, failed = 0, saved = 0;
+    try {
+        const results = await Promise.all([
+            sb.from('products').select('id,name,image_url').not('image_url','is',null).order('id'),
+            sb.from('categories').select('id,name,image_url').not('image_url','is',null).order('id')
+        ]);
+        if (results[0].error) throw results[0].error;
+        if (results[1].error) throw results[1].error;
+        const items = [
+            ...(results[0].data || []).map(row => ({table:'products',row})),
+            ...(results[1].data || []).map(row => ({table:'categories',row}))
+        ].filter(item => {
+            const path = getManagedStoragePath(item.row.image_url);
+            if (!path) return false;
+            return !['webp','gif','svg'].includes(path.split('.').pop().toLowerCase());
+        }).slice(0,5);
+
+        if (!items.length) {
+            status.textContent = 'ما في صور قديمة مؤهلة للضغط.';
+            return;
+        }
+        for (let i=0; i<items.length; i++) {
+            status.textContent = 'معالجة الصورة ' + (i+1) + ' من ' + items.length + ': ' + items[i].row.name;
+            try {
+                const result = await compressLegacyImage(items[i]);
+                if (result === 'skip') skipped++;
+                else { done++; saved += Number(result.split(':')[1] || 0); }
+            } catch (error) {
+                failed++;
+                console.error('Image compression failed', error);
+            }
+        }
+        status.textContent = 'انتهت الدفعة: ضغطنا ' + done + ' صور، تخطّينا ' + skipped +
+            '، وفشل ' + failed + '. التوفير التقريبي ' + (saved/1048576).toFixed(2) +
+            ' MB. اضغط الزر مرة ثانية للدفعة التالية.';
+    } catch (error) {
+        status.textContent = 'تعذر تنفيذ الدفعة: ' + (error.message || error);
+    } finally {
+        legacyImageBusy = false;
+        button.disabled = false;
+    }
+}
+
 // ==============================
 // إضافة المنتجات
 // ==============================
