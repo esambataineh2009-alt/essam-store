@@ -375,7 +375,7 @@ async function processLegacyImagesBatch() {
             const path = getManagedStoragePath(item.row.image_url);
             if (!path) return false;
             return !['webp','gif','svg'].includes(path.split('.').pop().toLowerCase());
-        }).slice(0,5);
+        }).slice(0,10);
 
         if (!items.length) {
             status.textContent = 'ما في صور قديمة مؤهلة للضغط.';
