@@ -955,7 +955,7 @@ function goToPanel(panelId) {
 
   const ids = [
  'homePanel','ordersPanel','productPanel','productsPanel',
- 'categoriesPanel','catalogPanel','wholesalePanel','createMerchantPanel'
+ 'categoriesPanel','catalogPanel','wholesalePanel','loyaltyPanel','createMerchantPanel'
 ];
 
 
@@ -980,8 +980,91 @@ function goToPanel(panelId) {
     if (panelId === 'wholesalePanel') {
         loadWholesaleRequests();
     }
+    if (panelId === 'loyaltyPanel') {
+        loadLoyaltyAdmin();
+    }
 }
 
+
+// ==============================
+// إدارة نقاط الولاء
+// ==============================
+async function loadLoyaltyAdmin() {
+    const customerSelect = document.getElementById('loyaltyCustomerSelect');
+    const historyHost = document.getElementById('loyaltyAdminHistory');
+    if (!customerSelect || !historyHost) return;
+
+    historyHost.textContent = 'جارٍ تحميل الحركات...';
+
+    const [{ data: customers, error: customersError }, { data: entries, error: entriesError }] = await Promise.all([
+        sb.from('customer_profiles')
+            .select('id,full_name,phone,store_name')
+            .order('full_name'),
+        sb.from('loyalty_points_ledger')
+            .select('id,user_id,points,entry_type,description,created_at')
+            .order('created_at', { ascending: false })
+            .limit(100)
+    ]);
+
+    if (customersError || entriesError) {
+        historyHost.textContent = 'تعذر تحميل بيانات النقاط: ' + (customersError || entriesError).message;
+        return;
+    }
+
+    const customerMap = new Map((customers || []).map(c => [c.id, c]));
+    customerSelect.innerHTML = '<option value="">اختر الزبون</option>' +
+        (customers || []).map(c => `
+            <option value="${c.id}">${esc(c.full_name || 'بدون اسم')} — ${esc(c.phone || '')}${c.store_name ? ' — ' + esc(c.store_name) : ''}</option>
+        `).join('');
+
+    const labels = {earn:'مكافأة فاتورة',reversal:'إلغاء نقاط',redeem:'استبدال نقاط',adjustment:'تعديل إداري'};
+    historyHost.innerHTML = entries?.length ? entries.map(entry => {
+        const customer = customerMap.get(entry.user_id);
+        const color = Number(entry.points) > 0 ? '#18a05e' : '#e34b4b';
+        const sign = Number(entry.points) > 0 ? '+' : '';
+        return `
+          <div class="cartline" style="display:flex;gap:10px;flex-wrap:wrap">
+            <div style="flex:1;min-width:180px">
+              <b>${esc(customer?.full_name || 'حساب غير معروف')}</b>
+              <small style="display:block">${esc(labels[entry.entry_type] || entry.entry_type)} — ${esc(entry.description || '')}</small>
+              <small>${new Date(entry.created_at).toLocaleString('ar-JO')}</small>
+            </div>
+            <b style="color:${color}">${sign}${entry.points} نقطة</b>
+          </div>
+        `;
+    }).join('') : '<p>لا توجد حركات نقاط حتى الآن.</p>';
+}
+
+document.getElementById('loyaltyAdjustForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const message = document.getElementById('loyaltyAdminMessage');
+    const userId = document.getElementById('loyaltyCustomerSelect').value;
+    const points = Number(document.getElementById('loyaltyAdjustPoints').value);
+    const reason = document.getElementById('loyaltyAdjustReason').value.trim();
+
+    if (!userId || !Number.isInteger(points) || points === 0 || !reason) {
+        message.textContent = 'اختر زبوناً وأدخل عدداً صحيحاً غير صفر وسبب التعديل.';
+        return;
+    }
+
+    message.textContent = 'جارٍ حفظ التعديل...';
+    const { error } = await sb.from('loyalty_points_ledger').insert({
+        user_id: userId,
+        entry_type: 'adjustment',
+        points,
+        description: reason
+    });
+
+    if (error) {
+        message.textContent = 'تعذر حفظ التعديل: ' + error.message;
+        return;
+    }
+
+    message.textContent = 'تم حفظ تعديل النقاط.';
+    document.getElementById('loyaltyAdjustPoints').value = '';
+    document.getElementById('loyaltyAdjustReason').value = '';
+    await loadLoyaltyAdmin();
+});
 
 // ==============================
 // طلبات تجار الجملة
