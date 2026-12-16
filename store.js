@@ -956,6 +956,54 @@ document.getElementById('customerLoginForm').addEventListener('submit', async e 
 });
 
 
+// تحميل رصيد نقاط الولاء وسجل الحركات
+async function loadCustomerLoyaltyPoints(userId) {
+    const balanceEl = document.getElementById('loyaltyPointsBalance');
+    const valueEl = document.getElementById('loyaltyPointsValue');
+    const historyEl = document.getElementById('loyaltyPointsHistory');
+    if (!balanceEl || !valueEl || !historyEl) return;
+
+    historyEl.textContent = 'جارٍ تحميل الحركات...';
+
+    const [{ data: balance, error: balanceError }, { data: entries, error: entriesError }] = await Promise.all([
+        sb.rpc('get_my_loyalty_points_balance'),
+        sb.from('loyalty_points_ledger')
+            .select('points,entry_type,description,created_at')
+            .eq('user_id', userId)
+            .order('created_at', { ascending: false })
+            .limit(10)
+    ]);
+
+    if (balanceError || entriesError) {
+        historyEl.textContent = 'تعذر تحميل نقاط الولاء حالياً.';
+        console.error('Loyalty points error:', balanceError || entriesError);
+        return;
+    }
+
+    const points = Number(balance || 0);
+    balanceEl.textContent = String(points);
+    valueEl.textContent = (points / 100).toFixed(2);
+
+    const labels = {
+        earn: 'إضافة نقاط من فاتورة مكتملة',
+        reversal: 'إلغاء نقاط فاتورة',
+        redeem: 'استخدام نقاط',
+        adjustment: 'تعديل إداري'
+    };
+
+    historyEl.innerHTML = entries?.length ? entries.map(entry => {
+        const positive = Number(entry.points) > 0;
+        const sign = positive ? '+' : '';
+        const color = positive ? '#087a45' : '#b42318';
+        return `
+            <div style="display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #e8e2cc;flex-wrap:wrap">
+                <span>${esc(entry.description || labels[entry.entry_type] || 'حركة نقاط')}<small style="display:block;color:#788391">${new Date(entry.created_at).toLocaleDateString('ar-JO')}</small></span>
+                <b style="color:${color}">${sign}${entry.points} نقطة</b>
+            </div>
+        `;
+    }).join('') : '<p style="color:#788391">لا توجد حركات نقاط حتى الآن.</p>';
+}
+
 // تحميل بيانات حساب الزبون
 async function loadCustomerProfile() {
     const { data: { user }, error: userError } = await sb.auth.getUser();
@@ -1040,6 +1088,7 @@ document.getElementById('orderShopName').value =
     }
 
     await loadCustomerOrders();
+    await loadCustomerLoyaltyPoints(user.id);
 
     accountMessage.textContent = '';
 }
