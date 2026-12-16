@@ -240,7 +240,7 @@ function selectOffers() {
     const q = document.getElementById('search').value.toLowerCase();
 
     const offers = allProducts.filter(p =>
-        getActiveOffer(p) &&
+        getProductDiscount(p) > 0 &&
         (p.name + ' ' + (p.description || '')).toLowerCase().includes(q)
     );
 
