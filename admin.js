@@ -334,6 +334,59 @@ document.getElementById('productForm').addEventListener('submit', async e => {
 // عرض المنتجات وأسعار الجملة
 // ==============================
 
+let adminProductsCache = [];
+let adminWholesalePrices = new Map();
+
+function renderAdminProducts() {
+    const host = document.getElementById('adminProducts');
+    const search = (document.getElementById('adminProductSearch')?.value || '').trim().toLocaleLowerCase('ar');
+    const filtered = adminProductsCache.filter(p => {
+        const name = String(p.name || '').toLocaleLowerCase('ar');
+        const category = String(p.category || '').toLocaleLowerCase('ar');
+        return name.includes(search) || category.includes(search) || String(p.id).includes(search);
+    });
+
+    const count = document.getElementById('adminProductSearchCount');
+    if (count) count.textContent = search
+        ? `نتائج البحث: ${filtered.length} من ${adminProductsCache.length} منتج`
+        : `عدد المنتجات: ${adminProductsCache.length}`;
+
+    host.innerHTML = filtered.map(p => `
+        <div class="cartline admin-product-card" style="margin-bottom:15px;padding:14px">
+            <div class="admin-product-heading">
+                <img class="admin-product-thumb" src="${esc(p.image_url || '')}" alt="${esc(p.name)}"
+                     loading="lazy" onerror="this.onerror=null;this.src='';this.style.display='none';this.nextElementSibling.style.display='grid'">
+                <div class="admin-product-no-image" style="display:${p.image_url ? 'none' : 'grid'}">📦</div>
+                <div class="admin-product-title">
+                    <h3>${esc(p.name)}</h3>
+                    <small>رقم الصنف: ${esc(p.id)} ${p.category ? ' • ' + esc(p.category) : ''}</small>
+                </div>
+            </div>
+
+            <label>السعر الأصلي (د.أ)</label>
+            <input type="number" id="price-${p.id}" value="${p.price}" min="0" step="0.01">
+
+            <label>سعر الجملة (د.أ)</label>
+            <input type="number" id="wholesale-${p.id}" value="${adminWholesalePrices.get(Number(p.id)) ?? ''}" min="0" step="0.01" placeholder="أدخل سعر الجملة">
+
+            <label>نسبة الخصم (%)</label>
+            <input type="number" id="discount-${p.id}" value="${p.discount_percent || 0}" min="0" max="100" step="1">
+
+            <p id="final-${p.id}">
+                السعر بعد الخصم:
+                ${money(p.price * (1 - (p.discount_percent || 0) / 100))}
+                د.أ
+            </p>
+
+            <button class="small-btn" onclick="saveProductPrice(${p.id})">حفظ السعر والخصم</button>
+            <button class="small-btn" onclick="toggleProduct(${p.id},${!p.is_active})">${p.is_active ? 'إخفاء' : 'إظهار'}</button>
+            <button class="small-btn" onclick="deleteProduct(${p.id})">حذف</button>
+        </div>
+    `).join('') || '<p class="admin-no-products">ما لقينا منتجات مطابقة للبحث.</p>';
+}
+
+document.getElementById('adminProductSearch')?.addEventListener('input', renderAdminProducts);
+
 async function loadProducts() {
     const host = document.getElementById('adminProducts');
 
@@ -356,76 +409,14 @@ async function loadProducts() {
         return;
     }
 
-    const wholesaleMap = new Map(
+    adminProductsCache = data || [];
+    adminWholesalePrices = new Map(
         (wholesalePrices || []).map(item => [
             Number(item.product_id),
             item.wholesale_price
         ])
     );
-
-    host.innerHTML = (data || []).map(p => `
-        <div class="cartline" style="display:block;margin-bottom:15px;padding:12px">
-
-            <h3>${esc(p.name)}</h3>
-
-            <label>السعر الأصلي (د.أ)</label>
-            <input
-                type="number"
-                id="price-${p.id}"
-                value="${p.price}"
-                min="0"
-                step="0.01"
-            >
-
-            <label>سعر الجملة (د.أ)</label>
-            <input
-                type="number"
-                id="wholesale-${p.id}"
-                value="${wholesaleMap.get(Number(p.id)) ?? ''}"
-                min="0"
-                step="0.01"
-                placeholder="أدخل سعر الجملة"
-            >
-
-            <label>نسبة الخصم (%)</label>
-            <input
-                type="number"
-                id="discount-${p.id}"
-                value="${p.discount_percent || 0}"
-                min="0"
-                max="100"
-                step="1"
-            >
-
-            <p id="final-${p.id}">
-                السعر بعد الخصم:
-                ${money(p.price * (1 - (p.discount_percent || 0) / 100))}
-                د.أ
-            </p>
-
-            <button
-                class="small-btn"
-                onclick="saveProductPrice(${p.id})"
-            >
-                حفظ السعر والخصم
-            </button>
-
-            <button
-                class="small-btn"
-                onclick="toggleProduct(${p.id},${!p.is_active})"
-            >
-                ${p.is_active ? 'إخفاء' : 'إظهار'}
-            </button>
-
-            <button
-                class="small-btn"
-                onclick="deleteProduct(${p.id})"
-            >
-                حذف
-            </button>
-
-        </div>
-    `).join('') || 'لا توجد منتجات.';
+    renderAdminProducts();
 }
 
 
