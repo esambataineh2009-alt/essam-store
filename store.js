@@ -29,8 +29,22 @@ function hasWholesalePrice(p) {
 
 
 
-    function finalPrice(p) {
-    const discount = Number(p.discount_percent || 0);
+    function getActiveOffer(p) {
+    const percent = Number(p.offer_discount_percent || 0);
+    const start = p.offer_start_at ? Date.parse(p.offer_start_at) : NaN;
+    const end = p.offer_end_at ? Date.parse(p.offer_end_at) : NaN;
+    const now = Date.now();
+    if (percent <= 0 || percent > 100 || !Number.isFinite(start) || !Number.isFinite(end) || end <= start) return null;
+    return now >= start && now < end ? { percent, end } : null;
+}
+
+function getProductDiscount(p) {
+    const offer = getActiveOffer(p);
+    return offer ? offer.percent : Number(p.discount_percent || 0);
+}
+
+function finalPrice(p) {
+    const discount = getProductDiscount(p);
 
     const basePrice = hasWholesalePrice(p)
         ? Number(p.wholesale_price)
@@ -51,7 +65,7 @@ function hasWholesalePrice(p) {
 async function loadProducts() {
     const { data, error } = await sb
         .from('products')
-        .select('id,name,price,description,image_url,category,discount_percent,is_active')
+        .select('id,name,price,description,image_url,category,discount_percent,offer_discount_percent,offer_start_at,offer_end_at,is_active')
         .eq('is_active', true)
         .order('name');
 
@@ -226,13 +240,13 @@ function selectOffers() {
     const q = document.getElementById('search').value.toLowerCase();
 
     const offers = allProducts.filter(p =>
-        Number(p.discount_percent || 0) > 0 &&
+        getActiveOffer(p) &&
         (p.name + ' ' + (p.description || '')).toLowerCase().includes(q)
     );
 
     document.getElementById('products').innerHTML = offers.length
         ? offers.map(p => {
-            const discount = Number(p.discount_percent || 0);
+            const discount = getProductDiscount(p);
             const final = finalPrice(p);
 
             return `
@@ -248,6 +262,7 @@ function selectOffers() {
                 <span style="background:#dc2626;color:white;padding:5px 10px;border-radius:8px">
     🔥 خصم ${discount}%
 </span>
+${getActiveOffer(p) ? `<span class="offer-countdown" data-end="${new Date(getActiveOffer(p).end).toISOString()}" style="display:inline-block;background:#082b5c;color:#fff;padding:5px 9px;border-radius:8px;margin:6px 0;font-weight:800">ينتهي خلال: --:--:--</span>` : ''}
 
 
 
@@ -402,6 +417,7 @@ const oldPrice = hasWholesalePrice(p)
         <span style="background:#dc2626;color:white;padding:4px 8px;border-radius:6px;font-size:13px;margin:5px">
             🔥 خصم ${discount}%
         </span>
+        ${getActiveOffer(p) ? `<span class="offer-countdown" data-end="${new Date(getActiveOffer(p).end).toISOString()}" style="display:block;background:#082b5c;color:#fff;padding:5px 8px;border-radius:7px;font-size:12px;margin:6px 0;font-weight:800">ينتهي خلال: --:--:--</span>` : ''}
         <div style="color:#16a34a;font-size:22px;font-weight:bold">
             ${money(final)} د.أ
         </div>
@@ -701,7 +717,7 @@ async function downloadInvoice(orderId, customer, items, redeemPoints = 0) {
             <td style="padding:11px 5px;border:1px solid #bdcbd9;font-weight:800;word-break:break-word">${esc(x.p.name)}</td>
             <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:800">${x.qty}</td>
             <td style="padding:11px 4px;border:1px solid #bdcbd9">${money(finalPrice(x.p))} د.أ</td>
-            <td style="padding:11px 4px;border:1px solid #bdcbd9;color:#16833b">${hasWholesalePrice(x.p)?'سعر جملة':Number(x.p.discount_percent||0)+'%'}</td>
+            <td style="padding:11px 4px;border:1px solid #bdcbd9;color:#16833b">${hasWholesalePrice(x.p)?'سعر جملة':getProductDiscount(x.p)+'%'}</td>
             <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:900">${money(finalPrice(x.p)*x.qty)} د.أ</td>
           </tr>`).join('')}
         </tbody>
@@ -776,6 +792,27 @@ async function downloadInvoice(orderId, customer, items, redeemPoints = 0) {
         preview.innerHTML += '<p style="color:red">تعذر إنشاء صورة الفاتورة. حاول تحديث الصفحة.</p>';
     }
 }
+
+// تحديث العدادات كل ثانية دون إعادة رسم المنتجات
+function updateOfferCountdowns() {
+    document.querySelectorAll('.offer-countdown[data-end]').forEach(el => {
+        const remaining = Date.parse(el.dataset.end) - Date.now();
+        if (!Number.isFinite(remaining) || remaining <= 0) {
+            el.textContent = 'انتهى العرض';
+            return;
+        }
+        const total = Math.floor(remaining / 1000);
+        const days = Math.floor(total / 86400);
+        const hours = Math.floor((total % 86400) / 3600);
+        const minutes = Math.floor((total % 3600) / 60);
+        const seconds = total % 60;
+        el.textContent = days
+            ? `ينتهي خلال: ${days} يوم ${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`
+            : `ينتهي خلال: ${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
+    });
+}
+setInterval(updateOfferCountdowns, 1000);
+updateOfferCountdowns();
 
 // البحث والتصنيف
 document.getElementById('search').addEventListener('input', renderProducts);
