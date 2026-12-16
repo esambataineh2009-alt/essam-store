@@ -6,6 +6,7 @@ const sb = window.supabase.createClient(
 let allProducts = [];
 let allCategories = [];
 let cart = {};
+let availableLoyaltyPoints = 0;
 
 // حفظ السلة واسترجاعها
 try {
@@ -617,7 +618,22 @@ function renderCart() {
         return s + (p ? finalPrice(p) * Number(n) : 0);
     }, 0);
 
-    totalHost.textContent = money(total);
+    const redeemInput = document.getElementById('redeemPointsInput');
+    const redeemMessage = document.getElementById('redeemPointsMessage');
+    const requestedPoints = Number(redeemInput?.value || 0);
+    const validRedemption = Number.isInteger(requestedPoints) &&
+        requestedPoints >= 0 &&
+        requestedPoints % 100 === 0 &&
+        requestedPoints <= availableLoyaltyPoints &&
+        requestedPoints / 100 <= total;
+    const redeemPoints = validRedemption ? requestedPoints : 0;
+
+    if (redeemMessage) {
+        redeemMessage.textContent = validRedemption || requestedPoints === 0
+            ? ''
+            : 'النقاط غير صالحة أو رصيدك غير كافٍ أو قيمة الخصم أكبر من الطلب.';
+    }
+    totalHost.textContent = money(Math.max(0, total - redeemPoints / 100));
 
     const count = Object.entries(cart).reduce((sum, [id, qty]) => {
         const product = allProducts.find(p => p.id === Number(id));
@@ -633,7 +649,7 @@ function renderCart() {
 
 
 // إنشاء صورة الفاتورة
-async function downloadInvoice(orderId, customer, items) {
+async function downloadInvoice(orderId, customer, items, redeemPoints = 0) {
     if (!window.html2canvas) {
         await new Promise((resolve, reject) => {
             const script = document.createElement('script');
@@ -647,6 +663,8 @@ async function downloadInvoice(orderId, customer, items) {
     const subtotal = items.reduce((s, x) => s + Number(x.p.price || 0) * x.qty, 0);
     const total = items.reduce((s, x) => s + finalPrice(x.p) * x.qty, 0);
     const discount = subtotal - total;
+    const loyaltyDiscount = Number(redeemPoints || 0) / 100;
+    const finalTotal = Math.max(0, total - loyaltyDiscount);
 
     const invoice = document.createElement('div');
     invoice.dir = 'rtl';
@@ -691,7 +709,8 @@ async function downloadInvoice(orderId, customer, items) {
       <div style="margin:18px 0 0 auto;width:75%;background:#06294c;border-radius:15px;padding:13px 16px;box-sizing:border-box;color:white;flex:none">
         <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:4px 8px"><span>إجمالي الأصناف:</span><span>${money(subtotal)} د.أ</span></div>
         <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:8px;margin:5px 0;background:#104675;border-radius:10px"><span>الخصم:</span><span>${money(discount)} د.أ</span></div>
-        <div style="display:flex;justify-content:space-between;font-size:23px;font-weight:900;padding:10px 12px;background:#ffcc28;color:#061f42;border-radius:10px"><span>المجموع النهائي:</span><span>${money(total)} د.أ</span></div>
+        ${loyaltyDiscount > 0 ? `<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:7px 8px;background:#17603e;border-radius:10px"><span>خصم نقاط الولاء (${redeemPoints} نقطة):</span><span>${money(loyaltyDiscount)} د.أ</span></div>` : ''}
+        <div style="display:flex;justify-content:space-between;font-size:23px;font-weight:900;padding:10px 12px;background:#ffcc28;color:#061f42;border-radius:10px"><span>المجموع النهائي:</span><span>${money(finalTotal)} د.أ</span></div>
       </div>
       <div style="margin-top:auto;background:#06294c;color:white;border-top:6px solid #ffcc28;border-radius:0 0 18px 18px;text-align:center;padding:18px;font-size:24px;font-weight:900;flex:none">🛍️ شكراً لثقتكم بنا</div>
     `;
@@ -761,6 +780,7 @@ async function downloadInvoice(orderId, customer, items) {
 // البحث والتصنيف
 document.getElementById('search').addEventListener('input', renderProducts);
 document.getElementById('category').addEventListener('change', renderProducts);
+document.getElementById('redeemPointsInput')?.addEventListener('input', renderCart);
 
 
 // إرسال الطلب
@@ -791,15 +811,26 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
         quantity: x.qty
     }));
 
+    const redeemInput = document.getElementById('redeemPointsInput');
+    const redeemPoints = Number(redeemInput?.value || 0);
+    const cartTotal = items.reduce((sum, item) => sum + finalPrice(item.p) * item.qty, 0);
+    if (!Number.isInteger(redeemPoints) || redeemPoints < 0 ||
+        redeemPoints % 100 !== 0 || redeemPoints > availableLoyaltyPoints ||
+        redeemPoints / 100 > cartTotal) {
+        msg.textContent = 'راجع عدد نقاط الولاء قبل إرسال الطلب.';
+        return;
+    }
+
     const { data: orderId, error } = await sb.rpc(
-        'submit_store_order',
+        'submit_store_order_with_points',
         {
             p_shop_name: f.get('shop_name'),
             p_customer_name: f.get('customer_name'),
             p_phone: f.get('phone'),
             p_address: f.get('address') || '',
             p_notes: f.get('notes') || '',
-            p_items: rpcItems
+            p_items: rpcItems,
+            p_redeem_points: redeemPoints
         }
     );
 
@@ -816,7 +847,7 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
     };
 
     try {
-        await downloadInvoice(orderId, customer, items);
+        await downloadInvoice(orderId, customer, items, redeemPoints);
     } catch (invoiceError) {
         console.error('Invoice error:', invoiceError);
 
@@ -831,6 +862,7 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
     renderCart();
 
     e.target.reset();
+    if (redeemInput) redeemInput.value = '0';
 
     msg.innerHTML = `
         <div style="background:#e8f8ee;color:#16763b;padding:16px;border-radius:12px;text-align:center;font-weight:800;font-size:17px;margin-top:12px">
@@ -843,6 +875,9 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
             </small>
         </div>
     `;
+
+    const { data: { user: loyaltyUser } } = await sb.auth.getUser();
+    if (loyaltyUser) await loadCustomerLoyaltyPoints(loyaltyUser.id);
 
     setTimeout(() => {
         msg.innerHTML = '';
@@ -981,6 +1016,7 @@ async function loadCustomerLoyaltyPoints(userId) {
     }
 
     const points = Number(balance || 0);
+    availableLoyaltyPoints = points;
     balanceEl.textContent = String(points);
     valueEl.textContent = (points / 100).toFixed(2);
 
@@ -1002,6 +1038,12 @@ async function loadCustomerLoyaltyPoints(userId) {
             </div>
         `;
     }).join('') : '<p style="color:#788391">لا توجد حركات نقاط حتى الآن.</p>';
+
+    const redeemBox = document.getElementById('redeemPointsBox');
+    const redeemInput = document.getElementById('redeemPointsInput');
+    if (redeemBox) redeemBox.hidden = false;
+    if (redeemInput) redeemInput.max = String(Math.floor(points / 100) * 100);
+    renderCart();
 }
 
 // تحميل بيانات حساب الزبون
@@ -1652,6 +1694,11 @@ document.getElementById('logoutBtn').addEventListener('click', async () => {
     }
 
     accountProfile.hidden = true;
+    availableLoyaltyPoints = 0;
+    const redeemBox = document.getElementById('redeemPointsBox');
+    if (redeemBox) redeemBox.hidden = true;
+    const redeemInput = document.getElementById('redeemPointsInput');
+    if (redeemInput) redeemInput.value = '0';
     accountLogin.hidden = false;
     accountSignup.hidden = true;
 
