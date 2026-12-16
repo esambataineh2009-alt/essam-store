@@ -649,7 +649,20 @@ function renderCart() {
             ? ''
             : 'النقاط غير صالحة أو رصيدك غير كافٍ أو قيمة الخصم أكبر من الطلب.';
     }
-    totalHost.textContent = money(Math.max(0, total - redeemPoints / 100));
+    const codeInput = document.getElementById('discountCodeInput');
+    const codeText = codeInput?.value.trim() || '';
+    const eligibleForCode = codeText
+        ? Object.entries(cart).reduce((sum, [id, qty]) => {
+            const p = allProducts.find(x => x.id === Number(id));
+            return sum + (p && getProductDiscount(p) === 0 ? finalPrice(p) * Number(qty) : 0);
+        }, 0)
+        : 0;
+    const estimatedCodeDiscount = Math.round(eligibleForCode * 0.20 * 100) / 100;
+    totalHost.textContent = money(Math.max(0, total - estimatedCodeDiscount - redeemPoints / 100));
+    const codeMessage = document.getElementById('discountCodeMessage');
+    if (codeMessage) codeMessage.textContent = codeText
+        ? (estimatedCodeDiscount > 0 ? 'خصم تقديري: ' + money(estimatedCodeDiscount) + ' د.أ، وسيتم التحقق من الكود عند إرسال الطلب.' : 'لا يوجد في السلة منتجات مؤهلة لهذا الخصم.')
+        : '';
 
     const count = Object.entries(cart).reduce((sum, [id, qty]) => {
         const product = allProducts.find(p => p.id === Number(id));
@@ -845,6 +858,7 @@ updateOfferCountdowns();
 document.getElementById('search').addEventListener('input', renderProducts);
 document.getElementById('category').addEventListener('change', renderProducts);
 document.getElementById('redeemPointsInput')?.addEventListener('input', renderCart);
+document.getElementById('discountCodeInput')?.addEventListener('input', renderCart);
 
 
 // إرسال الطلب
