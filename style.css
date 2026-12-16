@@ -2891,3 +2891,15 @@ body{padding-bottom:105px!important}
 }
 
 .floating-whatsapp .whatsapp-icon{width:22px;height:22px;flex:0 0 22px;display:block}
+
+/* ===== وضوح بطاقة نقاط الولاء ===== */
+#loyaltyPointsCard{color:#fff!important;background:linear-gradient(145deg,#0d3b68,#062747)!important;border:2px solid #42bdf4!important}
+#loyaltyPointsCard h3{color:#ffd43b!important;font-size:23px;font-weight:900}
+#loyaltyPointsCard h4{color:#fff!important;font-size:19px;font-weight:900}
+#loyaltyPointsCard p{color:#fff!important;background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:13px!important;line-height:1.9}
+#loyaltyPointsCard #loyaltyPointsBalance{color:#36d889!important;font-weight:900;text-shadow:0 1px 8px #001b32}
+#loyaltyPointsCard #loyaltyPointsValue{color:#ffd43b!important;font-weight:900}
+#loyaltyPointsCard #loyaltyPointsHistory{color:#fff!important;background:rgba(255,255,255,.09)!important;border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:12px;min-height:48px}
+#loyaltyPointsCard #loyaltyPointsHistory>div{color:#fff!important;border-bottom-color:rgba(255,255,255,.22)!important}
+#loyaltyPointsCard #loyaltyPointsHistory span,#loyaltyPointsCard #loyaltyPointsHistory small{color:#fff!important}
+#loyaltyPointsCard #loyaltyPointsHistory b{font-weight:900}
