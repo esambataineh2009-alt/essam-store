@@ -128,7 +128,13 @@
 <aside class="cartbox" id="order-area">
 <div class="cart-heading"><span class="cart-icon">🛒</span><div><h2>سلة مشترياتك</h2><small>راجع طلبك قبل الإرسال</small></div></div>
 <div id="cart"></div>
-<div class="total"><span>المجموع الكلي</span><strong><b id="total">0.00</b> د.أ</strong></div>
+<div class="total"><span>المجموع بعد خصم النقاط</span><strong><b id="total">0.00</b> د.أ</strong></div>
+<div id="redeemPointsBox" hidden style="margin:12px 0;padding:14px;border:1px solid #d6b64b;border-radius:12px;background:#fffdf4;color:#09294c">
+  <label for="redeemPointsInput" style="display:block;font-weight:800;margin-bottom:7px">⭐ استخدام نقاط الولاء</label>
+  <input id="redeemPointsInput" type="number" min="0" step="100" value="0" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #c9b36a;border-radius:8px;font:inherit">
+  <small>كل 100 نقطة تخصم ديناراً واحداً من الطلب. يمكنك استخدام مضاعفات 100 نقطة فقط.</small>
+  <p id="redeemPointsMessage" style="margin:6px 0 0;color:#b42318"></p>
+</div>
 <form id="orderForm">
 <h3>بيانات الطلب</h3>
 
