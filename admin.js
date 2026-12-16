@@ -230,6 +230,74 @@ async function updateStatus(id, status) {
 
 
 // ==============================
+// تجهيز الصور قبل الرفع لتقليل استهلاك نقل البيانات
+// ==============================
+
+async function prepareImageForUpload(file, maxDimension = 1600, quality = 0.78) {
+    // نحافظ على الصور المتحركة وملفات SVG كما هي.
+    if (!file || file.type === 'image/gif' || file.type === 'image/svg+xml') {
+        return file;
+    }
+
+    if (!file.type.startsWith('image/')) return file;
+
+    try {
+        const bitmap = await createImageBitmap(file);
+        const scale = Math.min(1, maxDimension / Math.max(bitmap.width, bitmap.height));
+        const width = Math.max(1, Math.round(bitmap.width * scale));
+        const height = Math.max(1, Math.round(bitmap.height * scale));
+
+        const canvas = document.createElement('canvas');
+        canvas.width = width;
+        canvas.height = height;
+
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+            bitmap.close?.();
+            return file;
+        }
+
+        ctx.drawImage(bitmap, 0, 0, width, height);
+        bitmap.close?.();
+
+        const compressed = await new Promise(resolve =>
+            canvas.toBlob(resolve, 'image/webp', quality)
+        );
+
+        // إذا المتصفح ما دعم WebP، نرفع الملف الأصلي.
+        if (!compressed || compressed.type !== 'image/webp') return file;
+
+        // لا نستبدل الصورة إذا صار الملف الجديد أكبر.
+        if (compressed.size >= file.size) return file;
+
+        const baseName = (file.name || 'image').replace(/\.[^.]+$/, '');
+        return new File([compressed], baseName + '.webp', {
+            type: 'image/webp',
+            lastModified: Date.now()
+        });
+    } catch (error) {
+        console.warn('تعذر ضغط الصورة، سيتم رفع الأصلية:', error);
+        return file;
+    }
+}
+
+function getImageUploadDetails(file, prefix = '') {
+    const isWebp = file.type === 'image/webp';
+    const originalExt = (file.name.split('.').pop() || 'jpg')
+        .toLowerCase()
+        .replace(/[^a-z0-9]/g, '') || 'jpg';
+    const ext = isWebp ? 'webp' : originalExt;
+    const path = `${prefix}${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+
+    return {
+        path,
+        contentType: file.type || 'application/octet-stream'
+    };
+}
+
+const IMAGE_CACHE_SECONDS = '31536000';
+
+// ==============================
 // إضافة المنتجات
 // ==============================
 
@@ -279,18 +347,16 @@ document.getElementById('productForm').addEventListener('submit', async e => {
     let imageUrl = f.get('image_url') || null;
 
     if (file) {
-        const ext = (file.name.split('.').pop() || 'jpg')
-            .toLowerCase()
-            .replace(/[^a-z0-9]/g, '') || 'jpg';
-
-        const path = `${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+        msg.textContent = 'جارٍ ضغط الصورة ورفعها…';
+        const optimizedFile = await prepareImageForUpload(file, 1600, 0.78);
+        const upload = getImageUploadDetails(optimizedFile);
 
         const { error: uploadError } = await sb.storage
             .from('product-images')
-            .upload(path, file, {
-                cacheControl: '3600',
+            .upload(upload.path, optimizedFile, {
+                cacheControl: IMAGE_CACHE_SECONDS,
                 upsert: false,
-                contentType: file.type
+                contentType: upload.contentType
             });
 
         if (uploadError) {
@@ -301,7 +367,7 @@ document.getElementById('productForm').addEventListener('submit', async e => {
 
         imageUrl = sb.storage
             .from('product-images')
-            .getPublicUrl(path).data.publicUrl;
+            .getPublicUrl(upload.path).data.publicUrl;
     }
 
     const payload = {
@@ -721,18 +787,16 @@ document.getElementById('categoryForm').addEventListener('submit', async e => {
     let imageUrl = null;
 
     if (file) {
-        const ext = (file.name.split('.').pop() || 'jpg')
-            .toLowerCase()
-            .replace(/[^a-z0-9]/g, '') || 'jpg';
-
-        const path = `categories/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+        msg.textContent = 'جارٍ ضغط صورة التصنيف ورفعها…';
+        const optimizedFile = await prepareImageForUpload(file, 1000, 0.78);
+        const upload = getImageUploadDetails(optimizedFile, 'categories/');
 
         const { error: uploadError } = await sb.storage
             .from('product-images')
-            .upload(path, file, {
-                cacheControl: '3600',
+            .upload(upload.path, optimizedFile, {
+                cacheControl: IMAGE_CACHE_SECONDS,
                 upsert: false,
-                contentType: file.type
+                contentType: upload.contentType
             });
 
         if (uploadError) {
@@ -742,7 +806,7 @@ document.getElementById('categoryForm').addEventListener('submit', async e => {
 
         imageUrl = sb.storage
             .from('product-images')
-            .getPublicUrl(path).data.publicUrl;
+            .getPublicUrl(upload.path).data.publicUrl;
     }
 
     const { error } = await sb.from('categories').insert({
@@ -823,18 +887,15 @@ async function changeCategoryImage(id) {
             return;
         }
 
-        const ext = (file.name.split('.').pop() || 'jpg')
-            .toLowerCase()
-            .replace(/[^a-z0-9]/g, '') || 'jpg';
-
-        const path = `categories/${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+        const optimizedFile = await prepareImageForUpload(file, 1000, 0.78);
+        const upload = getImageUploadDetails(optimizedFile, 'categories/');
 
         const { error: uploadError } = await sb.storage
             .from('product-images')
-            .upload(path, file, {
-                cacheControl: '3600',
+            .upload(upload.path, optimizedFile, {
+                cacheControl: IMAGE_CACHE_SECONDS,
                 upsert: false,
-                contentType: file.type
+                contentType: upload.contentType
             });
 
         if (uploadError) {
@@ -844,7 +905,7 @@ async function changeCategoryImage(id) {
 
         const imageUrl = sb.storage
             .from('product-images')
-            .getPublicUrl(path).data.publicUrl;
+            .getPublicUrl(upload.path).data.publicUrl;
 
         const { error } = await sb
             .from('categories')
