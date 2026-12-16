@@ -794,11 +794,17 @@ async function downloadInvoice(orderId, customer, items, redeemPoints = 0) {
 }
 
 // تحديث العدادات كل ثانية دون إعادة رسم المنتجات
+let offerExpiryRefreshPending = false;
 function updateOfferCountdowns() {
+    let expiredNow = false;
     document.querySelectorAll('.offer-countdown[data-end]').forEach(el => {
         const remaining = Date.parse(el.dataset.end) - Date.now();
         if (!Number.isFinite(remaining) || remaining <= 0) {
             el.textContent = 'انتهى العرض';
+            if (el.dataset.expiredHandled !== '1') {
+                el.dataset.expiredHandled = '1';
+                expiredNow = true;
+            }
             return;
         }
         const total = Math.floor(remaining / 1000);
@@ -810,6 +816,15 @@ function updateOfferCountdowns() {
             ? `ينتهي خلال: ${days} يوم ${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`
             : `ينتهي خلال: ${String(hours).padStart(2,'0')}:${String(minutes).padStart(2,'0')}:${String(seconds).padStart(2,'0')}`;
     });
+    if (expiredNow && !offerExpiryRefreshPending) {
+        offerExpiryRefreshPending = true;
+        const offersPage = !document.getElementById('categoryProductsPage')?.hidden &&
+            document.getElementById('selectedCategoryTitle')?.textContent.includes('العروض');
+        loadProducts().then(() => {
+            if (offersPage) selectOffers();
+            offerExpiryRefreshPending = false;
+        }).catch(() => { offerExpiryRefreshPending = false; });
+    }
 }
 setInterval(updateOfferCountdowns, 1000);
 updateOfferCountdowns();
