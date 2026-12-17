@@ -61,6 +61,29 @@ function finalPrice(p) {
 
 
 
+
+// إظهار أعلى خصم مؤقت فعال في واجهة الصفحة الرئيسية
+function updateHomeTemporaryOffer() {
+    const box = document.getElementById('homeTemporaryOffer');
+    const title = document.getElementById('homeTemporaryOfferTitle');
+    const count = document.getElementById('homeTemporaryOfferCount');
+    if (!box || !title || !count) return;
+
+    const activeOffers = allProducts
+        .map(product => ({ product, offer: getActiveOffer(product) }))
+        .filter(item => item.offer);
+
+    if (!activeOffers.length) {
+        box.hidden = true;
+        return;
+    }
+
+    const highest = Math.max(...activeOffers.map(item => item.offer.percent));
+    box.hidden = false;
+    title.textContent = 'خصومات تصل إلى ' + highest + '%';
+    count.textContent = 'على ' + activeOffers.length + ' منتج — الحق العرض قبل انتهائه!';
+}
+
 // تحميل المنتجات وأسعار الجملة
 async function loadProducts() {
     const { data, error } = await sb
@@ -144,6 +167,7 @@ if (user) {
 
     renderProducts();
     renderCart();
+    updateHomeTemporaryOffer();
 }
 
 
