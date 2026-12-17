@@ -92,6 +92,7 @@ document.getElementById('refresh').addEventListener('click', loadAll);
 async function loadAll() {
     await Promise.all([
         loadOrders(),
+        loadSpecialOrders(),
         loadProducts(),
         loadCategoriesAdmin(),
         loadWholesaleRequests()
@@ -1177,7 +1178,7 @@ function goToPanel(panelId) {
 
 
   const ids = [
- 'homePanel','ordersPanel','productPanel','productsPanel',
+ 'homePanel','ordersPanel','specialOrdersPanel','productPanel','productsPanel',
  'categoriesPanel','catalogPanel','wholesalePanel','loyaltyPanel','createMerchantPanel'
 ];
 
@@ -1200,6 +1201,7 @@ function goToPanel(panelId) {
         if (el) el.hidden = false;
     }
 
+    if (panelId === 'specialOrdersPanel') loadSpecialOrders();
     if (panelId === 'wholesalePanel') {
         loadWholesaleRequests();
     }
@@ -1541,3 +1543,14 @@ function printInvoice(orderId) {
  <footer class="foot">✦ شكراً لثقتكم بنا ✦</footer></main><script>window.onload=()=>window.print();<\/script></body></html>`);
  w.document.close();
 }
+// الطلبيات الخاصة
+
+async function loadSpecialOrders(){
+ const host=document.getElementById('specialOrders');if(!host)return;host.textContent='جارٍ تحميل الطلبيات...';
+ const {data,error}=await sb.from('special_orders').select('*').order('created_at',{ascending:false}).limit(100);
+ if(error){host.textContent='تعذر تحميل الطلبيات: '+error.message;return;}
+ if(!data?.length){host.textContent='ما في طلبيات خاصة حالياً.';return;}
+ const labels={new:'جديد',contacted:'تم التواصل',completed:'مكتمل',cancelled:'ملغي'};
+ host.innerHTML=data.map(o=>'<article class="order"><div class="admin-head"><h3>طلبية خاصة #'+o.id+' — '+esc(o.customer_name)+'</h3><span class="status">'+(labels[o.status]||esc(o.status))+'</span></div><p>📞 الهاتف: '+esc(o.phone)+' | <a href="tel:'+esc(o.phone)+'">اتصال</a> | <a target="_blank" rel="noopener" href="https://wa.me/'+String(o.phone||'').replace(/\\D/g,'').replace(/^0/,'962')+'">واتساب</a></p><p><b>تفاصيل الطلب:</b><br>'+esc(o.description).replace(/\\n/g,'<br>')+'</p><p><b>الكمية:</b> '+esc(o.quantity||'غير محددة')+'</p><p><b>ملاحظات:</b> '+esc(o.notes||'—')+'</p><div style="display:flex;gap:10px;flex-wrap:wrap">'+(o.image_urls||[]).map(url=>'<a href="'+esc(url)+'" target="_blank"><img src="'+esc(url)+'" loading="lazy" style="width:125px;height:125px;object-fit:cover;border-radius:10px"></a>').join('')+'</div><p>'+new Date(o.created_at).toLocaleString('ar-JO')+'</p><label>حالة الطلبية</label><select onchange="updateSpecialOrderStatus('+o.id+',this.value)"><option value="new" '+(o.status==='new'?'selected':'')+'>جديد</option><option value="contacted" '+(o.status==='contacted'?'selected':'')+'>تم التواصل</option><option value="completed" '+(o.status==='completed'?'selected':'')+'>مكتمل</option><option value="cancelled" '+(o.status==='cancelled'?'selected':'')+'>ملغي</option></select></article>').join('');
+}
+async function updateSpecialOrderStatus(id,status){const {error}=await sb.from('special_orders').update({status}).eq('id',id);if(error)alert('تعذر تحديث الحالة: '+error.message);else await loadSpecialOrders();}
