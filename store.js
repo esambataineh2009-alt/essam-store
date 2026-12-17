@@ -1927,3 +1927,32 @@ async function printCustomerInvoice(orderId) {
     <div class="total">المجموع النهائي: ${money(order.total)} د.أ</div><footer>شكراً لثقتكم بنا ❤️</footer></main><script>window.onload=()=>window.print();<\\/script></body></html>`);
     w.document.close();
 }
+
+// إرسال الطلبية الخاصة للزوار
+
+const specialOrderForm=document.getElementById('specialOrderForm');
+if(specialOrderForm){
+ const input=document.getElementById('specialOrderImages'), preview=document.getElementById('specialOrderPreview');
+ input.addEventListener('change',()=>{
+  preview.replaceChildren(); const files=[...(input.files||[])];
+  if(files.length>5||files.some(f=>f.size>5242880||!['image/jpeg','image/png','image/webp'].includes(f.type))){alert('مسموح حتى 5 صور JPG أو PNG أو WebP، وحجم كل صورة 5 ميغابايت.');input.value='';return;}
+  files.forEach(f=>{const img=document.createElement('img');img.src=URL.createObjectURL(f);img.style.cssText='width:85px;height:85px;object-fit:cover;border-radius:9px';preview.appendChild(img);});
+ });
+ specialOrderForm.addEventListener('submit',async e=>{
+  e.preventDefault(); const msg=document.getElementById('specialOrderMessage'),btn=document.getElementById('specialOrderSubmit'),f=new FormData(specialOrderForm),files=[...(input.files||[])];
+  btn.disabled=true;msg.textContent='جارٍ إرسال الطلبية...';
+  try{
+   const urls=[];
+   for(const original of files){
+    let file=original;
+    try{const bmp=await createImageBitmap(original),scale=Math.min(1,1400/Math.max(bmp.width,bmp.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(bmp.width*scale));c.height=Math.max(1,Math.round(bmp.height*scale));c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);bmp.close?.();const blob=await new Promise(r=>c.toBlob(r,'image/webp',0.76));if(blob&&blob.size<original.size)file=new File([blob],'order.webp',{type:'image/webp'});}catch(_){}
+    const ext=file.type==='image/webp'?'webp':file.type==='image/png'?'png':'jpg',path=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+    const up=await sb.storage.from('special-order-images').upload(path,file,{upsert:false,contentType:file.type});if(up.error)throw up.error;
+    urls.push(sb.storage.from('special-order-images').getPublicUrl(path).data.publicUrl);
+   }
+   const {error}=await sb.from('special_orders').insert({customer_name:String(f.get('customer_name')).trim(),phone:String(f.get('phone')).trim(),description:String(f.get('description')).trim(),quantity:String(f.get('quantity')||'').trim()||null,notes:String(f.get('notes')||'').trim()||null,image_urls:urls});
+   if(error)throw error;specialOrderForm.reset();preview.replaceChildren();msg.textContent='✅ وصلت طلبيتك بنجاح! رح نتواصل معك على رقم الهاتف.';
+  }catch(err){msg.textContent='تعذر إرسال الطلبية: '+(err.message||'حاول مرة ثانية');}
+  finally{btn.disabled=false;}
+ });
+}
