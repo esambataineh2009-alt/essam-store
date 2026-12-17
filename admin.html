@@ -218,6 +218,7 @@ hr{border-color:#2a8fc455!important}
 <div class="sidebar-title"><strong>⚡ توزيعات عصام البطاينة</strong><small>لوحة تحكم المدير</small></div>
 <a class="sidebar-link active" href="#" onclick="goToPanel('homePanel');return false">🏠 لوحة التحكم</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('ordersPanel');return false">🛒 إدارة الطلبات</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('specialOrdersPanel');return false">📝 الطلبيات الخاصة</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('productsPanel');return false">📦 إدارة المنتجات</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('productPanel');return false">➕ إضافة منتج</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('categoriesPanel');return false">🗂️ التصنيفات</a>
@@ -305,7 +306,8 @@ hr{border-color:#2a8fc455!important}
         </div>
       </div>
 
-      <section class="panel" id="ordersPanel" hidden>
+      <section class="panel" id="specialOrdersPanel" hidden><button type="button" class="secondary" onclick="goToPanel('homePanel')">🏠 رجوع للرئيسية</button><div class="admin-head"><h2>📝 الطلبيات الخاصة</h2><button type="button" class="secondary" onclick="loadSpecialOrders()">🔄 تحديث</button></div><div id="specialOrders">جارٍ تحميل الطلبيات...</div></section>
+<section class="panel" id="ordersPanel" hidden>
         <button type="button" class="secondary" onclick="goToPanel('homePanel')">
           🏠 رجوع للرئيسية
         </button>
@@ -503,6 +505,6 @@ hr{border-color:#2a8fc455!important}
 
 <script src="config.js"></script>
 
-<script src="admin.js?v=14"></script>
+<script src="admin.js?v=15"></script>
 </body>
 </html>
