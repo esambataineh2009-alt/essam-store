@@ -76,6 +76,7 @@ function updateHomeTemporaryOffer() {
 
     if (!activeOffers.length) {
         box.hidden = true;
+        productsHost.replaceChildren();
         return;
     }
 
@@ -83,18 +84,37 @@ function updateHomeTemporaryOffer() {
     box.hidden = false;
     title.textContent = 'خصومات تصل إلى ' + highest + '%';
     count.textContent = 'على ' + activeOffers.length + ' منتج — الحق العرض قبل انتهائه!';
-    productsHost.innerHTML = activeOffers.slice(0, 4).map(({ product, offer }) => `
-      <div style="min-width:0;background:#fff;border:1px solid #ffcc28;border-radius:12px;padding:8px;color:#082b5c;overflow:hidden">
-        <div style="position:relative">
-          <img src="${esc(product.image_url || '')}" alt="${esc(product.name)}" loading="lazy"
-            style="width:100%;height:105px;object-fit:contain;background:#f7f9fc;border-radius:8px"
-            onerror="this.style.display='none'">
-          <span style="position:absolute;top:5px;right:5px;background:#e11d48;color:#fff;border-radius:7px;padding:4px 7px;font-size:12px;font-weight:900">-${offer.percent}%</span>
-        </div>
-        <div style="font-size:13px;font-weight:900;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(product.name)}</div>
-        <div style="font-size:14px;font-weight:900;color:#16833b;margin-top:4px">${money(finalPrice(product))} د.أ</div>
-      </div>
-    `).join('');
+    productsHost.replaceChildren();
+
+    activeOffers.slice(0, 4).forEach(({ product, offer }) => {
+        const card = document.createElement('div');
+        card.style.cssText = 'min-width:0;background:#fff;border:1px solid #ffcc28;border-radius:12px;padding:8px;color:#082b5c;overflow:hidden';
+
+        const imageWrap = document.createElement('div');
+        imageWrap.style.cssText = 'position:relative;width:100%';
+        const img = document.createElement('img');
+        img.src = product.image_url || '';
+        img.alt = product.name || 'صنف عليه عرض';
+        img.loading = 'lazy';
+        img.style.cssText = 'display:block;width:100%;height:125px;object-fit:contain;background:#f7f9fc;border-radius:8px';
+        img.onerror = () => {
+            img.alt = 'الصورة غير متاحة';
+            img.style.background = '#e8f1ff';
+        };
+        const badge = document.createElement('span');
+        badge.textContent = '-' + offer.percent + '%';
+        badge.style.cssText = 'position:absolute;top:5px;right:5px;background:#e11d48;color:#fff;border-radius:7px;padding:4px 7px;font-size:12px;font-weight:900';
+        imageWrap.append(img, badge);
+
+        const name = document.createElement('div');
+        name.textContent = product.name || '';
+        name.style.cssText = 'font-size:13px;font-weight:900;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+        const price = document.createElement('div');
+        price.textContent = money(finalPrice(product)) + ' د.أ';
+        price.style.cssText = 'font-size:14px;font-weight:900;color:#16833b;margin-top:4px';
+        card.append(imageWrap, name, price);
+        productsHost.appendChild(card);
+    });
 }
 
 // تحميل المنتجات وأسعار الجملة
