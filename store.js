@@ -67,7 +67,8 @@ function updateHomeTemporaryOffer() {
     const box = document.getElementById('homeTemporaryOffer');
     const title = document.getElementById('homeTemporaryOfferTitle');
     const count = document.getElementById('homeTemporaryOfferCount');
-    if (!box || !title || !count) return;
+    const productsHost = document.getElementById('homeTemporaryOfferProducts');
+    if (!box || !title || !count || !productsHost) return;
 
     const activeOffers = allProducts
         .map(product => ({ product, offer: getActiveOffer(product) }))
@@ -82,6 +83,18 @@ function updateHomeTemporaryOffer() {
     box.hidden = false;
     title.textContent = 'خصومات تصل إلى ' + highest + '%';
     count.textContent = 'على ' + activeOffers.length + ' منتج — الحق العرض قبل انتهائه!';
+    productsHost.innerHTML = activeOffers.slice(0, 4).map(({ product, offer }) => `
+      <div style="min-width:0;background:#fff;border:1px solid #ffcc28;border-radius:12px;padding:8px;color:#082b5c;overflow:hidden">
+        <div style="position:relative">
+          <img src="${esc(product.image_url || '')}" alt="${esc(product.name)}" loading="lazy"
+            style="width:100%;height:105px;object-fit:contain;background:#f7f9fc;border-radius:8px"
+            onerror="this.style.display='none'">
+          <span style="position:absolute;top:5px;right:5px;background:#e11d48;color:#fff;border-radius:7px;padding:4px 7px;font-size:12px;font-weight:900">-${offer.percent}%</span>
+        </div>
+        <div style="font-size:13px;font-weight:900;margin-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(product.name)}</div>
+        <div style="font-size:14px;font-weight:900;color:#16833b;margin-top:4px">${money(finalPrice(product))} د.أ</div>
+      </div>
+    `).join('');
 }
 
 // تحميل المنتجات وأسعار الجملة
