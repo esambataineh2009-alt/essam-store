@@ -2262,4 +2262,15 @@ async function openStoreNotification(id, url) {
         window.location.href = url;
     }
 }
+
 window.openStoreNotification = openStoreNotification;
+
+// Refresh the inbox whenever the customer opens the notifications accordion.
+document.querySelectorAll('#accountProfile details').forEach(section => {
+    if (section.querySelector('#storeNotificationList')) {
+        section.addEventListener('toggle', () => {
+            if (section.open) loadStoreInbox();
+        });
+    }
+});
+
