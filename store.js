@@ -2240,7 +2240,7 @@ async function loadStoreInbox() {
         const isRead = readIds.has(Number(item.id));
         return '<article class="store-notification-item ' + (isRead ? '' : 'unread') + '">' +
             '<h4>' + esc(item.title) + (isRead ? '' : ' <span>جديد</span>') + '</h4>' +
-            '<p>' + esc(item.body) + '</p>' +
+            '<div class="store-notification-body"><strong>نص الإشعار:</strong><span>' + esc(item.body || 'لا يوجد نص مرفق') + '</span></div>' +
             '<small>' + new Date(item.created_at).toLocaleString('ar-JO') + '</small>' +
             '<div><button type="button" onclick="openStoreNotification(' + Number(item.id) + ', ' + JSON.stringify(item.url || '/') + ')">' +
             (isRead ? 'فتح الإشعار' : 'عرض الإشعار') + '</button></div></article>';
