@@ -4111,3 +4111,23 @@ html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-
   font-size:16px!important;
   font-weight:900!important;
 }
+
+
+/* Clear, high-contrast helper text in the notifications panel */
+#accountSection #pushSubscriptionHint{
+  display:block!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  margin:10px 0 16px!important;
+  padding:16px 18px!important;
+  border:1px solid #3b91c8!important;
+  border-radius:14px!important;
+  background:linear-gradient(135deg,#103f68,#082b4b)!important;
+  color:#ffffff!important;
+  font-size:17px!important;
+  font-weight:800!important;
+  line-height:1.9!important;
+  text-align:right!important;
+  text-shadow:none!important;
+  opacity:1!important;
+}
