@@ -958,7 +958,7 @@ async function downloadInvoice(orderId, customer, items, redeemPoints = 0, disco
       <div style="margin:18px 0 0 auto;width:75%;background:#06294c;border-radius:15px;padding:13px 16px;box-sizing:border-box;color:white;flex:none">
         <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:4px 8px"><span>إجمالي الأصناف:</span><span>${money(subtotal)} د.أ</span></div>
         <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:800;padding:8px;margin:5px 0;background:#104675;border-radius:10px"><span>الخصم:</span><span>${money(discount)} د.أ</span></div>
-        ${codeDiscount > 0 ? `<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:7px 8px;background:#17603e;border-radius:10px"><span>خصم كود ${esc(discountCode)} (20%):</span><span>${money(codeDiscount)} د.أ</span></div>` : ''}
+        ${codeDiscount > 0 ? `<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:7px 8px;background:#17603e;border-radius:10px"><span>خصم كود ${esc(discountCode)} (${Number(discountPercent || 0)}%):</span><span>${money(codeDiscount)} د.أ</span></div>` : ''}
         ${loyaltyDiscount > 0 ? `<div style="display:flex;justify-content:space-between;font-size:18px;font-weight:800;padding:7px 8px;background:#17603e;border-radius:10px"><span>خصم نقاط الولاء (${redeemPoints} نقطة):</span><span>${money(loyaltyDiscount)} د.أ</span></div>` : ''}
         <div style="display:flex;justify-content:space-between;font-size:23px;font-weight:900;padding:10px 12px;background:#ffcc28;color:#061f42;border-radius:10px"><span>المجموع النهائي:</span><span>${money(finalTotal)} د.أ</span></div>
       </div>
