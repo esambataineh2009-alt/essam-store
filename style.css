@@ -3148,3 +3148,52 @@ body{padding-bottom:105px!important}
   .home-category-product img,.home-product-placeholder { height:112px; }
   .home-category-product h3 { font-size:12px !important; }
 }
+
+
+/* إصلاح عرض بطاقات المنتجات بجانب بعضها في الهاتف */
+@media (max-width: 600px) {
+  #products.products {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-flow: row !important;
+    align-items: stretch !important;
+    gap: 10px !important;
+    width: 100% !important;
+  }
+  #products.products > .product {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 8px !important;
+  }
+  #products.products > .product img {
+    width: 100% !important;
+    height: 105px !important;
+    object-fit: contain !important;
+  }
+  #products.products > .product h3 {
+    font-size: 12px !important;
+    line-height: 1.4 !important;
+    min-height: 34px;
+  }
+  #products.products > .product .price {
+    font-size: 13px !important;
+    line-height: 1.5 !important;
+    overflow-wrap: anywhere;
+  }
+  #products.products > .product .quantity-control button {
+    min-width: 28px !important;
+    width: 28px !important;
+  }
+  #products.products > .product .quantity-input {
+    min-width: 0 !important;
+  }
+  #products.products > .product > button {
+    margin-top: auto !important;
+    font-size: 11px !important;
+    padding: 8px 4px !important;
+  }
+}
