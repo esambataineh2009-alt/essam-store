@@ -2239,18 +2239,17 @@ async function loadStoreInbox() {
         notificationsBadge.textContent = unreadLabel;
         notificationsBadge.hidden = unread.length === 0;
     }
-    if (!notifications?.length) {
-        list.innerHTML = '<p class="store-notification-empty">ما عندك إشعارات حالياً.</p>';
+    // Show only unread notifications in the customer's inbox.
+    if (!unread.length) {
+        list.innerHTML = '<p class="store-notification-empty">ما عندك إشعارات جديدة حالياً.</p>';
         return;
     }
-    list.innerHTML = notifications.map(item => {
-        const isRead = readIds.has(Number(item.id));
-        return '<article class="store-notification-item ' + (isRead ? '' : 'unread') + '">' +
-            '<h4>' + esc(item.title) + (isRead ? '' : ' <span>جديد</span>') + '</h4>' +
+    list.innerHTML = unread.map(item => {
+        return '<article class="store-notification-item unread">' +
+            '<h4>' + esc(item.title) + ' <span>جديد</span></h4>' +
             '<div class="store-notification-body"><strong>نص الإشعار:</strong><span>' + esc(item.body || 'لا يوجد نص مرفق') + '</span></div>' +
             '<small>' + new Date(item.created_at).toLocaleString('ar-JO') + '</small>' +
-            '<div><button type="button" onclick="openStoreNotification(' + Number(item.id) + ', ' + JSON.stringify(item.url || '/') + ')">' +
-            (isRead ? 'فتح الإشعار' : 'عرض الإشعار') + '</button></div></article>';
+            '<div><button type="button" onclick="openStoreNotification(' + Number(item.id) + ', ' + JSON.stringify(item.url || '/') + ')">عرض الإشعار</button></div></article>';
     }).join('');
 }
 
