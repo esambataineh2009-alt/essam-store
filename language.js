@@ -92,7 +92,20 @@
     'أدخل اسم المحل':'Enter store name','أدخل المدينة':'Enter city','الاسم الكامل':'Full name',
     'رقم الهاتف':'Phone number','أدخل بريدك الإلكتروني':'Enter your email address','أدخل كلمة المرور':'Enter your password',
     '6 أحرف على الأقل':'At least 6 characters','اكتب شو محتاج وارفق صور الأصناف، حتى لو مش موجودة بالمتجر.':'Describe what you need and attach item photos.',
-    'ابحث عن منتج أو صنف...':'Search for a product or category...'
+    'ابحث عن منتج أو صنف...':'Search for a product or category...',
+    'ابحث عن منتج أو صنف…':'Search for a product or category…',
+    'اكتب اسمك':'Enter your name',
+    'اسم المحل / الزبون التجاري':'Store name / business customer',
+    'اسم الشخص المسؤول':'Contact person',
+    'المنطقة أو عنوان التوصيل':'Area or delivery address',
+    'ملاحظات إضافية (اختياري)':'Additional notes (optional)',
+    'أدخل كود الخصم':'Enter discount code',
+    'مثلاً: 5 قطع':'e.g. 5 pieces',
+    'اكتب أسماء الأصناف والمواصفات المطلوبة...':'Enter item names and required specifications...',
+    'أدخل اسمك الكامل':'Enter your full name',
+    'أدخل رقم الهاتف':'Enter phone number',
+    'أدخل اسم المحل':'Enter store name',
+    'أدخل المدينة':'Enter city'
   };
 
   function translateText(value) {
