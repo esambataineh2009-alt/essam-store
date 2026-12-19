@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="style.css?v=23">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -431,6 +431,29 @@
 <script src="store.js?v=14"></script>
 
 <script>
+function openAccountWholesale() {
+    const profile = document.getElementById('accountProfile');
+    if (profile && !profile.hidden) {
+        const section = document.getElementById('wholesaleSection');
+        if (section) section.scrollIntoView({behavior:'smooth', block:'center'});
+        return;
+    }
+    const trigger = document.getElementById('accountLoginTrigger');
+    if (trigger && !trigger.hidden) trigger.click();
+    const form = document.getElementById('customerLoginForm');
+    if (form && form.hidden) form.hidden = false;
+    if (trigger) trigger.hidden = true;
+    document.getElementById('loginEmail')?.focus();
+}
+
+const accountThemeToggle = document.getElementById('accountThemeToggle');
+if (accountThemeToggle) {
+    accountThemeToggle.checked = document.body.classList.contains('account-light-mode') ? false : true;
+    accountThemeToggle.addEventListener('change', () => {
+        document.body.classList.toggle('account-light-mode', !accountThemeToggle.checked);
+    });
+}
+
 function showStorePage(page) {
     const pages = {
         home: document.getElementById('homePage'),
