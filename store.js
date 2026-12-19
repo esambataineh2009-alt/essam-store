@@ -2308,11 +2308,57 @@ async function openStoreNotification(id, url) {
 
 window.openStoreNotification = openStoreNotification;
 
-// Refresh the inbox whenever the customer opens the notifications accordion.
+// عند فتح قسم الإشعارات، اعتبر الرسائل المعروضة مقروءة ثم حدّث العداد.
+async function markStoreInboxAsSeen() {
+    const { data: { user }, error: authError } = await sb.auth.getUser();
+    if (authError || !user) return;
+
+    const [{ data: notifications, error }, { data: reads, error: readError }] = await Promise.all([
+        sb.from('store_notifications')
+            .select('id')
+            .eq('active', true)
+            .order('created_at', { ascending: false })
+            .limit(50),
+        sb.from('store_notification_reads')
+            .select('notification_id')
+            .eq('user_id', user.id)
+    ]);
+
+    if (error || readError) {
+        console.error('Could not mark inbox as seen:', error || readError);
+        await loadStoreInbox();
+        return;
+    }
+
+    const readIds = new Set((reads || []).map(row => Number(row.notification_id)));
+    const unseenRows = (notifications || [])
+        .filter(item => !readIds.has(Number(item.id)))
+        .map(item => ({
+            notification_id: Number(item.id),
+            user_id: user.id,
+            read_at: new Date().toISOString()
+        }));
+
+    if (unseenRows.length) {
+        const { error: saveError } = await sb
+            .from('store_notification_reads')
+            .upsert(unseenRows, { onConflict: 'notification_id,user_id' });
+
+        if (saveError) {
+            console.error('Could not save seen notifications:', saveError);
+            await loadStoreInbox();
+            return;
+        }
+    }
+
+    await loadStoreInbox();
+}
+
+// تحديث القائمة والعداد عند فتح قسم الإشعارات.
 document.querySelectorAll('#accountProfile details').forEach(section => {
     if (section.querySelector('#storeNotificationList')) {
         section.addEventListener('toggle', () => {
-            if (section.open) loadStoreInbox();
+            if (section.open) markStoreInboxAsSeen();
         });
     }
 });
