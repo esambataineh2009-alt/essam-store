@@ -348,6 +348,7 @@ function renderHomeCategorySections() {
     const makeCards = products => products.map(p => {
         const discount = getProductDiscount(p);
         const price = finalPrice(p);
+        const activeOffer = getActiveOffer(p);
         const productId = JSON.stringify(p.id);
         return `
             <article class="product home-category-product">
@@ -358,6 +359,7 @@ function renderHomeCategorySections() {
                     ${discount > 0 ? `<span class="home-old-price">${money(Number(p.price || 0))} د.أ</span><span class="home-discount">خصم ${discount}%</span>` : hasWholesalePrice(p) ? '<span class="home-wholesale">سعر الجملة</span>' : ''}
                     <strong>${money(price)} د.أ</strong>
                 </div>
+                ${activeOffer ? `<span class="offer-countdown home-category-offer-countdown" data-end="${new Date(activeOffer.end).toISOString()}" style="display:block;background:#082b5c;color:#fff;padding:6px 8px;border-radius:8px;margin:7px 0;font-size:12px;font-weight:900;text-align:center">ينتهي خلال: --:--:--</span>` : ''}
                 <label class="home-quantity-label" for="home-qty-${esc(String(p.id))}">الكمية المطلوبة</label>
                 <div class="home-quantity-control">
                     <button type="button" aria-label="تقليل الكمية" data-home-qty-change="${productId}" data-delta="-1">−</button>
