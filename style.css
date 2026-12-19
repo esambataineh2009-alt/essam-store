@@ -4150,3 +4150,40 @@ html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-
 .store-notification-item small{color:#b9d5ea}
 .store-notification-item button{margin-top:9px;padding:8px 13px;border-radius:9px}
 .store-notification-empty{padding:16px;text-align:center;color:#d8e8f5}
+
+
+/* Improve contrast of notification message inside the white account profile panel */
+#accountProfile .store-notification-item{
+  background:#0b3153 !important;
+  border:1px solid #4da8df !important;
+  color:#ffffff !important;
+}
+#accountProfile .store-notification-item h4{
+  color:#ffd43b !important;
+  font-weight:900 !important;
+}
+#accountProfile .store-notification-item p{
+  background:#123f67 !important;
+  color:#ffffff !important;
+  padding:12px 14px !important;
+  border:1px solid #397eaa !important;
+  border-radius:10px !important;
+  font-size:17px !important;
+  font-weight:700 !important;
+  line-height:1.9 !important;
+}
+#accountProfile .store-notification-item small{
+  color:#d5e8f7 !important;
+}
+#accountProfile .store-notification-item button{
+  background:#123f67 !important;
+  color:#ffffff !important;
+  border:1px solid #ffd43b !important;
+  font-weight:800 !important;
+}
+#accountProfile .store-notification-empty{
+  background:#123f67 !important;
+  color:#ffffff !important;
+  padding:14px !important;
+  border-radius:10px !important;
+}
