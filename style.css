@@ -3510,3 +3510,38 @@ body{padding-bottom:105px!important}
     font-size:11px !important;
   }
 }
+
+
+/* إعادة شبكة التصنيفات إلى أربعة أعمدة على الهاتف */
+@media (max-width:600px) {
+  #categoriesPage .categories-grid {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:9px 7px !important;
+    overflow:visible !important;
+    padding:6px 0 12px !important;
+  }
+  #categoriesPage .category-card.category-shortcut {
+    min-width:0 !important;
+    min-height:0 !important;
+    width:100% !important;
+    padding:6px 4px !important;
+    border-radius:15px !important;
+  }
+  #categoriesPage .category-card.category-shortcut img,
+  #categoriesPage .category-card.category-shortcut .category-icon-fallback {
+    width:100% !important;
+    height:62px !important;
+    min-height:62px !important;
+    padding:5px !important;
+    border-radius:10px !important;
+    font-size:27px !important;
+  }
+  #categoriesPage .category-card.category-shortcut h3 {
+    margin:6px 0 1px !important;
+    padding:0 1px !important;
+    font-size:10px !important;
+    line-height:1.35 !important;
+    text-align:center !important;
+  }
+}
