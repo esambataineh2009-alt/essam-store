@@ -226,6 +226,7 @@ hr{border-color:#2a8fc455!important}
 <a class="sidebar-link" href="#" onclick="goToPanel('catalogPanel');return false">📚 كتالوجات PDF</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('wholesalePanel');return false">🏪 تجار الجملة</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('loyaltyPanel');return false">⭐ نقاط الولاء</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('pushPanel');return false">🔔 إشعارات الزبائن</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('createMerchantPanel');return false">👤 إنشاء حساب تاجر</a>
 <a class="sidebar-link" href="index.html">🌐 واجهة المتجر</a>
 </aside>
@@ -495,7 +496,21 @@ hr{border-color:#2a8fc455!important}
 
 
 
-    </section>
+    
+      <section class="panel" id="pushPanel" hidden>
+        <button type="button" class="secondary" onclick="goToPanel('homePanel')">🏠 رجوع للرئيسية</button>
+        <h2>🔔 إرسال إشعار للزبائن المشتركين</h2>
+        <p>سيصل الإشعار فقط للأجهزة التي فعّلت إشعارات المتجر.</p>
+        <form id="pushSendForm" class="product-form">
+          <input id="pushTitle" maxlength="100" placeholder="عنوان الإشعار" required>
+          <textarea id="pushBody" maxlength="240" rows="3" placeholder="نص الإشعار" required></textarea>
+          <input id="pushUrl" placeholder="رابط داخلي اختياري، مثال: /" value="/">
+          <button type="submit" id="pushSendButton">📨 إرسال الإشعار للجميع</button>
+          <p id="pushSendMessage" style="grid-column:1/-1;line-height:1.8"></p>
+        </form>
+      </section>
+
+</section>
   </div>
 </main>
 
@@ -505,6 +520,6 @@ hr{border-color:#2a8fc455!important}
 
 <script src="config.js"></script>
 
-<script src="admin.js?v=15"></script>
+<script src="admin.js?v=16"></script>
 </body>
 </html>
