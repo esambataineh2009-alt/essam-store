@@ -4187,3 +4187,32 @@ html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-
   padding:14px !important;
   border-radius:10px !important;
 }
+
+
+/* Force readable contrast for notification text in every account layout */
+.store-notification-item{
+  background:#082b4a !important;
+  color:#ffffff !important;
+}
+.store-notification-item h4{
+  color:#ffd43b !important;
+  text-shadow:none !important;
+}
+.store-notification-item p,
+#storeNotificationList .store-notification-item p{
+  background:#123f67 !important;
+  color:#ffffff !important;
+  -webkit-text-fill-color:#ffffff !important;
+  opacity:1 !important;
+  padding:14px 16px !important;
+  border:1px solid #4da8df !important;
+  border-radius:10px !important;
+  font-size:18px !important;
+  font-weight:800 !important;
+  line-height:1.9 !important;
+  text-shadow:none !important;
+}
+.store-notification-item small{
+  color:#e1effa !important;
+  opacity:1 !important;
+}
