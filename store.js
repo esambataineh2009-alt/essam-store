@@ -887,7 +887,7 @@ function renderCart() {
 
 
 // إنشاء صورة الفاتورة
-async function downloadInvoice(orderId, customer, items, redeemPoints = 0, discountCode = '') {
+async function downloadInvoice(orderId, customer, items, redeemPoints = 0, discountCode = '', discountPercent = 0) {
     if (!window.html2canvas) {
         await new Promise((resolve, reject) => {
             const script = document.createElement('script');
@@ -905,13 +905,13 @@ async function downloadInvoice(orderId, customer, items, redeemPoints = 0, disco
     const eligibleForCode = codeApplied
         ? items.reduce((sum, x) => sum + (getProductDiscount(x.p) === 0 ? finalPrice(x.p) * x.qty : 0), 0)
         : 0;
-    const codeDiscount = Math.round(eligibleForCode * 0.20 * 100) / 100;
+    const codeDiscount = Math.round(eligibleForCode * Number(discountPercent || 0) / 100 * 100) / 100;
     const loyaltyDiscount = Number(redeemPoints || 0) / 100;
     const finalTotal = Math.max(0, total - codeDiscount - loyaltyDiscount);
     const invoiceUnitPrice = p => {
         const price = finalPrice(p);
         return codeApplied && getProductDiscount(p) === 0
-            ? Math.round(price * 0.80 * 100) / 100
+            ? Math.round(price * (1 - Number(discountPercent || 0) / 100) * 100) / 100
             : price;
     };
 
@@ -950,7 +950,7 @@ async function downloadInvoice(orderId, customer, items, redeemPoints = 0, disco
             <td style="padding:11px 5px;border:1px solid #bdcbd9;font-weight:800;word-break:break-word">${esc(x.p.name)}</td>
             <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:800">${x.qty}</td>
             <td style="padding:11px 4px;border:1px solid #bdcbd9">${money(invoiceUnitPrice(x.p))} د.أ</td>
-            <td style="padding:11px 4px;border:1px solid #bdcbd9;color:#16833b">${codeApplied && getProductDiscount(x.p) === 0 ? 'كود 20%' : (hasWholesalePrice(x.p)?'سعر جملة':getProductDiscount(x.p)+'%')}</td>
+            <td style="padding:11px 4px;border:1px solid #bdcbd9;color:#16833b">${codeApplied && getProductDiscount(x.p) === 0 ? 'كود ' + Number(discountPercent || 0) + '%' : (hasWholesalePrice(x.p)?'سعر جملة':getProductDiscount(x.p)+'%')}</td>
             <td style="padding:11px 4px;border:1px solid #bdcbd9;font-weight:900">${money(invoiceUnitPrice(x.p)*x.qty)} د.أ</td>
           </tr>`).join('')}
         </tbody>
@@ -1135,7 +1135,7 @@ document.getElementById('orderForm').addEventListener('submit', async e => {
     };
 
     try {
-        await downloadInvoice(orderId, customer, items, redeemPoints, document.getElementById('discountCodeInput')?.value.trim() || '');
+        await downloadInvoice(orderId, customer, items, redeemPoints, document.getElementById('discountCodeInput')?.value.trim() || '', Number(document.getElementById('discountCodeInput')?.dataset.discountPercent || 0));
     } catch (invoiceError) {
         console.error('Invoice error:', invoiceError);
 
@@ -1398,7 +1398,7 @@ async function loadCustomerDiscountCode(profile) {
         input.dataset.validCode = String(item.code || '').trim().toUpperCase();
         input.dataset.discountPercent = String(Number(item.discount_percent || 0));
         input.value = item.used_at ? '' : item.code;
-        input.disabled = Boolean(item.used_at);
+        input.disabled = false;
     }
     if (codeMessage) codeMessage.textContent = item.used_at
         ? 'تم استخدام الكود الشخصي مسبقاً. يمكنك إدخال كود حملة آخر.'
