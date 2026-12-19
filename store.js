@@ -683,7 +683,7 @@ function addToCart(id, quantityOverride) {
     saveCart();
     renderCart();
 
-    input.value = '1';
+    if (input) input.value = '1';
 
     showToast('✅ تم إضافة السلعة إلى السلة بنجاح 🛒');
 }
