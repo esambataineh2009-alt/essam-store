@@ -4137,3 +4137,16 @@ html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-
 #accountSection #enablePushNotifications[hidden]{
   display:none!important;
 }
+
+
+/* In-store notification inbox and unread badge */
+.account-nav-icon{position:relative;display:inline-block}
+#accountUnreadBadge{position:absolute;top:-9px;right:-13px;min-width:19px;height:19px;padding:0 4px;border-radius:20px;background:#e53935;color:#fff;font-size:12px;line-height:19px;text-align:center;font-weight:800}
+#accountUnreadBadge[hidden]{display:none!important}
+.store-notification-item{padding:13px 14px;margin:10px 0;border:1px solid #397eaa;border-radius:13px;background:rgba(17,65,103,.45);color:#fff;direction:rtl}
+.store-notification-item.unread{border-color:#ffc928;box-shadow:0 0 0 1px rgba(255,201,40,.15)}
+.store-notification-item h4{margin:0 0 6px;color:#ffd33d;font-size:16px}
+.store-notification-item p{margin:0 0 8px;line-height:1.7;color:#fff}
+.store-notification-item small{color:#b9d5ea}
+.store-notification-item button{margin-top:9px;padding:8px 13px;border-radius:9px}
+.store-notification-empty{padding:16px;text-align:center;color:#d8e8f5}
