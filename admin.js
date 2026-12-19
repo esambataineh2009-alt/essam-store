@@ -1431,7 +1431,7 @@ async function loadDiscountCampaigns() {
     if (error) { host.textContent = 'تعذر تحميل الأكواد: ' + error.message; return; }
     if (!data?.length) { host.innerHTML = '<p>لا توجد أكواد خصم حتى الآن.</p>'; return; }
     host.innerHTML = data.map(c => {
-        const audience = c.audience_type === 'wholesale' ? 'تجار الجملة' : 'زبائن المفرق';
+        const audience = c.audience_type === 'all' ? 'جميع الزبائن' : c.audience_type === 'wholesale' ? 'تجار الجملة' : 'زبائن المفرق';
         const expired = c.expires_at && new Date(c.expires_at) <= new Date();
         const exhausted = c.max_uses !== null && Number(c.used_count) >= Number(c.max_uses);
         const active = Boolean(c.is_active) && !expired && !exhausted;
