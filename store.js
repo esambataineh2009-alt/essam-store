@@ -1335,18 +1335,26 @@ async function loadCustomerDiscountCode(profile) {
     const codeEl = document.getElementById('myDiscountCodeValue');
     const statusEl = document.getElementById('myDiscountCodeStatus');
     const checkoutBox = document.getElementById('customerDiscountCodeBox');
-    if (!card || !checkoutBox) return;
+    const accountCodeSection = document.getElementById('discountCodeAccordion');
+    if (!card) return;
     if (profile?.account_type === 'wholesale' && profile?.merchant_status === 'approved') {
-        card.hidden = true; checkoutBox.hidden = true; return;
+        card.hidden = true;
+        if (accountCodeSection) accountCodeSection.hidden = true;
+        if (checkoutBox) checkoutBox.hidden = true;
+        return;
     }
     const { data, error } = await sb.rpc('get_my_discount_code');
     if (error || !data?.length) {
-        card.hidden = true; checkoutBox.hidden = true;
+        card.hidden = true;
+        if (accountCodeSection) accountCodeSection.hidden = true;
+        if (checkoutBox) checkoutBox.hidden = true;
         console.error('Discount code load:', error);
         return;
     }
     const item = data[0];
-    card.hidden = false; checkoutBox.hidden = false;
+    card.hidden = false;
+    if (accountCodeSection) accountCodeSection.hidden = false;
+    if (checkoutBox) checkoutBox.hidden = false;
     codeEl.textContent = item.code;
     statusEl.textContent = item.used_at ? 'تم استخدام الكود مسبقاً.' : 'متاح للاستخدام مرة واحدة عند إتمام الطلب.';
     const input = document.getElementById('discountCodeInput');
