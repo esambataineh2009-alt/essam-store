@@ -112,7 +112,52 @@ function updateHomeTemporaryOffer() {
         const price = document.createElement('div');
         price.textContent = money(finalPrice(product)) + ' د.أ';
         price.style.cssText = 'font-size:14px;font-weight:900;color:#16833b;margin-top:4px';
-        card.append(imageWrap, name, price);
+
+        const quantityLabel = document.createElement('label');
+        quantityLabel.textContent = 'الكمية';
+        quantityLabel.style.cssText = 'display:block;margin-top:8px;font-size:12px;font-weight:800';
+        const quantityRow = document.createElement('div');
+        quantityRow.className = 'temporary-offer-quantity';
+        const quantityInput = document.createElement('input');
+        quantityInput.type = 'number';
+        quantityInput.min = '1';
+        quantityInput.step = '1';
+        quantityInput.value = '1';
+        quantityInput.inputMode = 'numeric';
+        quantityInput.setAttribute('aria-label', 'الكمية المطلوبة');
+        const productKey = String(product.id);
+        quantityInput.id = 'temporary-offer-qty-' + productKey;
+        const decrease = document.createElement('button');
+        decrease.type = 'button';
+        decrease.textContent = '−';
+        decrease.setAttribute('aria-label', 'تقليل الكمية');
+        decrease.addEventListener('click', () => {
+            quantityInput.value = String(Math.max(1, (parseInt(quantityInput.value, 10) || 1) - 1));
+        });
+        const increase = document.createElement('button');
+        increase.type = 'button';
+        increase.textContent = '+';
+        increase.setAttribute('aria-label', 'زيادة الكمية');
+        increase.addEventListener('click', () => {
+            quantityInput.value = String(Math.max(1, parseInt(quantityInput.value, 10) || 1) + 1);
+        });
+        quantityRow.append(decrease, quantityInput, increase);
+
+        const addButton = document.createElement('button');
+        addButton.type = 'button';
+        addButton.className = 'temporary-offer-add';
+        addButton.textContent = 'أضف للسلة';
+        addButton.addEventListener('click', () => {
+            const qty = parseInt(quantityInput.value, 10);
+            if (!Number.isInteger(qty) || qty < 1) {
+                alert('أدخل كمية صحيحة لا تقل عن 1.');
+                return;
+            }
+            addToCart(product.id, qty);
+            quantityInput.value = '1';
+        });
+
+        card.append(imageWrap, name, price, quantityLabel, quantityRow, addButton);
         productsHost.appendChild(card);
     });
 }
