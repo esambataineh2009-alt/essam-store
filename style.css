@@ -2979,3 +2979,172 @@ body{padding-bottom:105px!important}
         font-size: 38px !important;
     }
 }
+
+
+/* الصفحة الرئيسية: شبكة تصنيفات مثل المرجع + منتجات أفقية لكل تصنيف */
+.categories-grid {
+  display:grid !important;
+  grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  gap:14px !important;
+}
+.category-card.category-shortcut {
+  min-width:0 !important;
+  width:auto !important;
+  padding:10px 6px !important;
+  border-radius:17px !important;
+  background:linear-gradient(145deg,#17233b,#0a1427) !important;
+  border:1px solid #344765 !important;
+  scroll-snap-align:unset !important;
+}
+.category-card.category-shortcut img,
+.category-card.category-shortcut .category-icon-fallback {
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:76px !important;
+  object-fit:contain;
+  border-radius:13px;
+  background:linear-gradient(145deg,#273957,#111d32);
+  font-size:34px !important;
+  padding:8px !important;
+}
+.category-card.category-shortcut h3 {
+  margin:8px 0 2px !important;
+  padding:0 !important;
+  border:0 !important;
+  background:transparent !important;
+  color:#fff !important;
+  text-shadow:none !important;
+  font-size:clamp(10px,2.4vw,15px) !important;
+  line-height:1.45;
+  white-space:normal !important;
+  overflow:visible !important;
+}
+.category-product-sections { margin-top:24px; }
+.home-category-row {
+  margin:24px 0 30px;
+  padding:16px 0;
+  border-top:1px solid rgba(160,180,210,.2);
+  scroll-margin-top:18px;
+}
+.home-category-heading {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin:0 0 13px;
+}
+.home-category-heading h2 {
+  margin:0;
+  color:#fff !important;
+  font-size:clamp(17px,3vw,23px);
+  font-weight:900;
+}
+.home-category-heading button {
+  flex:0 0 auto;
+  border:0;
+  background:transparent;
+  color:#b69aff;
+  font:inherit;
+  font-weight:900;
+  cursor:pointer;
+  padding:7px 2px;
+}
+.home-category-products {
+  display:flex;
+  flex-wrap:nowrap;
+  gap:12px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  padding:3px 2px 14px;
+  scroll-snap-type:x mandatory;
+  -webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;
+  direction:rtl;
+}
+.home-category-product {
+  flex:0 0 190px;
+  width:190px;
+  min-width:190px;
+  scroll-snap-align:start;
+  background:linear-gradient(145deg,#17233b,#0b1426) !important;
+  border:1px solid #354763 !important;
+  color:#fff !important;
+}
+.home-category-product img,
+.home-product-placeholder {
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:135px;
+  object-fit:contain;
+  border-radius:10px;
+  background:#f5f7fb;
+  color:#667085;
+  font-size:36px;
+}
+.home-category-product h3 {
+  min-height:42px;
+  color:#fff !important;
+  font-size:13px !important;
+  line-height:1.5;
+}
+.home-category-product .muted { color:#c7d5e8 !important; min-height:20px; }
+.home-category-product .price {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:5px;
+  color:#fff !important;
+  font-size:14px !important;
+}
+.home-category-product .price strong { color:#7ee0a1; font-size:17px; }
+.home-old-price { color:#b8c2d1; text-decoration:line-through; font-size:11px; }
+.home-discount,.home-wholesale {
+  padding:3px 6px;
+  border-radius:6px;
+  color:#fff;
+  background:#c52c45;
+  font-size:10px;
+  font-weight:900;
+}
+.home-wholesale { background:#16833b; }
+.home-category-product button {
+  width:100%;
+  margin-top:8px;
+  border:0;
+  border-radius:9px;
+  padding:9px 7px;
+  background:linear-gradient(135deg,#a88af5,#8059d7);
+  color:#120d22;
+  font:inherit;
+  font-size:12px;
+  font-weight:900;
+}
+.home-category-empty { color:#d2d9e6; text-align:center; }
+@media(max-width:600px) {
+  .categories-grid {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:10px 7px !important;
+    overflow:visible !important;
+    padding:3px 0 8px !important;
+  }
+  .category-card.category-shortcut {
+    min-width:0 !important;
+    padding:7px 3px !important;
+  }
+  .category-card.category-shortcut img,
+  .category-card.category-shortcut .category-icon-fallback {
+    height:64px !important;
+    font-size:29px !important;
+  }
+  .category-card.category-shortcut h3 {
+    font-size:10px !important;
+    margin-top:6px !important;
+  }
+  .home-category-row { margin:18px 0 24px; padding:12px 0; }
+  .home-category-product { flex-basis:155px; width:155px; min-width:155px; padding:8px !important; }
+  .home-category-product img,.home-product-placeholder { height:112px; }
+  .home-category-product h3 { font-size:12px !important; }
+}
