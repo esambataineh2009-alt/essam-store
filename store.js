@@ -1364,20 +1364,27 @@ async function loadCustomerDiscountCode(profile) {
     const input = document.getElementById('discountCodeInput');
     const codeMessage = document.getElementById('discountCodeMessage');
     if (!card) return;
+    if (checkoutBox) checkoutBox.hidden = false;
+
+    // أكواد الحملات متاحة للمفرق والجملة، والبطاقة الشخصية القديمة للمفرق فقط.
     if (profile?.account_type === 'wholesale') {
         card.hidden = true;
         if (accountCodeSection) accountCodeSection.hidden = true;
-        if (checkoutBox) checkoutBox.hidden = true;
-        if (input) { input.value = ''; input.disabled = false; delete input.dataset.validCode; delete input.dataset.discountPercent; }
+        if (input) {
+            input.value = '';
+            input.disabled = false;
+            delete input.dataset.validCode;
+            delete input.dataset.discountPercent;
+        }
+        if (codeMessage) codeMessage.textContent = 'أدخل كود الخصم المخصص لتجار الجملة ثم اضغط تطبيق.';
         return;
     }
-    if (checkoutBox) checkoutBox.hidden = false;
-    if (codeMessage) codeMessage.textContent = 'أدخل كود الخصم الشخصي الظاهر في حسابي. الكود صالح للاستخدام مرة واحدة.';
+
     const { data, error } = await sb.rpc('get_my_discount_code');
     if (error || !data?.length) {
         card.hidden = true;
         if (accountCodeSection) accountCodeSection.hidden = true;
-        if (input) { input.value = ''; input.disabled = false; delete input.dataset.validCode; delete input.dataset.discountPercent; }
+        if (codeMessage) codeMessage.textContent = 'أدخل كود الخصم المخصص لحسابك ثم اضغط تطبيق.';
         console.error('Discount code load:', error);
         return;
     }
@@ -1393,12 +1400,43 @@ async function loadCustomerDiscountCode(profile) {
         input.value = item.used_at ? '' : item.code;
         input.disabled = Boolean(item.used_at);
     }
-    if (codeMessage) codeMessage.textContent = item.used_at ? 'تم استخدام كود الخصم الخاص بك مسبقاً.' : 'تم تفعيل كودك تلقائياً بخصم ' + Number(item.discount_percent || 0) + '% على المنتجات المؤهلة.';
+    if (codeMessage) codeMessage.textContent = item.used_at
+        ? 'تم استخدام الكود الشخصي مسبقاً. يمكنك إدخال كود حملة آخر.'
+        : 'تم تفعيل كودك الشخصي تلقائياً بخصم ' + Number(item.discount_percent || 0) + '%.';
     const copy = document.getElementById('copyMyDiscountCode');
     if (copy) copy.onclick = async () => {
         try { await navigator.clipboard.writeText(item.code); copy.textContent = 'تم نسخ الكود'; }
         catch (_) { alert('الكود: ' + item.code); }
     };
+    renderCart();
+}
+
+async function applyDiscountCode() {
+    const input = document.getElementById('discountCodeInput');
+    const message = document.getElementById('discountCodeMessage');
+    if (!input) return;
+    const code = input.value.trim().toUpperCase();
+    if (!code) {
+        if (message) message.textContent = 'أدخل كود الخصم أولاً.';
+        delete input.dataset.validCode;
+        delete input.dataset.discountPercent;
+        renderCart();
+        return;
+    }
+    if (message) message.textContent = 'جارٍ التحقق من كود الخصم...';
+    const { data, error } = await sb.rpc('validate_store_discount_code', { p_code: code });
+    const result = Array.isArray(data) ? data[0] : data;
+    if (error || !result?.valid) {
+        delete input.dataset.validCode;
+        delete input.dataset.discountPercent;
+        if (message) message.textContent = result?.message || error?.message || 'الكود غير صالح لهذا الحساب.';
+        renderCart();
+        return;
+    }
+    input.dataset.validCode = code;
+    input.dataset.discountPercent = String(Number(result.discount_percent || 0));
+    input.value = code;
+    if (message) message.textContent = '✅ ' + (result.message || 'تم تفعيل الكود') + ' — خصم ' + Number(result.discount_percent) + '% على المنتجات المؤهلة.';
     renderCart();
 }
 // تحميل بيانات حساب الزبون
