@@ -4272,3 +4272,73 @@ html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-
   z-index:2;
 }
 #notificationsUnreadBadge[hidden]{display:none!important}
+
+
+/* Wholesale account: readable status and merchant information */
+#accountSection #wholesaleStatus.wholesale-status-message{
+  display:block!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  margin:0 0 14px!important;
+  padding:15px 16px!important;
+  border:1px solid #4da8df!important;
+  border-radius:14px!important;
+  background:#123f67!important;
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:16px!important;
+  font-weight:900!important;
+  line-height:1.9!important;
+  text-align:right!important;
+  opacity:1!important;
+  text-shadow:none!important;
+}
+#accountSection #wholesaleStatus.wholesale-status-approved{border-color:#24c78a!important;background:#0b493f!important}
+#accountSection #wholesaleStatus.wholesale-status-pending{border-color:#ffd43b!important;background:#4b3b0b!important}
+#accountSection #wholesaleStatus.wholesale-status-rejected{border-color:#ff8585!important;background:#54252c!important}
+#accountSection #wholesaleDetails{
+  display:grid!important;
+  grid-template-columns:1fr 1fr!important;
+  gap:9px!important;
+  margin:0 0 16px!important;
+  padding:14px!important;
+  border:1px solid #397eaa!important;
+  border-radius:15px!important;
+  background:#082b4a!important;
+  color:#fff!important;
+}
+#accountSection .wholesale-details-title{
+  grid-column:1/-1!important;
+  margin:0 0 3px!important;
+  color:#ffd43b!important;
+  font-size:17px!important;
+  font-weight:900!important;
+}
+#accountSection .wholesale-detail-row{
+  display:flex!important;
+  flex-direction:column!important;
+  gap:5px!important;
+  min-width:0!important;
+  padding:10px!important;
+  border:1px solid #285b80!important;
+  border-radius:10px!important;
+  background:#123f67!important;
+}
+#accountSection .wholesale-detail-label{
+  color:#bcd9ef!important;
+  font-size:12px!important;
+  font-weight:700!important;
+}
+#accountSection .wholesale-detail-value{
+  color:#fff!important;
+  -webkit-text-fill-color:#fff!important;
+  font-size:14px!important;
+  font-weight:900!important;
+  line-height:1.6!important;
+  overflow-wrap:anywhere!important;
+}
+@media(max-width:600px){
+  #accountSection #wholesaleDetails{grid-template-columns:1fr!important;padding:11px!important}
+  #accountSection .wholesale-details-title{font-size:16px!important}
+  #accountSection .wholesale-detail-row{padding:9px 11px!important}
+}
