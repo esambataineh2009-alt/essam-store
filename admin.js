@@ -1209,7 +1209,7 @@ function goToPanel(panelId) {
     if (panelId === 'loyaltyPanel') {
         loadLoyaltyAdmin();
     }
-    if (panelId === 'discountCodesPanel') loadDiscountCampaigns();
+    if (panelId === 'discountCodesPanel') { loadDiscountCampaigns(); searchDiscountCustomers(); }
 }
 
 
