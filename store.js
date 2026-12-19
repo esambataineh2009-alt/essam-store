@@ -2248,17 +2248,26 @@ async function loadStoreInbox() {
 }
 
 async function openStoreNotification(id, url) {
-    const { data: { user } } = await sb.auth.getUser();
-    if (!user) return;
+    const { data: { user }, error: authError } = await sb.auth.getUser();
+    if (authError || !user) return;
+
+    // Save the read receipt first so the unread badge is recalculated immediately.
     const { error } = await sb.from('store_notification_reads').upsert({
-        notification_id: id, user_id: user.id, read_at: new Date().toISOString()
+        notification_id: Number(id),
+        user_id: user.id,
+        read_at: new Date().toISOString()
     }, { onConflict: 'notification_id,user_id' });
+
     if (error) {
         console.error('Mark notification read failed:', error);
+        alert('تعذر تحديث حالة الإشعار. حاول مرة ثانية.');
         return;
     }
+
     await loadStoreInbox();
-    if (typeof url === 'string' && url.startsWith('/')) {
+
+    // A root link needs no navigation; keep the inbox open after reading.
+    if (typeof url === 'string' && url.startsWith('/') && url !== '/') {
         window.location.href = url;
     }
 }
