@@ -34,7 +34,7 @@
     'اعرض كودك وانسخه لاستخدامه عند الطلب':'View and copy your code to use when ordering','🎁 كود الخصم الخاص بك':'🎁 Your Discount Code',
     '📋 نسخ الكود':'📋 Copy Code','الإشعارات':'Notifications','تنبيهات الطلبات والعروض':'Order and offer notifications',
     'تابع صفحة طلباتي لمعرفة آخر تحديثات طلباتك والعروض.':'Visit My Orders to see the latest order and offer updates.',
-    'اللغة':'Language','العربية':'Arabic','مركز المساعدة':'Help Center','الأسئلة الشائعة والدعم':'Frequently asked questions and support',
+    'اللغة':'Language','اختر لغة المتجر':'Choose store language','العربية':'Arabic','مركز المساعدة':'Help Center','الأسئلة الشائعة والدعم':'Frequently asked questions and support',
     '🚪 تسجيل الخروج':'🚪 Log Out','أنت تتصفح كضيف':'You are browsing as a guest',
     'سجّل الدخول لحفظ عناوينك ومتابعة طلباتك.':'Log in to save your addresses and track your orders.',
     'تسجيل الدخول':'Log In','إنشاء حساب':'Create Account','✉️ البريد الإلكتروني':'✉️ Email Address','🔒 كلمة المرور':'🔒 Password',
