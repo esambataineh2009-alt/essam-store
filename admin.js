@@ -1593,8 +1593,18 @@ if (pushSendForm) {
         throw new Error(detail);
       }
       if (data?.error) throw new Error(data.error);
-      message.textContent = 'تم إرسال الإشعار. وصل بنجاح إلى ' + Number(data?.sent || 0) +
-        ' جهاز، وتعذر الإرسال إلى ' + Number(data?.failed || 0) + ' جهاز.';
+      const sentCount = Number(data?.sent || 0);
+      const failedCount = Number(data?.failed || 0);
+      if (sentCount > 0 && failedCount === 0) {
+        message.textContent = 'تم إرسال الإشعار بنجاح إلى ' + sentCount + ' جهاز ✅';
+      } else if (sentCount === 0 && failedCount > 0) {
+        const reasons = Array.isArray(data?.failureDetails)
+          ? data.failureDetails.map(item => item.statusCode ? (item.statusCode + ': ' + item.message) : item.message).join(' | ')
+          : '';
+        message.textContent = 'لم يصل الإشعار لأي جهاز. فشل ' + failedCount + ' جهاز. ' + reasons;
+      } else {
+        message.textContent = 'وصل الإشعار إلى ' + sentCount + ' جهاز، وتعذر الإرسال إلى ' + failedCount + ' جهاز.';
+      }
       pushSendForm.reset();
       document.getElementById('pushUrl').value = '/';
     } catch (error) {
