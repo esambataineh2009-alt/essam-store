@@ -1359,6 +1359,7 @@ async function loadCustomerDiscountCode(profile) {
     const card = document.getElementById('myDiscountCodeCard');
     const list = document.getElementById('myDiscountCodeList');
     const checkoutBox = document.getElementById('customerDiscountCodeBox');
+    const accountCodeSection = document.getElementById('discountCodeAccordion');
     const codeMessage = document.getElementById('discountCodeMessage');
     if (!card || !list) return;
     if (checkoutBox) checkoutBox.hidden = false;
@@ -1366,18 +1367,21 @@ async function loadCustomerDiscountCode(profile) {
     const { data, error } = await sb.rpc('get_my_discount_code');
     if (error) {
         card.hidden = true;
+        if (accountCodeSection) accountCodeSection.hidden = true;
         console.error('Discount codes load:', error);
         return;
     }
     const codes = data || [];
     if (!codes.length) {
         card.hidden = true;
+        if (accountCodeSection) accountCodeSection.hidden = true;
         list.innerHTML = '<p>لا توجد أكواد خصم متاحة لحسابك حالياً.</p>';
         if (codeMessage) codeMessage.textContent = 'إذا وصلك كود خصم، أدخله هنا واضغط تطبيق.';
         return;
     }
 
     card.hidden = false;
+    if (accountCodeSection) accountCodeSection.hidden = false;
     list.replaceChildren();
     codes.forEach((item, index) => {
         const wrapper = document.createElement('div');
