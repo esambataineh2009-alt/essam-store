@@ -2173,7 +2173,24 @@ async function enableStorePushNotifications() {
         if (button) button.hidden = true;
     } catch (error) {
         console.error('Push subscription failed:', error);
-        say('تعذر تفعيل الإشعارات: ' + (error.message || 'حاول مرة أخرى.'));
+        let detail = error?.message || 'حاول مرة أخرى.';
+        // Supabase FunctionsHttpError keeps the server response in error.context.
+        try {
+            if (error?.context && typeof error.context.text === 'function') {
+                const responseText = await error.context.text();
+                if (responseText) {
+                    try {
+                        const payload = JSON.parse(responseText);
+                        detail = payload.error || payload.message || responseText;
+                    } catch {
+                        detail = responseText;
+                    }
+                }
+            }
+        } catch (readError) {
+            console.warn('Could not read push error response:', readError);
+        }
+        say('تعذر تفعيل الإشعارات: ' + detail);
     } finally {
         if (button) button.disabled = false;
     }
