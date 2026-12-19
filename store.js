@@ -854,10 +854,12 @@ function renderCart() {
     if (redeemMessage) redeemMessage.textContent = validRedemption || requestedPoints === 0 ? '' :
         'النقاط غير صالحة أو رصيدك غير كافٍ أو قيمة الخصم أكبر من الطلب.';
 
-    const codeText = document.getElementById('discountCodeInput')?.value.trim() || '';
-    const eligibleForCode = codeText ? entries.reduce((sum, item) =>
-        sum + (getProductDiscount(item.product) === 0 ? finalPrice(item.product) * item.qty : 0), 0) : 0;
-    const codeDiscount = Math.round(eligibleForCode * 0.20 * 100) / 100;
+    const codeInput = document.getElementById('discountCodeInput');
+    const codeText = codeInput?.value.trim() || '';
+    const codeIsKnown = Boolean(codeText && codeInput?.dataset.validCode && codeText.toUpperCase() === codeInput.dataset.validCode);
+    const codePercent = codeIsKnown ? Number(codeInput.dataset.discountPercent || 0) : 0;
+    const eligibleForCode = codeIsKnown ? entries.reduce((sum, item) => sum + (getProductDiscount(item.product) === 0 ? finalPrice(item.product) * item.qty : 0), 0) : 0;
+    const codeDiscount = Math.round(eligibleForCode * codePercent / 100 * 100) / 100;
     const finalTotal = Math.max(0, productsTotal - codeDiscount - pointsDiscount);
 
     const setText = (id, value) => { const element = document.getElementById(id); if (element) element.textContent = value; };
@@ -874,9 +876,8 @@ function renderCart() {
     const pointsBalance = document.getElementById('cartPointsBalance');
     if (pointsBalance) pointsBalance.textContent = String(availableLoyaltyPoints || 0);
     const codeMessage = document.getElementById('discountCodeMessage');
-    if (codeMessage) codeMessage.textContent = codeText
-        ? (codeDiscount > 0 ? 'خصم تقديري: ' + money(codeDiscount) + ' د.أ، وسيتم التحقق من الكود عند إرسال الطلب.' : 'لا توجد منتجات مؤهلة لهذا الخصم.')
-        : '';
+    if (codeMessage && codeText && !codeIsKnown) codeMessage.textContent = 'هذا ليس كود الخصم الشخصي المسجل لحسابك. راجع الكود الظاهر في حسابي.';
+    else if (codeMessage && codeIsKnown) codeMessage.textContent = codeDiscount > 0 ? 'خصم ' + codePercent + '% تقديرياً: ' + money(codeDiscount) + ' د.أ على المنتجات المؤهلة.' : 'لا توجد منتجات مؤهلة لهذا الخصم.';
 
     const badge = document.getElementById('floatingCartCount');
     if (badge) badge.textContent = String(count);
@@ -1360,18 +1361,23 @@ async function loadCustomerDiscountCode(profile) {
     const statusEl = document.getElementById('myDiscountCodeStatus');
     const checkoutBox = document.getElementById('customerDiscountCodeBox');
     const accountCodeSection = document.getElementById('discountCodeAccordion');
+    const input = document.getElementById('discountCodeInput');
+    const codeMessage = document.getElementById('discountCodeMessage');
     if (!card) return;
-    if (profile?.account_type === 'wholesale' && profile?.merchant_status === 'approved') {
+    if (profile?.account_type === 'wholesale') {
         card.hidden = true;
         if (accountCodeSection) accountCodeSection.hidden = true;
         if (checkoutBox) checkoutBox.hidden = true;
+        if (input) { input.value = ''; input.disabled = false; delete input.dataset.validCode; delete input.dataset.discountPercent; }
         return;
     }
+    if (checkoutBox) checkoutBox.hidden = false;
+    if (codeMessage) codeMessage.textContent = 'أدخل كود الخصم الشخصي الظاهر في حسابي. الكود صالح للاستخدام مرة واحدة.';
     const { data, error } = await sb.rpc('get_my_discount_code');
     if (error || !data?.length) {
         card.hidden = true;
         if (accountCodeSection) accountCodeSection.hidden = true;
-        if (checkoutBox) checkoutBox.hidden = true;
+        if (input) { input.value = ''; input.disabled = false; delete input.dataset.validCode; delete input.dataset.discountPercent; }
         console.error('Discount code load:', error);
         return;
     }
@@ -1380,16 +1386,21 @@ async function loadCustomerDiscountCode(profile) {
     if (accountCodeSection) accountCodeSection.hidden = false;
     if (checkoutBox) checkoutBox.hidden = false;
     codeEl.textContent = item.code;
-    statusEl.textContent = item.used_at ? 'تم استخدام الكود مسبقاً.' : 'متاح للاستخدام مرة واحدة عند إتمام الطلب.';
-    const input = document.getElementById('discountCodeInput');
-    if (input && item.used_at) input.disabled = true;
+    statusEl.textContent = item.used_at ? 'تم استخدام الكود مسبقاً.' : 'كودك جاهز! تم إدخاله تلقائياً ويمكن استخدامه مرة واحدة.';
+    if (input) {
+        input.dataset.validCode = String(item.code || '').trim().toUpperCase();
+        input.dataset.discountPercent = String(Number(item.discount_percent || 0));
+        input.value = item.used_at ? '' : item.code;
+        input.disabled = Boolean(item.used_at);
+    }
+    if (codeMessage) codeMessage.textContent = item.used_at ? 'تم استخدام كود الخصم الخاص بك مسبقاً.' : 'تم تفعيل كودك تلقائياً بخصم ' + Number(item.discount_percent || 0) + '% على المنتجات المؤهلة.';
     const copy = document.getElementById('copyMyDiscountCode');
     if (copy) copy.onclick = async () => {
         try { await navigator.clipboard.writeText(item.code); copy.textContent = 'تم نسخ الكود'; }
         catch (_) { alert('الكود: ' + item.code); }
     };
+    renderCart();
 }
-
 // تحميل بيانات حساب الزبون
 async function loadCustomerProfile() {
     const { data: { user }, error: userError } = await sb.auth.getUser();
