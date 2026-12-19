@@ -4250,3 +4250,25 @@ html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-
   white-space:pre-wrap !important;
   overflow-wrap:anywhere !important;
 }
+
+
+/* Unread count badge on the notifications accordion icon */
+.account-notifications-icon{position:relative;display:inline-flex;align-items:center;justify-content:center}
+#notificationsUnreadBadge{
+  position:absolute;
+  top:-9px;
+  right:-10px;
+  min-width:19px;
+  height:19px;
+  padding:0 4px;
+  box-sizing:border-box;
+  border-radius:20px;
+  background:#e53935;
+  color:#fff;
+  font-size:12px;
+  line-height:19px;
+  text-align:center;
+  font-weight:900;
+  z-index:2;
+}
+#notificationsUnreadBadge[hidden]{display:none!important}
