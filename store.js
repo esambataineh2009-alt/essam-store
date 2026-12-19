@@ -1439,31 +1439,59 @@ document.getElementById('orderShopName').value =
     document.getElementById('wholesaleCity').value =
         data.city || '';
 
-    if (data.merchant_status === 'approved') {
-        wholesaleStatus.textContent =
-            '✅ تمت الموافقة على حسابك كتاجر جملة.';
+    const merchantState = data.merchant_status || 'none';
+    const merchantStateLabels = {
+        approved: 'حساب تاجر جملة مفعل',
+        pending: 'طلبك قيد المراجعة',
+        rejected: 'تم رفض طلب تاجر الجملة',
+        none: 'لم يتم تقديم طلب جملة بعد'
+    };
 
+    if (merchantState === 'approved') {
+        wholesaleStatus.textContent = '✅ تمت الموافقة على حسابك كتاجر جملة، وأسعار الجملة متاحة لحسابك.';
         wholesaleForm.hidden = true;
-
-    } else if (data.merchant_status === 'pending') {
-        wholesaleStatus.textContent =
-            '⏳ طلبك قيد المراجعة، بانتظار موافقة الإدارة.';
-
+    } else if (merchantState === 'pending') {
+        wholesaleStatus.textContent = '⏳ وصل طلبك بنجاح، والإدارة تراجعه حالياً. ستظهر أسعار الجملة بعد الموافقة.';
         wholesaleForm.hidden = true;
-
-    } else if (data.merchant_status === 'rejected') {
-        wholesaleStatus.textContent =
-            '❌ تم رفض الطلب. يمكنك تعديل البيانات وإعادة التقديم.';
-
+    } else if (merchantState === 'rejected') {
+        wholesaleStatus.textContent = '❌ لم تتم الموافقة على الطلب. راجع بياناتك وعدّلها ثم أعد التقديم.';
         wholesaleForm.hidden = false;
-
     } else {
-        wholesaleStatus.textContent =
-            'يمكنك التقديم للحصول على أسعار الجملة.';
-
+        wholesaleStatus.textContent = 'يمكنك التسجيل كتاجر جملة للاستفادة من أسعار التجار.';
         wholesaleForm.hidden = false;
     }
 
+    wholesaleStatus.className = 'wholesale-status-message wholesale-status-' + merchantState;
+    const wholesaleDetails = document.getElementById('wholesaleDetails');
+    wholesaleDetails.replaceChildren();
+
+    const detailsTitle = document.createElement('h4');
+    detailsTitle.className = 'wholesale-details-title';
+    detailsTitle.textContent = 'معلومات حسابك التجاري';
+    wholesaleDetails.appendChild(detailsTitle);
+
+    const detailRows = [
+        ['اسم التاجر', data.full_name],
+        ['البريد الإلكتروني', user.email],
+        ['رقم الهاتف', data.phone],
+        ['اسم المحل', data.store_name],
+        ['المدينة', data.city],
+        ['حالة الحساب', merchantStateLabels[merchantState] || 'غير محددة']
+    ];
+
+    detailRows.forEach(([label, value]) => {
+        if (value === null || value === undefined || String(value).trim() === '') return;
+        const row = document.createElement('div');
+        row.className = 'wholesale-detail-row';
+        const name = document.createElement('span');
+        name.className = 'wholesale-detail-label';
+        name.textContent = label;
+        const content = document.createElement('strong');
+        content.className = 'wholesale-detail-value';
+        content.textContent = String(value);
+        row.append(name, content);
+        wholesaleDetails.appendChild(row);
+    });
     await loadCustomerDiscountCode(data);
     await loadCustomerOrders();
     await loadCustomerLoyaltyPoints(user.id);
