@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=21">
+<link rel="stylesheet" href="style.css?v=22">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -160,25 +160,26 @@
 <!-- صفحة حسابي - التصميم المطابق للمرجع -->
 <section id="accountSection" class="store-page account-section" hidden>
 
-    <!-- بانر الحساب -->
-    <div class="account-hero">
-        <div class="account-hero-icon">👤</div>
-        <div class="account-hero-content">
-            <span class="account-eyebrow">حساب الزبون</span>
-            <h2>حسابي</h2>
-            <p>إدارة حسابك وبياناتك بسهولة</p>
-        </div>
-    </div>
+    <div class="account-page-title"><h2>حسابي</h2></div>
 
     <div class="account-box">
 
         <p id="accountMessage" role="status"></p>
 
-        <!-- تسجيل الدخول -->
+        <!-- بطاقة الزائر وتسجيل الدخول -->
         <div id="accountLogin" class="account-panel account-login-panel">
-            <h3>🔐 تسجيل الدخول</h3>
-
-            <form id="customerLoginForm">
+            <div class="account-guest-card">
+                <div class="account-menu-icon">♙</div>
+                <div class="account-guest-copy">
+                    <h3>أنت تتصفح كضيف</h3>
+                    <p>سجّل الدخول لحفظ عناوينك ومتابعة طلباتك.</p>
+                </div>
+                <div class="account-guest-actions">
+                    <button type="button" id="accountLoginTrigger" onclick="document.getElementById('customerLoginForm').hidden=false;this.hidden=true;document.getElementById('loginEmail').focus()">تسجيل الدخول</button>
+                    <button type="button" id="showSignup" class="account-secondary">إنشاء حساب</button>
+                </div>
+            </div>
+            <form id="customerLoginForm" hidden>
 
                 <label for="loginEmail">✉️ البريد الإلكتروني</label>
                 <input type="email" id="loginEmail"
@@ -191,12 +192,59 @@
                 <button type="submit">تسجيل الدخول ←</button>
             </form>
 
-            <p class="account-switch-text">ما عندك حساب؟</p>
-
-            <button type="button" id="showSignup" class="account-secondary">
-                إنشاء حساب جديد ✚
-            </button>
         </div>
+
+        <!-- قائمة إعدادات وخدمات الحساب -->
+        <div class="account-menu-card">
+            <button type="button" class="account-menu-row" onclick="openAccountWholesale()">
+                <span class="account-menu-icon">▤</span>
+                <span class="account-menu-copy"><strong>طلب حساب جملة</strong><small>سجّل الدخول لتقديم الطلب</small></span>
+                <span class="account-menu-arrow">‹</span>
+            </button>
+            <details class="account-menu-details">
+                <summary class="account-menu-row">
+                    <span class="account-menu-icon">▣</span>
+                    <span class="account-menu-copy"><strong>طرق الدفع</strong><small>الدفع عند الاستلام مفعل</small></span>
+                    <span class="account-menu-arrow">‹</span>
+                </summary>
+                <div class="account-menu-detail-body">يمكنك الدفع عند استلام طلبك من المتجر.</div>
+            </details>
+            <details class="account-menu-details">
+                <summary class="account-menu-row">
+                    <span class="account-menu-icon">♡</span>
+                    <span class="account-menu-copy"><strong>المفضلة</strong><small>المنتجات التي ترغب بالرجوع إليها</small></span>
+                    <span class="account-menu-arrow">‹</span>
+                </summary>
+                <div class="account-menu-detail-body">اضغط على علامة القلب على بطاقة المنتج للاحتفاظ به ضمن المفضلة.</div>
+            </details>
+            <details class="account-menu-details">
+                <summary class="account-menu-row">
+                    <span class="account-menu-icon">♧</span>
+                    <span class="account-menu-copy"><strong>الإشعارات</strong><small>تنبيهات الطلبات والعروض</small></span>
+                    <span class="account-menu-arrow">‹</span>
+                </summary>
+                <div class="account-menu-detail-body">تابع صفحة طلباتي لمعرفة آخر تحديثات طلباتك.</div>
+            </details>
+        </div>
+
+        <div class="account-menu-card account-preferences-card">
+            <div class="account-menu-row account-static-row">
+                <span class="account-menu-icon">◎</span>
+                <span class="account-menu-copy"><strong>اللغة</strong><small>العربية</small></span>
+                <span class="account-menu-arrow">↔</span>
+            </div>
+            <label class="account-menu-row account-theme-row">
+                <span class="account-menu-icon">☾</span>
+                <span class="account-menu-copy"><strong>الوضع الداكن</strong></span>
+                <input id="accountThemeToggle" type="checkbox" checked aria-label="تفعيل الوضع الداكن">
+            </label>
+        </div>
+
+        <a class="account-menu-card account-help-row" href="https://wa.me/962781399164?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9" target="_blank" rel="noopener">
+            <span class="account-menu-icon">ⓘ</span>
+            <span class="account-menu-copy"><strong>مركز المساعدة</strong></span>
+            <span class="account-menu-arrow">‹</span>
+        </a>
 
         <!-- إنشاء حساب -->
         <div id="accountSignup" class="account-panel" hidden>
