@@ -4078,3 +4078,7 @@ html[dir="ltr"] .account-menu-row{direction:ltr}
 html[dir="ltr"] input,html[dir="ltr"] textarea,html[dir="ltr"] select{direction:ltr;text-align:left}
 html[dir="ltr"] .account-accordion-content label{text-align:left!important}
 html[dir="ltr"] .section-heading,html[dir="ltr"] .cart-heading,html[dir="ltr"] .toolbar{direction:ltr}
+
+/* Keep Arabic product and category names readable when the interface is English */
+html[dir="ltr"] .product-card,html[dir="ltr"] .product-item,html[dir="ltr"] .category-card,html[dir="ltr"] .category-item{direction:rtl}
+html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-align:right}
