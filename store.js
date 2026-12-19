@@ -1201,12 +1201,16 @@ const accountMessage = document.getElementById('accountMessage');
 document.getElementById('showSignup').onclick = () => {
     accountLogin.hidden = true;
     accountSignup.hidden = false;
+    document.getElementById('customerLoginForm').hidden = true;
+    document.getElementById('accountLoginTrigger').hidden = false;
     accountMessage.textContent = '';
 };
 
 document.getElementById('showLogin').onclick = () => {
     accountSignup.hidden = true;
     accountLogin.hidden = false;
+    document.getElementById('customerLoginForm').hidden = true;
+    document.getElementById('accountLoginTrigger').hidden = false;
     accountMessage.textContent = '';
 };
 
