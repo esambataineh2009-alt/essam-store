@@ -1629,35 +1629,107 @@ async function deleteOrder(orderId) {
 }
 
 
-function printInvoice(orderId) {
- const orders=[...document.querySelectorAll('.order')]; const order=orders.find(el=>el.querySelector('h3')?.textContent.includes(`طلب #${orderId}`));
- if(!order){alert('لم يتم العثور على الفاتورة');return}
- const customer=order.querySelector('p')?.textContent.trim()||'';
- const date=order.querySelectorAll('p')[1]?.textContent.trim()||'';
- const status=order.querySelector('.status')?.textContent.trim()||'—';
- const rows=[...order.querySelectorAll('.order-items>div')].map((el,i)=>{const img=el.querySelector('img');const name=el.querySelector('b')?.textContent.trim()||'';const d=[...el.querySelectorAll('div div')].map(x=>x.textContent.trim());return [i+1,img?.src||'',name,d.find(x=>x.startsWith('الكمية:'))?.split(':').slice(1).join(':').trim()||'',d.find(x=>x.startsWith('سعر الوحدة بعد الخصم:'))?.split(':').slice(1).join(':').trim()||'',d.find(x=>x.startsWith('الإجمالي بعد الخصم:'))?.split(':').slice(1).join(':').trim()||'']});
- const total=order.querySelector('p:last-of-type')?.textContent.trim()||'';
- const w=window.open('','_blank');if(!w){alert('اسمح بفتح النوافذ المنبثقة للطباعة');return}
- w.document.write(`<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة ${orderId}</title><style>
- *{box-sizing:border-box}@page{size:A4;margin:4mm}body{margin:0;font-family:Tahoma,Arial;color:#061b35;background:#f4f8ff;font-size:16px}.sheet{height:289mm;display:flex;flex-direction:column;page-break-inside:avoid;break-inside:avoid}
- .sheet{border:1px solid #8fa9c8;border-radius:18px;padding:0 14px 14px;overflow:hidden;background:#f6faff}
- .head{margin:0 -14px 14px;padding:16px 18px;background:#05294f;color:#fff;border-bottom:6px solid #ffc400;display:flex;direction:ltr;justify-content:space-between;align-items:center;border-radius:0 0 22px 22px}
- .brand{direction:rtl;font-weight:bold;font-size:20px;line-height:1.4}.brand small{display:block;font-size:14px}.badge{background:linear-gradient(135deg,#ffe16a,#ffc000);color:#05294f;border-radius:32px;padding:8px 20px;font-size:23px;font-weight:bold}
- .meta{display:flex;direction:ltr;justify-content:space-between;gap:8px;margin-bottom:8px}.date{direction:rtl;background:#eaf3ff;border:1px solid #91a9c6;border-radius:25px;padding:9px;font-size:15px}.num{direction:rtl;background:#05294f;color:white;border-radius:25px;padding:9px 14px;font-weight:bold;font-size:16px}
- .boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box{border:1px solid #bdcbdc;border-radius:12px;overflow:hidden;min-height:105px}.box h3{margin:0;background:linear-gradient(90deg,#e5effb,#d9e7f6);padding:9px;font-size:16px}.box p{padding:10px;line-height:1.6;margin:0;font-weight:bold;font-size:16px}
- .state{text-align:center;margin:10px;font-weight:bold;font-size:17px}.state span{background:#08752b;color:white;border-radius:25px;padding:6px 14px}
- table{width:100%;border-collapse:collapse;margin:10px 0;border:1px solid #bdcbdc;font-size:15px}th{background:#06264a;color:white;padding:9px;font-size:16px}td{border:1px solid #bdcbdc;padding:8px;text-align:center;font-weight:bold;font-size:15px}tr:nth-child(even){background:#e7f1fc}.prod{display:flex;align-items:center;text-align:right;gap:8px}.prod img{width:48px;height:48px;object-fit:contain}
- .summary{width:84%;margin-right:auto;background:#05294f;color:white;border-radius:18px;padding:10px;margin-top:12px}.line{display:flex;justify-content:space-between;padding:9px;font-size:17px;font-weight:bold}.final{background:linear-gradient(90deg,#ffe16a,#ffc000);color:#071d3b;border-radius:12px;font-size:19px}
- .foot{margin:auto -14px -14px;padding:24px 18px;background:#05294f;border-top:6px solid #ffc000;border-radius:45% 45% 0 0 / 18% 18% 0 0;text-align:center;color:white;font-size:20px;font-weight:bold}
- @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}</style></head><body><main class="sheet">
- <header class="head"><div class="brand">🛒 توزيعات عصام البطاينه<small>للأدوات الكهربائية والإنارة</small></div><div class="badge">فاتورة ▤</div></header>
- <div class="meta"><div class="date">${date}</div><div class="num">رقم الطلب: ${orderId} ▤</div></div>
- <div class="boxes"><section class="box"><h3>🏬 بيانات المحل</h3><p style="text-align:center;font-size:18px">توزيعات عصام البطاينه<br><span style="color:#ffc000">━━━━━━</span></p></section><section class="box"><h3>👤 بيانات الزبون</h3><p>${customer}</p></section></div>
- <div class="state">حالة الطلب: <span>${status}</span></div>
- <table><thead><tr><th>#</th><th>المنتج</th><th>الكمية</th><th>سعر الوحدة بعد الخصم</th><th>الإجمالي بعد الخصم</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${x[0]}</td><td><div class="prod"><img src="${x[1]}"><span>${x[2]}</span></div></td><td>${x[3]}</td><td>${x[4]}</td><td>${x[5]}</td></tr>`).join('')}</tbody></table>
- <div class="summary"><div class="line"><span>إجمالي الأصناف:</span><span>${total.replace('المجموع:','').trim()}</span></div><div class="line final"><span>المجموع النهائي:</span><span>${total.replace('المجموع:','').trim()}</span></div></div>
- <footer class="foot">✦ شكراً لثقتكم بنا ✦</footer></main><script>window.onload=()=>window.print();<\/script></body></html>`);
- w.document.close();
+async function printInvoice(orderId) {
+    const { data: order, error: orderError } = await sb
+        .from('orders')
+        .select('*,order_items(*,products(image_url,discount_percent,offer_discount_percent,offer_start_at,offer_end_at))')
+        .eq('id', orderId)
+        .single();
+    if (orderError || !order) {
+        alert('تعذر تحميل بيانات الفاتورة: ' + (orderError?.message || 'الطلب غير موجود'));
+        return;
+    }
+
+    const productIds = (order.order_items || []).map(item => item.product_id).filter(Boolean);
+    const [{ data: profile }, { data: wholesaleRows }, { data: pointRows }] = await Promise.all([
+        order.user_id
+            ? sb.from('customer_profiles').select('account_type,merchant_status').eq('id', order.user_id).maybeSingle()
+            : Promise.resolve({ data: null }),
+        productIds.length
+            ? sb.from('product_wholesale_prices').select('product_id,wholesale_price').in('product_id', productIds)
+            : Promise.resolve({ data: [] }),
+        sb.from('loyalty_points_ledger').select('entry_type,points').eq('order_id', orderId)
+    ]);
+
+    const wholesalePrices = new Map((wholesaleRows || []).map(row => [Number(row.product_id), Number(row.wholesale_price)]));
+    const isApprovedWholesale = profile?.account_type === 'wholesale' && profile?.merchant_status === 'approved';
+    let correctedOldWholesalePrices = false;
+
+    const rows = (order.order_items || []).map((item, index) => {
+        const product = item.products || {};
+        const storedUnit = Number(item.price || 0);
+        const wholesalePrice = wholesalePrices.get(Number(item.product_id));
+        const now = Date.now();
+        const offerStart = product.offer_start_at ? Date.parse(product.offer_start_at) : NaN;
+        const offerEnd = product.offer_end_at ? Date.parse(product.offer_end_at) : NaN;
+        const activeOffer = Number(product.offer_discount_percent || 0) > 0 &&
+            Number.isFinite(offerStart) && Number.isFinite(offerEnd) && now >= offerStart && now < offerEnd;
+        const discountPercent = activeOffer ? Number(product.offer_discount_percent || 0) : Number(product.discount_percent || 0);
+        const needsLegacyWholesaleDiscount = isApprovedWholesale &&
+            Number.isFinite(wholesalePrice) && discountPercent > 0 &&
+            Math.abs(storedUnit - wholesalePrice) < 0.011;
+        const unitPrice = needsLegacyWholesaleDiscount
+            ? Math.round(wholesalePrice * (1 - discountPercent / 100) * 100) / 100
+            : storedUnit;
+        if (needsLegacyWholesaleDiscount) correctedOldWholesalePrices = true;
+        const quantity = Number(item.quantity || 0);
+        return {
+            number: index + 1,
+            image: product.image_url || '',
+            name: item.product_name || '',
+            quantity,
+            unitPrice,
+            subtotal: Math.round(unitPrice * quantity * 100) / 100,
+            discountPercent: needsLegacyWholesaleDiscount ? discountPercent : 0
+        };
+    });
+
+    const redeemedPoints = (pointRows || [])
+        .filter(row => row.entry_type === 'redeem' && Number(row.points) < 0)
+        .reduce((sum, row) => sum + Math.abs(Number(row.points)), 0);
+    const pointsValue = redeemedPoints / 100;
+    const lineTotal = rows.reduce((sum, row) => sum + row.subtotal, 0);
+    const finalTotal = correctedOldWholesalePrices
+        ? Math.max(0, Math.round((lineTotal - pointsValue) * 100) / 100)
+        : Number(order.total || 0);
+
+    const customer = 'الاسم: ' + esc(order.customer_name || '') +
+        ' | الهاتف: ' + esc(order.phone || '') +
+        ' | العنوان: ' + esc(order.address || '—');
+    const date = new Date(order.created_at).toLocaleString('ar-JO');
+    const statusLabels = { new: 'جديد', processing: 'قيد التجهيز', completed: 'مكتمل', cancelled: 'ملغي' };
+    const status = statusLabels[order.status] || order.status || '—';
+    const rowsHtml = rows.map(row =>
+        '<tr><td>' + row.number + '</td><td><div class="prod">' +
+        (row.image ? '<img src="' + esc(row.image) + '">' : '') +
+        '<span>' + esc(row.name) + (row.discountPercent ? '<small class="discount">خصم ' + row.discountPercent + '%</small>' : '') +
+        '</span></div></td><td>' + row.quantity + '</td><td>' + row.unitPrice.toFixed(2) +
+        ' د.أ</td><td>' + row.subtotal.toFixed(2) + ' د.أ</td></tr>'
+    ).join('');
+
+    const w = window.open('', '_blank');
+    if (!w) {
+        alert('اسمح بفتح النوافذ المنبثقة للطباعة');
+        return;
+    }
+    w.document.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><title>فاتورة ' + esc(orderId) + '</title><style>' +
+        '*{box-sizing:border-box}@page{size:A4;margin:4mm}body{margin:0;font-family:Tahoma,Arial;color:#061b35;background:#f4f8ff;font-size:16px}.sheet{height:289mm;display:flex;flex-direction:column;page-break-inside:avoid;break-inside:avoid;border:1px solid #8fa9c8;border-radius:18px;padding:0 14px 14px;overflow:hidden;background:#f6faff}' +
+        '.head{margin:0 -14px 14px;padding:16px 18px;background:#05294f;color:#fff;border-bottom:6px solid #ffc400;display:flex;direction:ltr;justify-content:space-between;align-items:center;border-radius:0 0 22px 22px}.brand{direction:rtl;font-weight:bold;font-size:20px;line-height:1.4}.brand small{display:block;font-size:14px}.badge{background:linear-gradient(135deg,#ffe16a,#ffc000);color:#05294f;border-radius:32px;padding:8px 20px;font-size:23px;font-weight:bold}' +
+        '.meta{display:flex;direction:ltr;justify-content:space-between;gap:8px;margin-bottom:8px}.date{direction:rtl;background:#eaf3ff;border:1px solid #91a9c6;border-radius:25px;padding:9px;font-size:15px}.num{direction:rtl;background:#05294f;color:white;border-radius:25px;padding:9px 14px;font-weight:bold;font-size:16px}' +
+        '.boxes{display:grid;grid-template-columns:1fr 1fr;gap:8px}.box{border:1px solid #bdcbdc;border-radius:12px;overflow:hidden;min-height:105px}.box h3{margin:0;background:linear-gradient(90deg,#e5effb,#d9e7f6);padding:9px;font-size:16px}.box p{padding:10px;line-height:1.6;margin:0;font-weight:bold;font-size:16px}.state{text-align:center;margin:10px;font-weight:bold;font-size:17px}.state span{background:#08752b;color:white;border-radius:25px;padding:6px 14px}' +
+        'table{width:100%;border-collapse:collapse;margin:10px 0;border:1px solid #bdcbdc;font-size:14px}th{background:#06264a;color:white;padding:9px;font-size:15px}td{border:1px solid #bdcbdc;padding:8px;text-align:center;font-weight:bold;font-size:14px}tr:nth-child(even){background:#e7f1fc}.prod{display:flex;align-items:center;text-align:right;gap:8px}.prod img{width:48px;height:48px;object-fit:contain}.discount{display:block;color:#08752b;font-size:12px;margin-top:3px}' +
+        '.summary{width:84%;margin-right:auto;background:#05294f;color:white;border-radius:18px;padding:10px;margin-top:12px}.line{display:flex;justify-content:space-between;padding:9px;font-size:17px;font-weight:bold}.final{background:linear-gradient(90deg,#ffe16a,#ffc000);color:#071d3b;border-radius:12px;font-size:19px}.foot{margin:auto -14px -14px;padding:24px 18px;background:#05294f;border-top:6px solid #ffc000;border-radius:45% 45% 0 0 / 18% 18% 0 0;text-align:center;color:white;font-size:20px;font-weight:bold}@media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact}}' +
+        '</style></head><body><main class="sheet">' +
+        '<header class="head"><div class="brand">🛒 توزيعات عصام البطاينه<small>للأدوات الكهربائية والإنارة</small></div><div class="badge">فاتورة ▤</div></header>' +
+        '<div class="meta"><div class="date">' + date + '</div><div class="num">رقم الطلب: ' + esc(orderId) + ' ▤</div></div>' +
+        '<div class="boxes"><section class="box"><h3>🏬 بيانات المحل</h3><p style="text-align:center;font-size:18px">توزيعات عصام البطاينه<br><span style="color:#ffc000">━━━━━━</span></p></section><section class="box"><h3>👤 بيانات الزبون</h3><p>' + customer + '</p></section></div>' +
+        '<div class="state">حالة الطلب: <span>' + status + '</span></div>' +
+        '<table><thead><tr><th>#</th><th>المنتج</th><th>الكمية</th><th>سعر الوحدة بعد الخصم</th><th>الإجمالي بعد الخصم</th></tr></thead><tbody>' + rowsHtml + '</tbody></table>' +
+        '<div class="summary"><div class="line"><span>إجمالي الأصناف:</span><span>' + lineTotal.toFixed(2) + ' د.أ</span></div>' +
+        (pointsValue ? '<div class="line"><span>خصم النقاط:</span><span>-' + pointsValue.toFixed(2) + ' د.أ</span></div>' : '') +
+        '<div class="line final"><span>المجموع النهائي:</span><span>' + finalTotal.toFixed(2) + ' د.أ</span></div></div>' +
+        '<footer class="foot">✦ شكراً لثقتكم بنا ✦</footer></main><script>window.onload=()=>window.print();<\/script></body></html>');
+    w.document.close();
 }
 // الطلبيات الخاصة
 
