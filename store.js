@@ -43,6 +43,16 @@ function getProductDiscount(p) {
     return offer ? offer.percent : Number(p.discount_percent || 0);
 }
 
+// ترتيب العروض الأحدث أولاً حسب تاريخ بداية العرض، ثم رقم المنتج
+function sortOffersNewestFirst(products) {
+    return [...products].sort((a, b) => {
+        const aStart = Date.parse(a.offer_start_at || '') || 0;
+        const bStart = Date.parse(b.offer_start_at || '') || 0;
+        if (aStart !== bStart) return bStart - aStart;
+        return Number(b.id || 0) - Number(a.id || 0);
+    });
+}
+
 function finalPrice(p) {
     const discount = getProductDiscount(p);
 
@@ -360,7 +370,7 @@ function renderHomeCategorySections() {
     }).join('');
 
     const sections = [];
-    const offers = allProducts.filter(p => getProductDiscount(p) > 0 && (p.name + ' ' + (p.description || '')).toLowerCase().includes(query));
+    const offers = sortOffersNewestFirst(allProducts.filter(p => getProductDiscount(p) > 0 && (p.name + ' ' + (p.description || '')).toLowerCase().includes(query)));
     if (offers.length) {
         sections.push(`
             <section class="home-category-row" id="home-offers-section">
@@ -408,10 +418,10 @@ function selectOffers() {
 
     const q = document.getElementById('search').value.toLowerCase();
 
-    const offers = allProducts.filter(p =>
+    const offers = sortOffersNewestFirst(allProducts.filter(p =>
         getProductDiscount(p) > 0 &&
         (p.name + ' ' + (p.description || '')).toLowerCase().includes(q)
-    );
+    ));
 
     document.getElementById('products').innerHTML = offers.length
         ? offers.map(p => {
