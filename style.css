@@ -4018,3 +4018,51 @@ body.account-light-mode #accountSection .account-guest-copy h3 {color:#171717!im
  #accountSection .account-theme-row input:before{width:34px!important;height:34px!important}
  #accountSection .account-theme-row input:checked:before{transform:translateX(40px)!important}
 }
+
+
+/* حسابي - ترتيب نظيف مع أقسام قابلة للفتح */
+#accountSection [hidden]{display:none!important}
+#accountSection .account-profile-accordions{display:flex;flex-direction:column;gap:13px;margin:18px 0}
+#accountSection .account-profile-accordion{padding:0!important;overflow:hidden}
+#accountSection .account-profile-accordion>.account-menu-row,
+#accountSection .account-profile-accordion>summary.account-menu-row{
+ display:flex!important;min-height:82px!important;padding:12px 14px!important;
+ border:0!important;cursor:pointer!important;list-style:none!important
+}
+#accountSection .account-profile-accordion>summary::-webkit-details-marker{display:none}
+#accountSection .account-profile-accordion[open]>.account-menu-row,
+#accountSection .account-profile-accordion[open]>summary.account-menu-row{border-bottom:1px solid #367eaf!important}
+#accountSection .account-profile-accordion[open] .account-menu-arrow{transform:rotate(-90deg)}
+#accountSection .account-accordion-content{padding:14px!important;background:#041d38!important}
+#accountSection .account-accordion-content form{display:flex;flex-direction:column;gap:10px}
+#accountSection .account-accordion-content label{color:#fff!important;text-align:right!important;font-weight:800}
+#accountSection .account-accordion-content input{width:100%!important;box-sizing:border-box!important;min-height:52px!important;border:1px solid #8bb9dc!important;border-radius:13px!important;background:#10436b!important;color:#fff!important;padding:12px!important}
+#accountSection .account-accordion-content form button,
+#accountSection #myDiscountCodeCard button{min-height:50px!important;border:1px solid #ffe16a!important;border-radius:14px!important;background:linear-gradient(180deg,#ffdf39,#ffbd00)!important;color:#08213b!important;font-weight:900!important}
+#accountSection #loyaltyPointsCard{margin:0!important;padding:8px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#eef6ff!important}
+#accountSection #loyaltyPointsCard>p{color:#d4e3f2!important;line-height:1.8!important}
+#accountSection #loyaltyPointsCard h4{color:#ffd329!important}
+#accountSection .account-points-balance{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 0}
+#accountSection .account-points-balance strong{font-size:28px;color:#21c889}
+#accountSection .account-points-balance>span{color:#d5e4f2}
+#accountSection #myDiscountCodeCard{padding:16px!important;border:1px solid #328bc1!important;border-radius:16px!important;background:#0b3155!important;color:#fff!important}
+#accountSection #myDiscountCodeCard h3{margin:0 0 12px!important;color:#ffd329!important}
+#accountSection #myDiscountCodeValue{display:block;margin:10px 0;padding:16px 8px;border-radius:12px;background:#e7f0ff;color:#082b5c!important;text-align:center;font-size:23px;font-weight:900;letter-spacing:1px}
+#accountSection #myDiscountCodeStatus{color:#dceafa!important;line-height:1.7}
+#accountSection .account-welcome{display:flex!important;align-items:center!important;gap:16px!important;padding:20px!important;margin:18px 0!important;border:1px solid #e7c52c!important;border-radius:22px!important;background:linear-gradient(135deg,#0b3d68,#041d38)!important;color:#fff!important}
+#accountSection .account-avatar{display:flex;align-items:center;justify-content:center;flex:0 0 68px;height:68px;border-radius:50%;background:#ffcf24;font-size:38px}
+#accountSection .account-welcome-content{min-width:0}
+#accountSection .account-eyebrow,#accountSection .account-welcome h3{color:#ffd329!important}
+#accountSection .account-welcome h3{margin:4px 0!important;font-size:21px!important}
+#accountSection .account-welcome p{color:#e6eef8!important;overflow-wrap:anywhere}
+#accountSection .account-member-badge{display:inline-block;padding:6px 12px;border-radius:20px;background:#ffdf39;color:#08213b!important;font-weight:900}
+#accountSection .account-logout{width:100%;margin-top:14px!important}
+@media(max-width:600px){
+ #accountSection .account-profile-accordion>.account-menu-row,
+ #accountSection .account-profile-accordion>summary.account-menu-row{min-height:72px!important}
+ #accountSection .account-accordion-content{padding:11px!important}
+ #accountSection .account-welcome{padding:15px!important}
+ #accountSection .account-avatar{flex-basis:56px;height:56px;font-size:31px}
+ #accountSection .account-welcome h3{font-size:18px!important}
+ #accountSection #myDiscountCodeValue{font-size:19px}
+}
