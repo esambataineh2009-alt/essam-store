@@ -133,6 +133,7 @@
       while (walker.nextNode()) nodes.push(walker.currentNode);
       nodes.forEach(node => {
         if (!isProtected(node)) {
+          if (node.__arOriginal === undefined) node.__arOriginal = node.nodeValue;
           const next = translateText(node.nodeValue);
           if (next !== node.nodeValue) node.nodeValue = next;
         }
