@@ -95,7 +95,8 @@ async function loadAll() {
         loadSpecialOrders(),
         loadProducts(),
         loadCategoriesAdmin(),
-        loadWholesaleRequests()
+        loadWholesaleRequests(),
+        loadDiscountCampaigns()
     ]);
 }
 
@@ -1179,7 +1180,7 @@ function goToPanel(panelId) {
 
   const ids = [
  'homePanel','ordersPanel','specialOrdersPanel','productPanel','productsPanel',
- 'categoriesPanel','catalogPanel','wholesalePanel','loyaltyPanel','createMerchantPanel','pushPanel'
+ 'categoriesPanel','catalogPanel','wholesalePanel','loyaltyPanel','discountCodesPanel','createMerchantPanel','pushPanel'
 ];
 
 
@@ -1208,6 +1209,7 @@ function goToPanel(panelId) {
     if (panelId === 'loyaltyPanel') {
         loadLoyaltyAdmin();
     }
+    if (panelId === 'discountCodesPanel') loadDiscountCampaigns();
 }
 
 
@@ -1416,6 +1418,71 @@ async function rejectWholesale(id) {
 
     alert('تم رفض الطلب.');
     await loadWholesaleRequests();
+}
+
+
+
+/* إدارة أكواد الخصم للمفرق والجملة */
+async function loadDiscountCampaigns() {
+    const host = document.getElementById('discountCampaignList');
+    if (!host) return;
+    host.textContent = 'جارٍ تحميل الأكواد...';
+    const { data, error } = await sb.from('discount_campaigns').select('*').order('created_at', { ascending: false });
+    if (error) { host.textContent = 'تعذر تحميل الأكواد: ' + error.message; return; }
+    if (!data?.length) { host.innerHTML = '<p>لا توجد أكواد خصم حتى الآن.</p>'; return; }
+    host.innerHTML = data.map(c => {
+        const audience = c.audience_type === 'wholesale' ? 'تجار الجملة' : 'زبائن المفرق';
+        const expired = c.expires_at && new Date(c.expires_at) <= new Date();
+        const exhausted = c.max_uses !== null && Number(c.used_count) >= Number(c.max_uses);
+        const active = Boolean(c.is_active) && !expired && !exhausted;
+        const status = !c.is_active ? 'موقوف' : expired ? 'منتهي' : exhausted ? 'مكتمل الاستخدام' : 'فعال';
+        return \`
+          <article class="cartline" style="display:block;border:1px solid #dce5f0;border-radius:12px;margin:12px 0;padding:14px">
+            <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
+              <strong style="font-size:19px;letter-spacing:1px;color:#082b5c">\${esc(c.code)}</strong>
+              <span class="status" style="background:\${active?'#dcfce7':'#fee2e2'};color:\${active?'#166534':'#991b1b'}">\${status}</span>
+            </div>
+            <p style="margin:8px 0">الفئة: <b>\${audience}</b> | الخصم: <b>\${money(c.discount_percent)}%</b></p>
+            <p style="margin:5px 0">الاستخدامات: <b>\${Number(c.used_count)}</b> / <b>\${c.max_uses === null ? 'غير محدود' : Number(c.max_uses)}</b> | لكل حساب: <b>\${Number(c.per_user_limit)}</b></p>
+            <p style="margin:5px 0">الانتهاء: <b>\${c.expires_at ? new Date(c.expires_at).toLocaleString('ar-JO') : 'بدون تاريخ انتهاء'}</b></p>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+              <button type="button" class="small-btn secondary" onclick="toggleDiscountCampaign(\${c.id},\${!c.is_active})">\${c.is_active?'⏸ إيقاف الكود':'▶ تفعيل الكود'}</button>
+              <button type="button" class="small-btn reject-btn" onclick="deleteDiscountCampaign(\${c.id})">🗑 حذف</button>
+            </div>
+          </article>\`;
+    }).join('');
+}
+document.getElementById('discountCampaignForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const message = document.getElementById('discountCampaignMessage');
+    const code = document.getElementById('campaignCode').value.trim().toUpperCase().replace(/\s+/g,'');
+    const audience_type = document.getElementById('campaignAudience').value;
+    const discount_percent = Number(document.getElementById('campaignPercent').value);
+    const maxRaw = document.getElementById('campaignMaxUses').value;
+    const per_user_limit = Number(document.getElementById('campaignPerUserLimit').value || 1);
+    const expiryRaw = document.getElementById('campaignExpiry').value;
+    if (!/^[A-Z0-9_-]{3,32}$/.test(code)) { message.textContent = 'استخدم 3 إلى 32 حرفاً أو رقماً، بدون مسافات.'; return; }
+    if (!(discount_percent > 0 && discount_percent <= 100) || !(per_user_limit >= 1)) { message.textContent = 'تحقق من نسبة الخصم وعدد مرات الاستخدام.'; return; }
+    const payload = { code, audience_type, discount_percent, max_uses: maxRaw ? Number(maxRaw) : null, per_user_limit, expires_at: expiryRaw ? new Date(expiryRaw).toISOString() : null, is_active: true };
+    if (payload.max_uses !== null && (!Number.isInteger(payload.max_uses) || payload.max_uses < 1)) { message.textContent = 'عدد الاستخدامات يجب أن يكون رقماً صحيحاً أكبر من صفر.'; return; }
+    message.textContent = 'جارٍ إنشاء الكود...';
+    const { error } = await sb.from('discount_campaigns').insert(payload);
+    if (error) { message.textContent = error.code === '23505' ? 'هذا الكود موجود مسبقاً، اختر كوداً آخر.' : 'تعذر إنشاء الكود: ' + error.message; return; }
+    message.textContent = '✅ تم إنشاء كود الخصم بنجاح.';
+    e.target.reset();
+    document.getElementById('campaignPerUserLimit').value = '1';
+    await loadDiscountCampaigns();
+});
+async function toggleDiscountCampaign(id, is_active) {
+    const { error } = await sb.from('discount_campaigns').update({is_active}).eq('id',id);
+    if (error) { alert('تعذر تحديث الكود: ' + error.message); return; }
+    await loadDiscountCampaigns();
+}
+async function deleteDiscountCampaign(id) {
+    if (!confirm('هل تريد حذف كود الخصم؟')) return;
+    const { error } = await sb.from('discount_campaigns').delete().eq('id',id);
+    if (error) { alert('تعذر حذف الكود: ' + error.message); return; }
+    await loadDiscountCampaigns();
 }
 
 
