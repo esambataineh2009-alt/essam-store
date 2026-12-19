@@ -360,9 +360,9 @@ function renderHomeCategorySections() {
                 </div>
                 <label class="home-quantity-label" for="home-qty-${esc(String(p.id))}">الكمية المطلوبة</label>
                 <div class="home-quantity-control">
-                    <button type="button" aria-label="تقليل الكمية" onclick="changeHomeProductQty(${productId}, -1)">−</button>
+                    <button type="button" aria-label="تقليل الكمية" data-home-qty-change="${productId}" data-delta="-1">−</button>
                     <input id="home-qty-${esc(String(p.id))}" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="الكمية المطلوبة">
-                    <button type="button" aria-label="زيادة الكمية" onclick="changeHomeProductQty(${productId}, 1)">+</button>
+                    <button type="button" aria-label="زيادة الكمية" data-home-qty-change="${productId}" data-delta="1">+</button>
                 </div>
                 <button type="button" onclick='addHomeProductToCart(${productId})'>أضف للسلة</button>
             </article>
@@ -399,6 +399,24 @@ function renderHomeCategorySections() {
     });
 
     host.innerHTML = sections.length ? sections.join('') : '<p class="home-category-empty">لا توجد منتجات ضمن التصنيفات حالياً.</p>';
+
+    // ربط أزرار + و− مباشرة داخل بطاقات الصفحة الرئيسية بعد إعادة رسم المنتجات.
+    if (!host.dataset.quantityControlsBound) {
+        host.addEventListener('click', event => {
+            const button = event.target.closest('button[data-home-qty-change]');
+            if (!button || !host.contains(button)) return;
+            event.preventDefault();
+            event.stopPropagation();
+            const id = button.getAttribute('data-home-qty-change');
+            const delta = Number(button.getAttribute('data-delta'));
+            const input = host.querySelector('#home-qty-' + CSS.escape(id));
+            if (!input || !Number.isFinite(delta)) return;
+            const current = Math.max(1, parseInt(input.value, 10) || 1);
+            input.value = String(Math.max(1, current + delta));
+            input.dispatchEvent(new Event('change', { bubbles: true }));
+        });
+        host.dataset.quantityControlsBound = '1';
+    }
 }
 
 
