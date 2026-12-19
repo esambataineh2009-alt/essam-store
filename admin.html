@@ -226,6 +226,7 @@ hr{border-color:#2a8fc455!important}
 <a class="sidebar-link" href="#" onclick="goToPanel('catalogPanel');return false">📚 كتالوجات PDF</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('wholesalePanel');return false">🏪 تجار الجملة</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('loyaltyPanel');return false">⭐ نقاط الولاء</a>
+<a class="sidebar-link" href="#" onclick="goToPanel('discountCodesPanel');return false">🏷️ أكواد الخصم</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('pushPanel');return false">🔔 إشعارات الزبائن</a>
 <a class="sidebar-link" href="#" onclick="goToPanel('createMerchantPanel');return false">👤 إنشاء حساب تاجر</a>
 <a class="sidebar-link" href="index.html">🌐 واجهة المتجر</a>
@@ -434,6 +435,22 @@ hr{border-color:#2a8fc455!important}
         <div id="loyaltyAdminHistory">جارٍ تحميل الحركات...</div>
       </section>
 
+
+      <section class="panel" id="discountCodesPanel" hidden>
+        <button type="button" class="secondary" onclick="goToPanel('homePanel')">🏠 رجوع للرئيسية</button>
+        <div class="admin-head"><h2>🏷️ إنشاء وإدارة أكواد الخصم</h2><button type="button" class="secondary" onclick="loadDiscountCampaigns()">🔄 تحديث الأكواد</button></div>
+        <p>أنشئ أكواداً مستقلة لتجار الجملة أو زبائن المفرق. يتم التحقق من نوع الحساب وعدد مرات الاستخدام وتاريخ الانتهاء عند تطبيق الكود.</p>
+        <form id="discountCampaignForm" class="product-form">
+          <input id="campaignCode" maxlength="32" placeholder="كود الخصم، مثال: ESSAM10" required>
+          <select id="campaignAudience" required><option value="retail">زبائن المفرق</option><option value="wholesale">تجار الجملة</option></select>
+          <input id="campaignPercent" type="number" min="1" max="100" step="0.01" placeholder="نسبة الخصم % (مثلاً 10)" required>
+          <input id="campaignMaxUses" type="number" min="1" step="1" placeholder="العدد الإجمالي للاستخدامات (فارغ = بلا حد)">
+          <input id="campaignPerUserLimit" type="number" min="1" step="1" value="1" placeholder="مرات الاستخدام لكل حساب">
+          <label style="display:flex;flex-direction:column;gap:6px">تاريخ انتهاء الكود<input id="campaignExpiry" type="datetime-local"></label>
+          <button type="submit">➕ إنشاء كود الخصم</button><p id="discountCampaignMessage" style="grid-column:1/-1"></p>
+        </form>
+        <h3 style="margin-top:25px">الأكواد المنشأة</h3><div id="discountCampaignList">جارٍ تحميل الأكواد...</div>
+      </section>
       <!-- قسم طلبات تجار الجملة -->
       <section class="panel" id="wholesalePanel" hidden>
 
@@ -520,6 +537,6 @@ hr{border-color:#2a8fc455!important}
 
 <script src="config.js"></script>
 
-<script src="admin.js?v=18"></script>
+<script src="admin.js?v=19"></script>
 </body>
 </html>
