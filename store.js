@@ -2212,11 +2212,13 @@ document.getElementById('enablePushNotifications')?.addEventListener('click', en
 async function loadStoreInbox() {
     const list = document.getElementById('storeNotificationList');
     const badge = document.getElementById('accountUnreadBadge');
+    const notificationsBadge = document.getElementById('notificationsUnreadBadge');
     if (!list || !badge) return;
     const { data: { user }, error: authError } = await sb.auth.getUser();
     if (authError || !user) {
         list.innerHTML = '<p class="store-notification-empty">سجّل الدخول لعرض إشعارات حسابك.</p>';
         badge.hidden = true;
+        if (notificationsBadge) notificationsBadge.hidden = true;
         return;
     }
     const [{ data: notifications, error }, { data: reads, error: readError }] = await Promise.all([
@@ -2230,8 +2232,13 @@ async function loadStoreInbox() {
     }
     const readIds = new Set((reads || []).map(row => Number(row.notification_id)));
     const unread = (notifications || []).filter(item => !readIds.has(Number(item.id)));
-    badge.textContent = unread.length > 99 ? '99+' : String(unread.length);
+    const unreadLabel = unread.length > 99 ? '99+' : String(unread.length);
+    badge.textContent = unreadLabel;
     badge.hidden = unread.length === 0;
+    if (notificationsBadge) {
+        notificationsBadge.textContent = unreadLabel;
+        notificationsBadge.hidden = unread.length === 0;
+    }
     if (!notifications?.length) {
         list.innerHTML = '<p class="store-notification-empty">ما عندك إشعارات حالياً.</p>';
         return;
