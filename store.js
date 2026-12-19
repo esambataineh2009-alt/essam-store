@@ -1389,10 +1389,13 @@ async function loadCustomerDiscountCode(profile) {
         wrapper.style.cssText = 'background:#102f53;border:1px solid #4b91c4;border-radius:14px;padding:14px;margin:12px 0;text-align:center';
         const title = document.createElement('h3');
         title.textContent = '🎁 كود الخصم ' + (index + 1);
-        const code = document.createElement('p');
-        code.dir = 'ltr';
-        code.style.cssText = 'background:#e8f1ff;color:#15365c;border-radius:10px;padding:16px;font-size:21px;font-weight:800;overflow-wrap:anywhere';
-        code.textContent = item.code;
+        const code = document.createElement('input');
+        code.type = 'text';
+        code.readOnly = true;
+        code.value = String(item.code || '').trim().toUpperCase();
+        code.setAttribute('dir', 'ltr');
+        code.setAttribute('aria-label', 'كود الخصم');
+        code.style.cssText = 'display:block;width:100%;box-sizing:border-box;margin:14px 0;padding:20px 10px;min-height:76px;border:2px solid #9fc8ef;border-radius:12px;background:#f0f5ff;color:#102d50;-webkit-text-fill-color:#102d50;font-family:Arial,sans-serif;font-size:25px;font-weight:900;letter-spacing:1.5px;text-align:center;opacity:1;outline:none';
         const status = document.createElement('p');
         status.textContent = item.used_at ? 'تم استخدام هذا الكود بتاريخ ' + new Date(item.used_at).toLocaleDateString('ar-JO') : 'متاح للاستخدام عند الطلب — خصم ' + Number(item.discount_percent || 0) + '%';
         const copy = document.createElement('button');
@@ -1400,10 +1403,10 @@ async function loadCustomerDiscountCode(profile) {
         copy.textContent = '📋 نسخ الكود';
         copy.addEventListener('click', async () => {
             try {
-                await navigator.clipboard.writeText(item.code);
+                await navigator.clipboard.writeText(code.value);
                 copy.textContent = '✅ تم نسخ الكود';
             } catch (_) {
-                window.prompt('انسخ كود الخصم:', item.code);
+                window.prompt('انسخ كود الخصم:', code.value);
             }
         });
         wrapper.append(title, code, status, copy);
