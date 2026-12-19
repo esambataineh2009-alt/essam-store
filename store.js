@@ -2125,3 +2125,55 @@ if(specialOrderForm){
   finally{btn.disabled=false;}
  });
 }
+
+
+// ==============================
+// اشتراك إشعارات المتجر (Web Push)
+// ==============================
+async function enableStorePushNotifications() {
+    const status = document.getElementById('pushSubscriptionStatus');
+    const button = document.getElementById('enablePushNotifications');
+    const say = message => { if (status) status.textContent = message; };
+    try {
+        if (!('serviceWorker' in navigator) || !('PushManager' in window) || !('Notification' in window)) {
+            say('متصفحك لا يدعم إشعارات الويب. على iPhone أضف المتجر للشاشة الرئيسية أولاً.');
+            return;
+        }
+        if (!window.isSecureContext) {
+            say('يجب فتح المتجر عبر اتصال HTTPS آمن.');
+            return;
+        }
+        if (button) button.disabled = true;
+        const permission = await Notification.requestPermission();
+        if (permission !== 'granted') {
+            say('لم يتم السماح بالإشعارات. يمكنك تفعيلها من إعدادات المتصفح.');
+            return;
+        }
+        const registration = await navigator.serviceWorker.ready;
+        let subscription = await registration.pushManager.getSubscription();
+        if (!subscription) {
+            const key = STORE_CONFIG.VAPID_PUBLIC_KEY;
+            const padding = '='.repeat((4 - key.length % 4) % 4);
+            const raw = atob((key + padding).replace(/-/g, '+').replace(/_/g, '/'));
+            const applicationServerKey = Uint8Array.from(raw, ch => ch.charCodeAt(0));
+            subscription = await registration.pushManager.subscribe({
+                userVisibleOnly: true,
+                applicationServerKey
+            });
+        }
+        const { data: { session } } = await sb.auth.getSession();
+        const { data, error } = await sb.functions.invoke('push-notifications', {
+            body: { action: 'subscribe', subscription: subscription.toJSON() },
+            headers: session?.access_token ? { Authorization: 'Bearer ' + session.access_token } : {}
+        });
+        if (error) throw error;
+        if (data?.error) throw new Error(data.error);
+        say('تم تفعيل إشعارات المتجر على هذا الجهاز بنجاح ✅');
+    } catch (error) {
+        console.error('Push subscription failed:', error);
+        say('تعذر تفعيل الإشعارات: ' + (error.message || 'حاول مرة أخرى.'));
+    } finally {
+        if (button) button.disabled = false;
+    }
+}
+document.getElementById('enablePushNotifications')?.addEventListener('click', enableStorePushNotifications);
