@@ -4131,3 +4131,9 @@ html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-
   text-shadow:none!important;
   opacity:1!important;
 }
+
+
+/* Respect the hidden state after push notifications are enabled */
+#accountSection #enablePushNotifications[hidden]{
+  display:none!important;
+}
