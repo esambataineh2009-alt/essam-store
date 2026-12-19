@@ -362,11 +362,11 @@ function renderHomeCategorySections() {
                 ${activeOffer ? `<span class="offer-countdown home-category-offer-countdown" data-end="${new Date(activeOffer.end).toISOString()}" style="display:block;background:#082b5c;color:#fff;padding:6px 8px;border-radius:8px;margin:7px 0;font-size:12px;font-weight:900;text-align:center">ينتهي خلال: --:--:--</span>` : ''}
                 <label class="home-quantity-label" for="home-qty-${esc(String(p.id))}">الكمية المطلوبة</label>
                 <div class="home-quantity-control">
-                    <button type="button" aria-label="تقليل الكمية" onclick="changeHomeProductQty(${productId}, -1)">−</button>
+                    <button type="button" aria-label="تقليل الكمية" onclick="changeHomeProductQty(${productId}, -1, this)">−</button>
                     <input id="home-qty-${esc(String(p.id))}" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="الكمية المطلوبة">
-                    <button type="button" aria-label="زيادة الكمية" onclick="changeHomeProductQty(${productId}, 1)">+</button>
+                    <button type="button" aria-label="زيادة الكمية" onclick="changeHomeProductQty(${productId}, 1, this)">+</button>
                 </div>
-                <button type="button" onclick='addHomeProductToCart(${productId})'>أضف للسلة</button>
+                <button type="button" onclick='addHomeProductToCart(${productId}, this)'>أضف للسلة</button>
             </article>
         `;
     }).join('');
@@ -747,16 +747,19 @@ function changeOfferQty(id, delta) {
 
 
 // تعديل كمية المنتج داخل بطاقة التصنيف في الصفحة الرئيسية
-function changeHomeProductQty(id, delta) {
-    const input = document.getElementById('home-qty-' + id);
+function changeHomeProductQty(id, delta, button) {
+    // استخدم حقل الكمية داخل نفس بطاقة المنتج؛ قد يظهر المنتج نفسه في أكثر من قسم.
+    const card = button?.closest('.home-category-product');
+    const input = card?.querySelector('input[id^="home-qty-"]');
     if (!input) return;
     const current = Math.max(1, parseInt(input.value, 10) || 1);
-    input.value = Math.max(1, current + Number(delta));
+    input.value = String(Math.max(1, current + Number(delta)));
 }
 
-// إضافة الكمية المختارة من بطاقة التصنيف إلى السلة
-function addHomeProductToCart(id) {
-    const input = document.getElementById('home-qty-' + id);
+// إضافة الكمية المختارة من نفس بطاقة المنتج إلى السلة
+function addHomeProductToCart(id, button) {
+    const card = button?.closest('.home-category-product');
+    const input = card?.querySelector('input[id^="home-qty-"]');
     const qty = parseInt(input?.value, 10);
     if (!Number.isInteger(qty) || qty < 1) {
         alert('أدخل كمية صحيحة لا تقل عن 1.');
