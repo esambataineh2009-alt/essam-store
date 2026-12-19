@@ -157,236 +157,174 @@
 
 
 
-<!-- صفحة حسابي - التصميم المطابق للمرجع -->
+<!-- صفحة حسابي -->
 <section id="accountSection" class="store-page account-section" hidden>
+  <div class="account-page-title"><h2>حسابي <span aria-hidden="true">👤</span></h2></div>
+  <div class="account-box">
+    <p id="accountMessage" role="status"></p>
 
-    <div class="account-page-title"><h2>حسابي</h2></div>
-
-    <div class="account-box">
-
-        <p id="accountMessage" role="status"></p>
-
-        <!-- بطاقة الزائر وتسجيل الدخول -->
-        <div id="accountLogin" class="account-panel account-login-panel">
-            <div class="account-guest-card">
-                <div class="account-menu-icon">♙</div>
-                <div class="account-guest-copy">
-                    <h3>أنت تتصفح كضيف</h3>
-                    <p>سجّل الدخول لحفظ عناوينك ومتابعة طلباتك.</p>
-                </div>
-                <div class="account-guest-actions">
-                    <button type="button" id="accountLoginTrigger" onclick="document.getElementById('customerLoginForm').hidden=false;this.hidden=true;document.getElementById('loginEmail').focus()">تسجيل الدخول</button>
-                    <button type="button" id="showSignup" class="account-secondary">إنشاء حساب</button>
-                </div>
-            </div>
-            <form id="customerLoginForm" hidden>
-
-                <label for="loginEmail">✉️ البريد الإلكتروني</label>
-                <input type="email" id="loginEmail"
-                    placeholder="أدخل بريدك الإلكتروني" required>
-
-                <label for="loginPassword">🔒 كلمة المرور</label>
-                <input type="password" id="loginPassword"
-                    placeholder="أدخل كلمة المرور" required>
-
-                <button type="submit">تسجيل الدخول ←</button>
-            </form>
-
+    <div id="accountLogin" class="account-panel account-login-panel">
+      <div class="account-guest-card">
+        <div class="account-menu-icon">👤</div>
+        <div class="account-guest-copy">
+          <h3>أنت تتصفح كضيف</h3>
+          <p>سجّل الدخول لحفظ عناوينك ومتابعة طلباتك.</p>
         </div>
-
-        <!-- قائمة إعدادات وخدمات الحساب -->
-        <div class="account-menu-card">
-            <button type="button" class="account-menu-row" onclick="openAccountWholesale()">
-                <span class="account-menu-icon">🏪</span>
-                <span class="account-menu-copy"><strong>طلب حساب جملة</strong><small>سجّل الدخول لتقديم الطلب</small></span>
-                <span class="account-menu-arrow">‹</span>
-            </button>
-            <details class="account-menu-details">
-                <summary class="account-menu-row">
-                    <span class="account-menu-icon">♡</span>
-                    <span class="account-menu-copy"><strong>المفضلة</strong><small>المنتجات التي ترغب بالرجوع إليها</small></span>
-                    <span class="account-menu-arrow">‹</span>
-                </summary>
-                <div class="account-menu-detail-body">اضغط على علامة القلب على بطاقة المنتج للاحتفاظ به ضمن المفضلة.</div>
-            </details>
-            <details class="account-menu-details">
-                <summary class="account-menu-row">
-                    <span class="account-menu-icon">♧</span>
-                    <span class="account-menu-copy"><strong>الإشعارات</strong><small>تنبيهات الطلبات والعروض</small></span>
-                    <span class="account-menu-arrow">‹</span>
-                </summary>
-                <div class="account-menu-detail-body">تابع صفحة طلباتي لمعرفة آخر تحديثات طلباتك.</div>
-            </details>
+        <div class="account-guest-actions">
+          <button type="button" id="accountLoginTrigger" onclick="document.getElementById('customerLoginForm').hidden=false;this.hidden=true;document.getElementById('loginEmail').focus()">تسجيل الدخول</button>
+          <button type="button" id="showSignup" class="account-secondary">إنشاء حساب</button>
         </div>
-
-        <div class="account-menu-card account-preferences-card">
-            <div class="account-menu-row account-static-row">
-                <span class="account-menu-icon">◎</span>
-                <span class="account-menu-copy"><strong>اللغة</strong><small>العربية</small></span>
-                <span class="account-menu-arrow">↔</span>
-            </div>
-            <label class="account-menu-row account-theme-row">
-                <span class="account-menu-icon">☾</span>
-                <span class="account-menu-copy"><strong>الوضع الداكن</strong></span>
-                <input id="accountThemeToggle" type="checkbox" checked aria-label="تفعيل الوضع الداكن">
-            </label>
-        </div>
-
-        <a class="account-menu-card account-help-row" href="https://wa.me/962781399164?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9" target="_blank" rel="noopener">
-            <span class="account-menu-icon">ⓘ</span>
-            <span class="account-menu-copy"><strong>مركز المساعدة</strong></span>
-            <span class="account-menu-arrow">‹</span>
-        </a>
-
-        <!-- إنشاء حساب -->
-        <div id="accountSignup" class="account-panel" hidden>
-            <h3>📝 إنشاء حساب جديد</h3>
-
-            <form id="customerSignupForm">
-
-                <label for="signupName">الاسم الكامل</label>
-                <input type="text" id="signupName"
-                    placeholder="أدخل اسمك الكامل" required>
-
-                <label for="signupPhone">رقم الهاتف</label>
-                <input type="tel" id="signupPhone"
-                    placeholder="أدخل رقم الهاتف" required>
-
-                <label for="signupEmail">البريد الإلكتروني</label>
-                <input type="email" id="signupEmail"
-                    placeholder="أدخل بريدك الإلكتروني" required>
-
-                <label for="signupPassword">كلمة المرور</label>
-                <input type="password" id="signupPassword"
-                    placeholder="6 أحرف على الأقل"
-                    minlength="6" required>
-
-                <button type="submit">إنشاء الحساب ✚</button>
-            </form>
-
-            <button type="button" id="showLogin" class="account-secondary">
-                عندك حساب؟ تسجيل الدخول
-            </button>
-        </div>
-
-        <!-- لوحة الحساب بعد تسجيل الدخول -->
-        <div id="accountProfile" hidden>
-
-            <!-- الترحيب بالزبون -->
-            <div class="account-welcome">
-                <span class="account-avatar">👤</span>
-
-                <div class="account-welcome-content">
-                    <span class="account-eyebrow">مرحباً بك</span>
-                    <h3>أهلاً بك في حسابك</h3>
-                    <p id="profileEmail"></p>
-                    <span class="account-member-badge">🟢 عميل مسجل</span>
-                </div>
-            </div>
-
-            <!-- نقاط الولاء -->
-            <div class="account-panel" id="loyaltyPointsCard" style="border:2px solid #42bdf4;background:linear-gradient(145deg,#0d3b68,#062747);border-radius:18px;padding:18px;margin:16px 0;color:#ffffff;box-shadow:0 8px 24px #00152b55">
-                <h3 style="margin-top:0">⭐ نقاط الولاء</h3>
-                <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
-                    <strong style="font-size:30px;color:#087a45"><span id="loyaltyPointsBalance">0</span> نقطة</strong>
-                    <span style="color:#526174">تعادل <b id="loyaltyPointsValue">0.00</b> د.أ</span>
-                </div>
-                <p style="margin:8px 0;color:#526174">كل 1 دينار مشتريات = نقطة، وكل 100 نقطة = دينار رصيد. تُضاف النقاط بعد اكتمال الفاتورة.</p>
-                <h4>آخر حركات النقاط</h4>
-                <div id="loyaltyPointsHistory">جارٍ تحميل الحركات...</div>
-            </div>
-
-            <!-- بطاقات مختصرة -->
-            <div class="account-shortcuts">
-
-                <a href="#ordersPage"
-                   onclick="goToOrders(event)"
-                   class="account-shortcut">
-                    <span>📦</span>
-                    <strong>طلباتي</strong>
-                    <small>متابعة الطلبات السابقة</small>
-                </a>
-
-                <a href="#profileNameInput"
-                   onclick="document.getElementById('profileNameInput').focus()"
-                   class="account-shortcut">
-                    <span>📝</span>
-                    <strong>بياناتي</strong>
-                    <small>تعديل الاسم والهاتف</small>
-                </a>
-
-                <a href="#wholesaleSection"
-                   onclick="document.getElementById('wholesaleSection').scrollIntoView({behavior:'smooth'})"
-                   class="account-shortcut">
-                    <span>🏪</span>
-                    <strong>تاجر الجملة</strong>
-                    <small>طلب أسعار الجملة</small>
-                </a>
-
-            </div>
-
-            <!-- المعلومات الشخصية -->
-            <div class="account-panel account-profile-panel">
-
-                <h3>⚙️ بياناتي الشخصية</h3>
-
-                <div id="myDiscountCodeCard" hidden style="margin:14px 0;padding:18px;border:2px solid #16a34a;border-radius:16px;background:#ffffff;color:#082b5c!important">
-                    <h3 style="color:#082b5c!important;font-weight:900">🎁 كود الخصم الخاص بك</h3>
-                    <p id="myDiscountCodeValue" dir="ltr" style="display:block;background:#e8f1ff;color:#082b5c!important;font-size:25px;font-weight:900;letter-spacing:1px;text-align:center;padding:18px 8px;border-radius:12px;text-shadow:none;opacity:1"></p>
-                    <p id="myDiscountCodeStatus" style="color:#164e32!important;font-size:16px;font-weight:800;opacity:1"></p>
-                    <button type="button" id="copyMyDiscountCode" style="display:block;width:100%;background:#082b5c!important;color:#ffffff!important;border:2px solid #ffcc28;padding:14px;border-radius:12px;font-weight:900">📋 نسخ الكود</button>
-                </div>
-                <form id="updateProfileForm">
-
-                    <label for="profileNameInput">الاسم الكامل</label>
-                    <input type="text" id="profileNameInput"
-                        placeholder="الاسم الكامل" required>
-
-                    <label for="profilePhoneInput">رقم الهاتف</label>
-                    <input type="tel" id="profilePhoneInput"
-                        placeholder="رقم الهاتف" required>
-
-                    <button type="submit">💾 حفظ التعديلات</button>
-
-                </form>
-
-            </div>
-
-            <!-- تاجر الجملة -->
-            <div id="wholesaleSection"
-                 class="account-panel wholesale-panel">
-
-                <h3>🏪 حساب تاجر الجملة</h3>
-
-                <p id="wholesaleStatus">
-                    يمكنك التقديم للحصول على أسعار الجملة.
-                </p>
-
-                <form id="wholesaleForm">
-
-                    <label for="wholesaleStoreName">اسم المحل</label>
-                    <input type="text" id="wholesaleStoreName"
-                        placeholder="أدخل اسم المحل" required>
-
-                    <label for="wholesaleCity">المدينة</label>
-                    <input type="text" id="wholesaleCity"
-                        placeholder="أدخل المدينة" required>
-
-                    <button type="submit">التقديم كتاجر جملة</button>
-
-                </form>
-
-            </div>
-
-            <!-- تسجيل الخروج -->
-            <button type="button" id="logoutBtn" class="account-logout">
-                🚪 تسجيل الخروج
-            </button>
-
-        </div>
-
+      </div>
+      <form id="customerLoginForm" hidden>
+        <label for="loginEmail">✉️ البريد الإلكتروني</label>
+        <input type="email" id="loginEmail" placeholder="أدخل بريدك الإلكتروني" required>
+        <label for="loginPassword">🔒 كلمة المرور</label>
+        <input type="password" id="loginPassword" placeholder="أدخل كلمة المرور" required>
+        <button type="submit">تسجيل الدخول ←</button>
+      </form>
     </div>
 
+    <div class="account-menu-card">
+      <button type="button" class="account-menu-row" onclick="openAccountWholesale()">
+        <span class="account-menu-icon">🏪</span>
+        <span class="account-menu-copy"><strong>طلب حساب جملة</strong><small>سجّل الدخول لتقديم الطلب</small></span>
+        <span class="account-menu-arrow">‹</span>
+      </button>
+      <details class="account-menu-details">
+        <summary class="account-menu-row">
+          <span class="account-menu-icon">♡</span>
+          <span class="account-menu-copy"><strong>المفضلة</strong><small>المنتجات التي ترغب بالرجوع إليها</small></span>
+          <span class="account-menu-arrow">‹</span>
+        </summary>
+        <div class="account-menu-detail-body">اضغط على علامة القلب على بطاقة المنتج للاحتفاظ به ضمن المفضلة.</div>
+      </details>
+      <details class="account-menu-details">
+        <summary class="account-menu-row">
+          <span class="account-menu-icon">♧</span>
+          <span class="account-menu-copy"><strong>الإشعارات</strong><small>تنبيهات الطلبات والعروض</small></span>
+          <span class="account-menu-arrow">‹</span>
+        </summary>
+        <div class="account-menu-detail-body">تابع صفحة طلباتي لمعرفة آخر تحديثات طلباتك.</div>
+      </details>
+    </div>
+
+    <div class="account-menu-card account-preferences-card">
+      <div class="account-menu-row account-static-row">
+        <span class="account-menu-icon">◎</span>
+        <span class="account-menu-copy"><strong>اللغة</strong><small>العربية</small></span>
+        <span class="account-menu-arrow">↔</span>
+      </div>
+      <label class="account-menu-row account-theme-row">
+        <span class="account-menu-icon">☾</span>
+        <span class="account-menu-copy"><strong>الوضع الداكن</strong></span>
+        <input id="accountThemeToggle" type="checkbox" checked aria-label="تفعيل الوضع الداكن">
+      </label>
+    </div>
+
+    <a class="account-menu-card account-help-row" href="https://wa.me/962781399164?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9" target="_blank" rel="noopener">
+      <span class="account-menu-icon">🎧</span>
+      <span class="account-menu-copy"><strong>مركز المساعدة</strong><small>الأسئلة الشائعة والدعم</small></span>
+      <span class="account-menu-arrow">‹</span>
+    </a>
+
+    <div id="accountSignup" class="account-panel" hidden>
+      <h3>📝 إنشاء حساب جديد</h3>
+      <form id="customerSignupForm">
+        <label for="signupName">الاسم الكامل</label>
+        <input type="text" id="signupName" placeholder="أدخل اسمك الكامل" required>
+        <label for="signupPhone">رقم الهاتف</label>
+        <input type="tel" id="signupPhone" placeholder="أدخل رقم الهاتف" required>
+        <label for="signupEmail">البريد الإلكتروني</label>
+        <input type="email" id="signupEmail" placeholder="أدخل بريدك الإلكتروني" required>
+        <label for="signupPassword">كلمة المرور</label>
+        <input type="password" id="signupPassword" placeholder="6 أحرف على الأقل" minlength="6" required>
+        <button type="submit">إنشاء الحساب ✚</button>
+      </form>
+      <button type="button" id="showLogin" class="account-secondary">عندك حساب؟ تسجيل الدخول</button>
+    </div>
+
+    <div id="accountProfile" hidden>
+      <div class="account-welcome">
+        <span class="account-avatar">👤</span>
+        <div class="account-welcome-content">
+          <span class="account-eyebrow">مرحباً بك</span>
+          <h3>أهلاً بك في حسابك</h3>
+          <p id="profileEmail"></p>
+          <span class="account-member-badge">🟢 عميل مسجل</span>
+        </div>
+      </div>
+
+      <div class="account-profile-accordions">
+        <details class="account-menu-card account-profile-accordion">
+          <summary class="account-menu-row">
+            <span class="account-menu-icon">⭐</span>
+            <span class="account-menu-copy"><strong>نقاط الولاء</strong><small>رصيد نقاطك وآخر الحركات</small></span>
+            <span class="account-menu-arrow">‹</span>
+          </summary>
+          <div class="account-accordion-content">
+            <div class="account-panel" id="loyaltyPointsCard">
+              <div class="account-points-balance"><strong><span id="loyaltyPointsBalance">0</span> نقطة</strong><span>تعادل <b id="loyaltyPointsValue">0.00</b> د.أ</span></div>
+              <p>كل 1 دينار مشتريات = نقطة، وكل 100 نقطة = دينار رصيد. تُضاف النقاط بعد اكتمال الفاتورة.</p>
+              <h4>آخر حركات النقاط</h4>
+              <div id="loyaltyPointsHistory">جارٍ تحميل الحركات...</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="account-menu-card account-profile-accordion" id="discountCodeAccordion" hidden>
+          <summary class="account-menu-row">
+            <span class="account-menu-icon">🎁</span>
+            <span class="account-menu-copy"><strong>كود الخصم الخاص بك</strong><small>اعرض كودك وانسخه لاستخدامه عند الطلب</small></span>
+            <span class="account-menu-arrow">‹</span>
+          </summary>
+          <div class="account-accordion-content">
+            <div id="myDiscountCodeCard" hidden>
+              <h3>🎁 كود الخصم الخاص بك</h3>
+              <p id="myDiscountCodeValue" dir="ltr"></p>
+              <p id="myDiscountCodeStatus"></p>
+              <button type="button" id="copyMyDiscountCode">📋 نسخ الكود</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="account-menu-card account-profile-accordion">
+          <summary class="account-menu-row">
+            <span class="account-menu-icon">📝</span>
+            <span class="account-menu-copy"><strong>بياناتي الشخصية</strong><small>تعديل الاسم ورقم الهاتف</small></span>
+            <span class="account-menu-arrow">‹</span>
+          </summary>
+          <div class="account-accordion-content">
+            <form id="updateProfileForm">
+              <label for="profileNameInput">الاسم الكامل</label>
+              <input type="text" id="profileNameInput" placeholder="الاسم الكامل" required>
+              <label for="profilePhoneInput">رقم الهاتف</label>
+              <input type="tel" id="profilePhoneInput" placeholder="رقم الهاتف" required>
+              <button type="submit">💾 حفظ التعديلات</button>
+            </form>
+          </div>
+        </details>
+
+        <details class="account-menu-card account-profile-accordion" id="wholesaleSection">
+          <summary class="account-menu-row">
+            <span class="account-menu-icon">🏪</span>
+            <span class="account-menu-copy"><strong>حساب تاجر الجملة</strong><small>إدارة طلب وأسعار الجملة</small></span>
+            <span class="account-menu-arrow">‹</span>
+          </summary>
+          <div class="account-accordion-content">
+            <p id="wholesaleStatus">يمكنك التقديم للحصول على أسعار الجملة.</p>
+            <form id="wholesaleForm">
+              <label for="wholesaleStoreName">اسم المحل</label>
+              <input type="text" id="wholesaleStoreName" placeholder="أدخل اسم المحل" required>
+              <label for="wholesaleCity">المدينة</label>
+              <input type="text" id="wholesaleCity" placeholder="أدخل المدينة" required>
+              <button type="submit">التقديم كتاجر جملة</button>
+            </form>
+          </div>
+        </details>
+      </div>
+      <button type="button" id="logoutBtn" class="account-logout">🚪 تسجيل الخروج</button>
+    </div>
+  </div>
 </section>
 
 
