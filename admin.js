@@ -1595,16 +1595,15 @@ if (pushSendForm) {
       if (data?.error) throw new Error(data.error);
       const sentCount = Number(data?.sent || 0);
       const failedCount = Number(data?.failed || 0);
-      if (sentCount > 0 && failedCount === 0) {
-        message.textContent = 'تم إرسال الإشعار بنجاح إلى ' + sentCount + ' جهاز ✅';
-      } else if (sentCount === 0 && failedCount > 0) {
-        const reasons = Array.isArray(data?.failureDetails)
-          ? data.failureDetails.map(item => item.statusCode ? (item.statusCode + ': ' + item.message) : item.message).join(' | ')
-          : '';
-        message.textContent = 'لم يصل الإشعار لأي جهاز. فشل ' + failedCount + ' جهاز. ' + reasons;
-      } else {
-        message.textContent = 'وصل الإشعار إلى ' + sentCount + ' جهاز، وتعذر الإرسال إلى ' + failedCount + ' جهاز.';
-      }
+      const inAppSaved = data?.savedInApp === true;
+      const reasons = Array.isArray(data?.failureDetails)
+        ? data.failureDetails.map(item => item.statusCode ? (item.statusCode + ': ' + item.message) : item.message).join(' | ')
+        : '';
+      message.textContent = (inAppSaved
+        ? 'تم حفظ الإشعار داخل المتجر لجميع حسابات الزبائن ✅ '
+        : 'تم تنفيذ طلب الإرسال. ') +
+        'إشعارات الهاتف: وصل إلى ' + sentCount + ' جهاز، وفشل إلى ' + failedCount + ' جهاز.' +
+        (reasons ? ' سبب فشل Push: ' + reasons : '');
       pushSendForm.reset();
       document.getElementById('pushUrl').value = '/';
     } catch (error) {
