@@ -1486,6 +1486,55 @@ async function deleteDiscountCampaign(id) {
 }
 
 
+
+/* إنشاء كود خصم شخصي يظهر داخل حساب الزبون */
+let discountCustomerSearchTimer = null;
+async function searchDiscountCustomers() {
+    clearTimeout(discountCustomerSearchTimer);
+    discountCustomerSearchTimer = setTimeout(async () => {
+        const search = document.getElementById('personalDiscountCustomerSearch')?.value || '';
+        const select = document.getElementById('personalDiscountCustomer');
+        if (!select) return;
+        select.innerHTML = '<option value="">جارٍ البحث...</option>';
+        const { data, error } = await sb.rpc('admin_search_discount_customers', { p_search: search.trim() });
+        if (error) {
+            select.innerHTML = '<option value="">تعذر تحميل الزبائن</option>';
+            console.error(error);
+            return;
+        }
+        select.innerHTML = '<option value="">اختر الزبون</option>' + (data || []).map(c => {
+            const name = String(c.full_name || 'بدون اسم').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+            const phone = String(c.phone || '');
+            return '<option value="' + c.id + '">' + name + (phone ? ' - ' + phone : '') + '</option>';
+        }).join('');
+    }, 250);
+}
+async function createPersonalCustomerDiscountCode(e) {
+    e.preventDefault();
+    const message = document.getElementById('personalDiscountMessage');
+    const userId = document.getElementById('personalDiscountCustomer')?.value;
+    const percent = Number(document.getElementById('personalDiscountPercent')?.value);
+    const code = document.getElementById('personalDiscountCode')?.value.trim().toUpperCase().replace(/\s+/g,'') || null;
+    if (!userId) { message.textContent = 'اختر الزبون أولاً.'; return; }
+    if (!(percent > 0 && percent <= 100)) { message.textContent = 'أدخل نسبة خصم بين 0 و100.'; return; }
+    message.textContent = 'جارٍ إنشاء الكود...';
+    const { data, error } = await sb.rpc('admin_create_customer_discount_code', {
+        p_user_id: userId,
+        p_discount_percent: percent,
+        p_code: code
+    });
+    if (error) {
+        message.textContent = 'تعذر إنشاء الكود: ' + error.message;
+        return;
+    }
+    const result = Array.isArray(data) ? data[0] : data;
+    message.textContent = '✅ تم إنشاء الكود ' + result.code + ' للزبون ' + (result.customer_name || '') + ' بنسبة ' + result.discount_percent + '%. سيظهر في حسابه الآن.';
+    document.getElementById('personalDiscountCode').value = '';
+    await loadDiscountCampaigns();
+}
+document.getElementById('personalDiscountCodeForm')?.addEventListener('submit', createPersonalCustomerDiscountCode);
+
+
 // ==============================
 // بدء تشغيل لوحة الإدارة
 // ==============================
