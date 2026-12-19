@@ -449,6 +449,22 @@ hr{border-color:#2a8fc455!important}
           <label style="display:flex;flex-direction:column;gap:6px">تاريخ انتهاء الكود<input id="campaignExpiry" type="datetime-local"></label>
           <button type="submit">➕ إنشاء كود الخصم</button><p id="discountCampaignMessage" style="grid-column:1/-1"></p>
         </form>
+        
+        <div style="margin-top:24px;padding:16px;border:1px solid #4b86b5;border-radius:14px">
+          <h3>🎁 إنشاء كود خصم لزبون محدد</h3>
+          <p>الكود الذي تنشئه هنا سيظهر تلقائياً في حساب الزبون داخل «كود الخصم الخاص بك».</p>
+          <input id="personalDiscountCustomerSearch" type="search" placeholder="ابحث عن الزبون بالاسم أو رقم الهاتف" oninput="searchDiscountCustomers()" style="width:100%;margin-bottom:10px">
+          <select id="personalDiscountCustomer" required style="width:100%;margin-bottom:10px">
+            <option value="">اختر الزبون</option>
+          </select>
+          <form id="personalDiscountCodeForm" style="display:grid;gap:10px">
+            <input id="personalDiscountCode" maxlength="32" placeholder="الكود (اتركه فارغاً لإنشاء كود تلقائي)">
+            <input id="personalDiscountPercent" type="number" min="0.01" max="100" step="0.01" placeholder="نسبة الخصم % مثال 10" required>
+            <button type="submit">🎁 إنشاء كود للزبون</button>
+            <p id="personalDiscountMessage"></p>
+          </form>
+        </div>
+
         <h3 style="margin-top:25px">الأكواد المنشأة</h3><div id="discountCampaignList">جارٍ تحميل الأكواد...</div>
       </section>
       <!-- قسم طلبات تجار الجملة -->
@@ -537,6 +553,6 @@ hr{border-color:#2a8fc455!important}
 
 <script src="config.js"></script>
 
-<script src="admin.js?v=19"></script>
+<script src="admin.js?v=20"></script>
 </body>
 </html>
