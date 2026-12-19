@@ -3580,3 +3580,246 @@ body{padding-bottom:105px!important}
     text-align:center !important;
   }
 }
+
+
+/* صفحة حسابي بترتيب قائمة الحساب المرجعية */
+#accountSection.account-section {
+  margin:12px auto 24px !important;
+  padding:14px !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:#080808 !important;
+  box-shadow:none !important;
+  color:#f7f7f7 !important;
+}
+#accountSection .account-page-title {
+  margin:-14px -14px 18px !important;
+  padding:18px 20px !important;
+  background:#1d1d1d !important;
+  border-bottom:1px solid #343434 !important;
+  text-align:right !important;
+}
+#accountSection .account-page-title h2 {
+  margin:0 !important;
+  color:#fff !important;
+  font-size:27px !important;
+  font-weight:900 !important;
+}
+#accountSection .account-box {
+  max-width:100% !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+}
+#accountSection #accountMessage {color:#d8d8d8!important;padding:0 5px}
+#accountSection .account-login-panel {
+  padding:0 !important;
+  margin:0 0 18px !important;
+  border:0 !important;
+  background:transparent !important;
+}
+#accountSection .account-guest-card,
+#accountSection .account-menu-card {
+  display:block;
+  margin:0 0 18px;
+  padding:18px;
+  border:1px solid #303030;
+  border-radius:20px;
+  background:#141414;
+  box-shadow:0 4px 14px #0005;
+}
+#accountSection .account-guest-card {
+  display:grid;
+  grid-template-columns:64px minmax(0,1fr);
+  align-items:center;
+  gap:10px 14px;
+}
+#accountSection .account-menu-icon {
+  display:grid;
+  place-items:center;
+  width:52px;
+  height:52px;
+  border-radius:15px;
+  background:#202027;
+  color:#aaaab4;
+  font-size:27px;
+  flex:0 0 52px;
+}
+#accountSection .account-guest-card .account-menu-icon {
+  grid-row:1;
+  grid-column:1;
+}
+#accountSection .account-guest-copy {grid-column:2;grid-row:1;min-width:0}
+#accountSection .account-guest-copy h3 {
+  margin:0 0 4px !important;
+  color:#fff !important;
+  font-size:20px !important;
+  font-weight:900 !important;
+}
+#accountSection .account-guest-copy p {
+  margin:0 !important;
+  color:#999 !important;
+  font-size:14px !important;
+  line-height:1.6;
+}
+#accountSection .account-guest-actions {
+  grid-column:1 / -1;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:10px;
+}
+#accountSection .account-guest-actions button {
+  min-height:54px;
+  margin:0 !important;
+  border-radius:15px !important;
+  font-family:inherit;
+  font-size:17px !important;
+  font-weight:900 !important;
+}
+#accountSection #accountLoginTrigger {
+  background:#a987f5 !important;
+  color:#080511 !important;
+  border:1px solid #b69bff !important;
+}
+#accountSection #showSignup {
+  background:#141414 !important;
+  color:#fff !important;
+  border:1px solid #444 !important;
+}
+#accountSection #customerLoginForm {
+  margin:14px 0 0;
+  padding:16px;
+  border:1px solid #393939;
+  border-radius:16px;
+  background:#1b1b1b;
+}
+#accountSection #customerLoginForm[hidden] {display:none!important}
+#accountSection .account-menu-card {padding:6px 18px}
+#accountSection .account-menu-row {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  width:100%;
+  min-height:86px;
+  padding:12px 0;
+  border:0;
+  border-bottom:1px solid #303030;
+  border-radius:0;
+  background:transparent;
+  color:#f5f5f5;
+  text-align:right;
+  text-decoration:none;
+  cursor:pointer;
+  font-family:inherit;
+}
+#accountSection .account-menu-card > :last-child.account-menu-row,
+#accountSection .account-menu-card > :last-child .account-menu-row,
+#accountSection .account-menu-card > .account-theme-row {border-bottom:0}
+#accountSection .account-menu-copy {
+  display:flex;
+  flex:1;
+  min-width:0;
+  flex-direction:column;
+  gap:3px;
+}
+#accountSection .account-menu-copy strong {
+  color:#f4f4f4;
+  font-size:19px;
+  font-weight:900;
+}
+#accountSection .account-menu-copy small {
+  color:#96969d;
+  font-size:14px;
+}
+#accountSection .account-menu-arrow {
+  color:#a0a0a7;
+  font-size:30px;
+  line-height:1;
+}
+#accountSection .account-menu-details summary {list-style:none}
+#accountSection .account-menu-details summary::-webkit-details-marker {display:none}
+#accountSection .account-menu-detail-body {
+  padding:0 65px 15px 8px;
+  color:#bdbdc4;
+  font-size:13px;
+  line-height:1.7;
+}
+#accountSection .account-static-row {cursor:default}
+#accountSection .account-theme-row {cursor:pointer}
+#accountSection .account-theme-row input {
+  appearance:none;
+  width:98px !important;
+  height:52px !important;
+  min-height:52px !important;
+  margin:0 !important;
+  border:0 !important;
+  border-radius:30px !important;
+  background:#444 !important;
+  position:relative;
+  cursor:pointer;
+}
+#accountSection .account-theme-row input:checked {background:#a987f5 !important}
+#accountSection .account-theme-row input:before {
+  content:"";
+  position:absolute;
+  top:6px;
+  left:6px;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  background:#080808;
+  transition:transform .2s;
+}
+#accountSection .account-theme-row input:checked:before {transform:translateX(46px)}
+#accountSection .account-help-row {
+  display:flex;
+  align-items:center;
+  gap:13px;
+  min-height:82px;
+  padding:14px 18px;
+  color:#fff;
+}
+#accountSection .account-help-row .account-menu-copy strong {color:#f5f5f5}
+#accountSection #accountSignup,
+#accountSection #accountProfile {margin-top:16px}
+#accountSection .account-panel,
+#accountSection .account-profile-panel,
+#accountSection .wholesale-panel {
+  background:#171717 !important;
+  border:1px solid #333 !important;
+  color:#eee !important;
+}
+#accountSection .account-panel h3,
+#accountSection .account-profile-panel h3,
+#accountSection .wholesale-panel h3 {color:#fff !important}
+#accountSection .account-panel label {color:#ccc !important}
+#accountSection .account-panel input {background:#222!important;color:#fff!important;border-color:#444!important}
+@media(max-width:600px) {
+  #accountSection.account-section {width:100%!important;padding:0 14px 22px!important;margin:0 auto 20px!important}
+  #accountSection .account-page-title {margin:0 -14px 16px!important;padding:18px 20px!important}
+  #accountSection .account-guest-card {padding:16px!important;grid-template-columns:56px minmax(0,1fr)!important;gap:8px 12px!important}
+  #accountSection .account-guest-copy h3 {font-size:18px!important}
+  #accountSection .account-guest-copy p {font-size:12px!important}
+  #accountSection .account-guest-actions button {min-height:52px!important;font-size:15px!important}
+  #accountSection .account-menu-card {padding:4px 14px!important}
+  #accountSection .account-menu-row {min-height:78px!important;gap:10px!important}
+  #accountSection .account-menu-icon {width:48px!important;height:48px!important;flex-basis:48px!important;font-size:24px!important}
+  #accountSection .account-menu-copy strong {font-size:17px!important}
+  #accountSection .account-menu-copy small {font-size:12px!important}
+  #accountSection .account-theme-row input {width:90px!important;height:48px!important}
+  #accountSection .account-theme-row input:before {width:36px;height:36px}
+  #accountSection .account-theme-row input:checked:before {transform:translateX(42px)}
+}
+/* وضع فاتح اختياري لقائمة الحساب */
+body.account-light-mode #accountSection.account-section {background:#f3f4f6!important;color:#171717!important}
+body.account-light-mode #accountSection .account-page-title {background:#fff!important;border-color:#ddd!important}
+body.account-light-mode #accountSection .account-page-title h2,
+body.account-light-mode #accountSection .account-menu-copy strong {color:#171717!important}
+body.account-light-mode #accountSection .account-guest-card,
+body.account-light-mode #accountSection .account-menu-card {background:#fff!important;border-color:#ddd!important}
+body.account-light-mode #accountSection .account-menu-row {border-color:#e5e5e5!important;color:#222!important}
+body.account-light-mode #accountSection .account-menu-icon {background:#eee!important;color:#555!important}
+body.account-light-mode #accountSection .account-guest-copy h3 {color:#171717!important}
