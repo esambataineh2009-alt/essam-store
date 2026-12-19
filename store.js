@@ -793,84 +793,93 @@ function changeQty(id, delta) {
 function renderCart() {
     const cartHost = document.getElementById('cart');
     const totalHost = document.getElementById('total');
-
     if (!cartHost || !totalHost) return;
 
-    const rows = Object.entries(cart)
-        .filter(([id, n]) => Number(n) > 0)
-        .map(([id, n]) => {
-            const p = allProducts.find(x => x.id === Number(id));
-            if (!p) return '';
+    const entries = Object.entries(cart)
+        .filter(([id, qty]) => Number(qty) > 0)
+        .map(([id, qty]) => {
+            const product = allProducts.find(item => item.id === Number(id));
+            return product ? { id: Number(id), qty: Number(qty), product } : null;
+        }).filter(Boolean);
 
-            const discount = getProductDiscount(p);
-            const final = finalPrice(p);
+    const count = entries.reduce((sum, item) => sum + item.qty, 0);
+    const countHost = document.getElementById('cartItemsCount');
+    if (countHost) countHost.textContent = String(count);
 
+    if (!entries.length) {
+        cartHost.innerHTML = '<div class="cart-empty-state"><span>🛒</span><strong>سلتك فارغة حالياً</strong><small>تصفح المنتجات وأضف ما تحتاجه إلى سلتك.</small></div>';
+    } else {
+        cartHost.innerHTML = entries.map(({ id, qty, product }) => {
+            const discount = getProductDiscount(product);
+            const unitBase = hasWholesalePrice(product) ? Number(product.wholesale_price || 0) : Number(product.price || 0);
+            const unitFinal = finalPrice(product);
+            const productImage = product.image_url
+                ? '<img src="' + esc(product.image_url) + '" alt="' + esc(product.name) + '" loading="lazy" decoding="async">'
+                : '<span class="cart-product-placeholder">📦</span>';
             return `
-                <div class="cartline">
-                    <span>${esc(p.name)} × ${n}</span>
-                    <span>
-                        ${discount > 0 && !hasWholesalePrice(p) ? `
-                            <span style="text-decoration:line-through;color:#888">
-                                ${money(p.price * n)}
-                            </span>
-                        ` : ''}
-
-                        <b style="color:#16a34a">
-                            ${money(final * n)} د.أ
-                        </b>
-
-                        <button type="button" onclick="changeQty(${id},-1)">−</button>
-                        <button type="button" onclick="changeQty(${id},1)">+</button>
-                    </span>
-                </div>
-            `;
+                <article class="cart-product-row">
+                    <div class="cart-product-image">${productImage}</div>
+                    <div class="cart-product-info">
+                        <h3>${esc(product.name)}</h3>
+                        <small>${esc(product.category || product.description || 'منتج كهربائي')}</small>
+                        <div class="cart-product-prices">
+                            ${discount > 0 ? '<del>' + money(unitBase) + ' د.أ</del><span class="cart-discount-tag">خصم ' + discount + '%</span>' : hasWholesalePrice(product) ? '<span class="cart-wholesale-tag">سعر الجملة</span>' : ''}
+                            <strong>${money(unitFinal)} د.أ</strong>
+                        </div>
+                        <div class="cart-product-controls">
+                            <div class="cart-quantity-control"><button type="button" aria-label="تقليل الكمية" onclick="changeQty(${id},-1)">−</button><b>${qty}</b><button type="button" aria-label="زيادة الكمية" onclick="changeQty(${id},1)">+</button></div>
+                            <span class="cart-line-total">${money(unitFinal * qty)} د.أ</span>
+                        </div>
+                    </div>
+                    <button type="button" class="cart-remove-button" aria-label="حذف المنتج" title="حذف المنتج" onclick="changeQty(${id},-${qty})">🗑</button>
+                </article>`;
         }).join('');
+    }
 
-    cartHost.innerHTML = rows || '<p class="muted">السلة فارغة.</p>';
-
-    const total = Object.entries(cart).reduce((s, [id, n]) => {
-        const p = allProducts.find(x => x.id === Number(id));
-        return s + (p ? finalPrice(p) * Number(n) : 0);
+    const originalSubtotal = entries.reduce((sum, item) => {
+        const base = hasWholesalePrice(item.product) ? Number(item.product.wholesale_price || 0) : Number(item.product.price || 0);
+        return sum + base * item.qty;
     }, 0);
+    const productsTotal = entries.reduce((sum, item) => sum + finalPrice(item.product) * item.qty, 0);
+    const productDiscount = Math.max(0, originalSubtotal - productsTotal);
 
     const redeemInput = document.getElementById('redeemPointsInput');
     const redeemMessage = document.getElementById('redeemPointsMessage');
     const requestedPoints = Number(redeemInput?.value || 0);
-    const validRedemption = Number.isInteger(requestedPoints) &&
-        requestedPoints >= 0 &&
-        requestedPoints % 100 === 0 &&
-        requestedPoints <= availableLoyaltyPoints &&
-        requestedPoints / 100 <= total;
+    const validRedemption = Number.isInteger(requestedPoints) && requestedPoints >= 0 &&
+        requestedPoints % 100 === 0 && requestedPoints <= availableLoyaltyPoints &&
+        requestedPoints / 100 <= productsTotal;
     const redeemPoints = validRedemption ? requestedPoints : 0;
+    const pointsDiscount = redeemPoints / 100;
+    if (redeemMessage) redeemMessage.textContent = validRedemption || requestedPoints === 0 ? '' :
+        'النقاط غير صالحة أو رصيدك غير كافٍ أو قيمة الخصم أكبر من الطلب.';
 
-    if (redeemMessage) {
-        redeemMessage.textContent = validRedemption || requestedPoints === 0
-            ? ''
-            : 'النقاط غير صالحة أو رصيدك غير كافٍ أو قيمة الخصم أكبر من الطلب.';
-    }
-    const codeInput = document.getElementById('discountCodeInput');
-    const codeText = codeInput?.value.trim() || '';
-    const eligibleForCode = codeText
-        ? Object.entries(cart).reduce((sum, [id, qty]) => {
-            const p = allProducts.find(x => x.id === Number(id));
-            return sum + (p && getProductDiscount(p) === 0 ? finalPrice(p) * Number(qty) : 0);
-        }, 0)
-        : 0;
-    const estimatedCodeDiscount = Math.round(eligibleForCode * 0.20 * 100) / 100;
-    totalHost.textContent = money(Math.max(0, total - estimatedCodeDiscount - redeemPoints / 100));
+    const codeText = document.getElementById('discountCodeInput')?.value.trim() || '';
+    const eligibleForCode = codeText ? entries.reduce((sum, item) =>
+        sum + (getProductDiscount(item.product) === 0 ? finalPrice(item.product) * item.qty : 0), 0) : 0;
+    const codeDiscount = Math.round(eligibleForCode * 0.20 * 100) / 100;
+    const finalTotal = Math.max(0, productsTotal - codeDiscount - pointsDiscount);
+
+    const setText = (id, value) => { const element = document.getElementById(id); if (element) element.textContent = value; };
+    setText('cartSubtotal', money(originalSubtotal) + ' د.أ');
+    setText('cartProductDiscount', '-' + money(productDiscount) + ' د.أ');
+    setText('cartCodeDiscount', '-' + money(codeDiscount) + ' د.أ');
+    setText('cartPointsDiscount', '-' + money(pointsDiscount) + ' د.أ');
+    totalHost.textContent = money(finalTotal);
+
+    const codeRow = document.getElementById('cartCodeDiscountRow');
+    const pointsRow = document.getElementById('cartPointsDiscountRow');
+    if (codeRow) codeRow.hidden = codeDiscount <= 0;
+    if (pointsRow) pointsRow.hidden = pointsDiscount <= 0;
+    const pointsBalance = document.getElementById('cartPointsBalance');
+    if (pointsBalance) pointsBalance.textContent = String(availableLoyaltyPoints || 0);
     const codeMessage = document.getElementById('discountCodeMessage');
     if (codeMessage) codeMessage.textContent = codeText
-        ? (estimatedCodeDiscount > 0 ? 'خصم تقديري: ' + money(estimatedCodeDiscount) + ' د.أ، وسيتم التحقق من الكود عند إرسال الطلب.' : 'لا يوجد في السلة منتجات مؤهلة لهذا الخصم.')
+        ? (codeDiscount > 0 ? 'خصم تقديري: ' + money(codeDiscount) + ' د.أ، وسيتم التحقق من الكود عند إرسال الطلب.' : 'لا توجد منتجات مؤهلة لهذا الخصم.')
         : '';
-
-    const count = Object.entries(cart).reduce((sum, [id, qty]) => {
-        const product = allProducts.find(p => p.id === Number(id));
-        return sum + (product ? Number(qty) : 0);
-    }, 0);
 
     const badge = document.getElementById('floatingCartCount');
     if (badge) badge.textContent = String(count);
-
     const bottomBadge = document.getElementById('bottomCartCount');
     if (bottomBadge) bottomBadge.textContent = String(count);
 }
