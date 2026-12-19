@@ -3207,3 +3207,8 @@ body{padding-bottom:105px!important}
   width: 100%;
   flex: 1 1 100%;
 }
+
+
+/* إخفاء قائمة المنتجات العامة أسفل البحث؛ تبقى المنتجات داخل أقسام تصنيفاتها */
+#products { display: none !important; }
+.shop-layout:has(#products) { display: none !important; }
