@@ -4216,3 +4216,37 @@ html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-
   color:#e1effa !important;
   opacity:1 !important;
 }
+
+
+/* Dedicated visible notification message block */
+#storeNotificationList .store-notification-body{
+  display:block !important;
+  width:100% !important;
+  box-sizing:border-box !important;
+  margin:12px 0 !important;
+  padding:16px !important;
+  min-height:58px !important;
+  background:#123f67 !important;
+  color:#fff !important;
+  border:1px solid #67b9ee !important;
+  border-radius:12px !important;
+  direction:rtl !important;
+  text-align:right !important;
+  opacity:1 !important;
+}
+#storeNotificationList .store-notification-body strong{
+  display:block !important;
+  color:#ffd43b !important;
+  margin-bottom:8px !important;
+  font-size:15px !important;
+}
+#storeNotificationList .store-notification-body span{
+  display:block !important;
+  color:#fff !important;
+  -webkit-text-fill-color:#fff !important;
+  font-size:19px !important;
+  font-weight:800 !important;
+  line-height:1.9 !important;
+  white-space:pre-wrap !important;
+  overflow-wrap:anywhere !important;
+}
