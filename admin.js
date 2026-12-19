@@ -1436,20 +1436,20 @@ async function loadDiscountCampaigns() {
         const exhausted = c.max_uses !== null && Number(c.used_count) >= Number(c.max_uses);
         const active = Boolean(c.is_active) && !expired && !exhausted;
         const status = !c.is_active ? 'موقوف' : expired ? 'منتهي' : exhausted ? 'مكتمل الاستخدام' : 'فعال';
-        return \`
+        return `
           <article class="cartline" style="display:block;border:1px solid #dce5f0;border-radius:12px;margin:12px 0;padding:14px">
             <div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center">
-              <strong style="font-size:19px;letter-spacing:1px;color:#082b5c">\${esc(c.code)}</strong>
-              <span class="status" style="background:\${active?'#dcfce7':'#fee2e2'};color:\${active?'#166534':'#991b1b'}">\${status}</span>
+              <strong style="font-size:19px;letter-spacing:1px;color:#082b5c">${esc(c.code)}</strong>
+              <span class="status" style="background:${active?'#dcfce7':'#fee2e2'};color:${active?'#166534':'#991b1b'}">${status}</span>
             </div>
-            <p style="margin:8px 0">الفئة: <b>\${audience}</b> | الخصم: <b>\${money(c.discount_percent)}%</b></p>
-            <p style="margin:5px 0">الاستخدامات: <b>\${Number(c.used_count)}</b> / <b>\${c.max_uses === null ? 'غير محدود' : Number(c.max_uses)}</b> | لكل حساب: <b>\${Number(c.per_user_limit)}</b></p>
-            <p style="margin:5px 0">الانتهاء: <b>\${c.expires_at ? new Date(c.expires_at).toLocaleString('ar-JO') : 'بدون تاريخ انتهاء'}</b></p>
+            <p style="margin:8px 0">الفئة: <b>${audience}</b> | الخصم: <b>${money(c.discount_percent)}%</b></p>
+            <p style="margin:5px 0">الاستخدامات: <b>${Number(c.used_count)}</b> / <b>${c.max_uses === null ? 'غير محدود' : Number(c.max_uses)}</b> | لكل حساب: <b>${Number(c.per_user_limit)}</b></p>
+            <p style="margin:5px 0">الانتهاء: <b>${c.expires_at ? new Date(c.expires_at).toLocaleString('ar-JO') : 'بدون تاريخ انتهاء'}</b></p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-              <button type="button" class="small-btn secondary" onclick="toggleDiscountCampaign(\${c.id},\${!c.is_active})">\${c.is_active?'⏸ إيقاف الكود':'▶ تفعيل الكود'}</button>
-              <button type="button" class="small-btn reject-btn" onclick="deleteDiscountCampaign(\${c.id})">🗑 حذف</button>
+              <button type="button" class="small-btn secondary" onclick="toggleDiscountCampaign(${c.id},${!c.is_active})">${c.is_active?'⏸ إيقاف الكود':'▶ تفعيل الكود'}</button>
+              <button type="button" class="small-btn reject-btn" onclick="deleteDiscountCampaign(${c.id})">🗑 حذف</button>
             </div>
-          </article>\`;
+          </article>`;
     }).join('');
 }
 document.getElementById('discountCampaignForm')?.addEventListener('submit', async e => {
