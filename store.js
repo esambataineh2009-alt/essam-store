@@ -362,9 +362,9 @@ function renderHomeCategorySections() {
                 ${activeOffer ? `<span class="offer-countdown home-category-offer-countdown" data-end="${new Date(activeOffer.end).toISOString()}" style="display:block;background:#082b5c;color:#fff;padding:6px 8px;border-radius:8px;margin:7px 0;font-size:12px;font-weight:900;text-align:center">ينتهي خلال: --:--:--</span>` : ''}
                 <label class="home-quantity-label" for="home-qty-${esc(String(p.id))}">الكمية المطلوبة</label>
                 <div class="home-quantity-control">
-                    <button type="button" aria-label="تقليل الكمية" data-home-qty-change="${productId}" data-delta="-1">−</button>
+                    <button type="button" aria-label="تقليل الكمية" onclick="changeHomeProductQty(${productId}, -1)">−</button>
                     <input id="home-qty-${esc(String(p.id))}" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="الكمية المطلوبة">
-                    <button type="button" aria-label="زيادة الكمية" data-home-qty-change="${productId}" data-delta="1">+</button>
+                    <button type="button" aria-label="زيادة الكمية" onclick="changeHomeProductQty(${productId}, 1)">+</button>
                 </div>
                 <button type="button" onclick='addHomeProductToCart(${productId})'>أضف للسلة</button>
             </article>
