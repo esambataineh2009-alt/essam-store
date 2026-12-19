@@ -4066,3 +4066,15 @@ body.account-light-mode #accountSection .account-guest-copy h3 {color:#171717!im
  #accountSection .account-welcome h3{font-size:18px!important}
  #accountSection #myDiscountCodeValue{font-size:19px}
 }
+
+/* Store language selector and left-to-right presentation */
+#accountLanguageSelect{min-width:122px;max-width:145px;min-height:42px;padding:7px 10px;border:1px solid #78b5e4;border-radius:12px;background:#0b3c68;color:#fff;font-weight:800;font-size:14px;direction:ltr}
+#accountSection .account-static-row{gap:12px}
+html[dir="ltr"] body{direction:ltr}
+html[dir="ltr"] #accountSection,html[dir="ltr"] #ordersPage,html[dir="ltr"] #cartPage,html[dir="ltr"] #specialOrderPage{direction:ltr}
+html[dir="ltr"] .account-menu-copy,html[dir="ltr"] .account-accordion-content,html[dir="ltr"] .account-welcome-content{text-align:left!important}
+html[dir="ltr"] .account-menu-arrow{transform:rotate(180deg)}
+html[dir="ltr"] .account-menu-row{direction:ltr}
+html[dir="ltr"] input,html[dir="ltr"] textarea,html[dir="ltr"] select{direction:ltr;text-align:left}
+html[dir="ltr"] .account-accordion-content label{text-align:left!important}
+html[dir="ltr"] .section-heading,html[dir="ltr"] .cart-heading,html[dir="ltr"] .toolbar{direction:ltr}
