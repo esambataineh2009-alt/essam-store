@@ -4441,3 +4441,40 @@ html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-
 #cartPage .cart-summary-final{font-size:14px}
 #cartPage .cart-summary-final strong{font-size:21px}
 }
+
+
+/* وضوح أكواد الخصم في صفحة حسابي */
+#accountSection #myDiscountCodeList .my-discount-code-item {
+  background: #0b3155 !important;
+  border: 1px solid #62b5e8 !important;
+}
+#accountSection #myDiscountCodeList .my-discount-code-item h3 {
+  color: #ffd43b !important;
+  font-size: 21px !important;
+  font-weight: 900 !important;
+}
+#accountSection #myDiscountCodeList .my-discount-code-item p[dir="ltr"] {
+  background: #f0f5ff !important;
+  color: #102d50 !important;
+  -webkit-text-fill-color: #102d50 !important;
+  border: 1px solid #9fc8ef !important;
+  font-size: 24px !important;
+  line-height: 1.5 !important;
+  letter-spacing: 1px !important;
+}
+#accountSection #myDiscountCodeList .my-discount-code-item p:not([dir="ltr"]) {
+  background: transparent !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  line-height: 1.8 !important;
+  opacity: 1 !important;
+}
+#accountSection #myDiscountCodeList .my-discount-code-item button {
+  color: #08213b !important;
+  -webkit-text-fill-color: #08213b !important;
+  background: linear-gradient(180deg,#ffdf39,#ffbd00) !important;
+  font-size: 18px !important;
+  font-weight: 900 !important;
+}
