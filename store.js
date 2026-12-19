@@ -1256,20 +1256,35 @@ document.getElementById('customerLoginForm').addEventListener('submit', async e 
     const password = document.getElementById('loginPassword').value;
 
     accountMessage.textContent = 'جارٍ تسجيل الدخول...';
-
-    const { error } = await sb.auth.signInWithPassword({
-        email,
-        password
-    });
-
-    if (error) {
-        accountMessage.textContent =
-            'تعذر تسجيل الدخول: ' + error.message;
-        return;
+    const submitButton = e.submitter || document.querySelector('#customerLoginForm button[type="submit"]');
+    if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = 'جارٍ التحقق...';
     }
 
-    await loadProducts();
-    await loadCustomerProfile();
+    try {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+
+        if (error) {
+            accountMessage.textContent = 'تعذر تسجيل الدخول: ' + error.message;
+            return;
+        }
+
+        await loadProducts();
+        await loadCustomerProfile();
+
+        if (accountProfile.hidden) {
+            accountMessage.textContent = 'تم تسجيل الدخول، لكن تعذر تحميل بيانات الحساب. حاول تحديث الصفحة أو تواصل معنا.';
+        }
+    } catch (err) {
+        console.error('Customer login flow error:', err);
+        accountMessage.textContent = 'تم التحقق من بيانات الدخول لكن حدث خطأ أثناء تحميل الحساب: ' + (err?.message || 'خطأ غير معروف');
+    } finally {
+        if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.textContent = 'تسجيل الدخول ←';
+        }
+    }
 });
 
 
