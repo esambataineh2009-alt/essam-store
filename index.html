@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=30">
+<link rel="stylesheet" href="style.css?v=31">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -252,8 +252,11 @@
         <div class="account-menu-card account-profile-accordion">
           <div class="account-menu-row account-static-row">
             <span class="account-menu-icon">🌐</span>
-            <span class="account-menu-copy"><strong>اللغة</strong><small>العربية</small></span>
-            <span class="account-menu-arrow">↔</span>
+            <span class="account-menu-copy"><strong>اللغة</strong><small>اختر لغة المتجر</small></span>
+            <select id="accountLanguageSelect" aria-label="لغة المتجر">
+              <option value="ar">العربية</option>
+              <option value="en">English</option>
+            </select>
           </div>
         </div>
         <a class="account-menu-card account-help-row" href="https://wa.me/962781399164?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A3%D8%AD%D8%AA%D8%A7%D8%AC%20%D9%85%D8%B3%D8%A7%D8%B9%D8%AF%D8%A9" target="_blank" rel="noopener">
@@ -338,6 +341,7 @@
 
 <script src="config.js"></script>
 <script src="store.js?v=18"></script>
+<script src="language.js?v=1"></script>
 
 <script>
 function openAccountWholesale() {
