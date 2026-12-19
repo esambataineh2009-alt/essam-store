@@ -2168,12 +2168,21 @@ async function enableStorePushNotifications() {
         });
         if (error) throw error;
         if (data?.error) throw new Error(data.error);
-        say('تم تفعيل إشعارات المتجر على هذا الجهاز بنجاح ✅');
+        say('إشعارات المتجر مفعّلة على هذا الجهاز ✅');
+        localStorage.setItem('store_push_enabled', '1');
+        if (button) button.hidden = true;
     } catch (error) {
         console.error('Push subscription failed:', error);
         say('تعذر تفعيل الإشعارات: ' + (error.message || 'حاول مرة أخرى.'));
     } finally {
         if (button) button.disabled = false;
     }
+}
+// Restore the enabled state after reopening the account page.
+if (localStorage.getItem('store_push_enabled') === '1') {
+    const savedButton = document.getElementById('enablePushNotifications');
+    const savedStatus = document.getElementById('pushSubscriptionStatus');
+    if (savedButton) savedButton.hidden = true;
+    if (savedStatus) savedStatus.textContent = 'إشعارات المتجر مفعّلة على هذا الجهاز ✅';
 }
 document.getElementById('enablePushNotifications')?.addEventListener('click', enableStorePushNotifications);
