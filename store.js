@@ -199,6 +199,7 @@ if (user) {
 
 
     renderProducts();
+    renderHomeCategorySections();
     renderCart();
     updateHomeTemporaryOffer();
 }
@@ -233,6 +234,7 @@ async function loadCategories() {
         }
 
         renderCategories();
+    renderHomeCategorySections();
 
     } catch (error) {
         console.error('Categories Error:', error);
@@ -256,27 +258,86 @@ function renderCategories() {
     const host = document.getElementById('categories');
     if (!host) return;
 
-    const categorySelect = document.getElementById('category');
-    const selected = categorySelect ? categorySelect.value : '';
-
     host.innerHTML = `
-        <div class="category-card" onclick="selectOffers()" style="cursor:pointer">
-            <div style="font-size:45px;padding:25px">🔥</div>
+        <div class="category-card category-shortcut" onclick="scrollToCategorySection('__offers__')" style="cursor:pointer">
+            <div class="category-icon-fallback">🔥</div>
             <h3>العروض</h3>
         </div>
     ` + (
         allCategories.length
             ? allCategories.map(c => `
-                <div class="category-card ${selected === c.name ? 'active' : ''}"
-                     onclick="selectCategory('${esc(c.name).replace(/'/g, '&#39;')}')">
+                <div class="category-card category-shortcut"
+                     onclick="scrollToCategorySection('${esc(c.name).replace(/'/g, '&#39;')}')">
                     ${c.image_url
                         ? `<img src="${esc(c.image_url)}" alt="${esc(c.name)}" loading="lazy" decoding="async">`
-                        : '<div style="font-size:45px;padding:25px">📦</div>'}
+                        : '<div class="category-icon-fallback">📦</div>'}
                     <h3>${esc(c.name)}</h3>
                 </div>
             `).join('')
             : '<p>لا توجد أصناف حالياً</p>'
     );
+
+    renderHomeCategorySections();
+}
+
+function scrollToCategorySection(name) {
+    const target = document.getElementById(name === '__offers__' ? 'home-offers-section' : 'home-category-' + name);
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function renderHomeCategorySections() {
+    const host = document.getElementById('categoryProductSections');
+    if (!host) return;
+
+    const query = (document.getElementById('search')?.value || '').trim().toLowerCase();
+    const makeCards = products => products.map(p => {
+        const discount = getProductDiscount(p);
+        const price = finalPrice(p);
+        const productId = JSON.stringify(p.id);
+        return `
+            <article class="product home-category-product">
+                ${p.image_url ? `<img src="${esc(p.image_url)}" alt="${esc(p.name)}" loading="lazy" decoding="async">` : '<div class="home-product-placeholder">📦</div>'}
+                <h3>${esc(p.name)}</h3>
+                <p class="muted">${esc(p.description || p.category || '')}</p>
+                <div class="price">
+                    ${discount > 0 ? `<span class="home-old-price">${money(Number(p.price || 0))} د.أ</span><span class="home-discount">خصم ${discount}%</span>` : hasWholesalePrice(p) ? '<span class="home-wholesale">سعر الجملة</span>' : ''}
+                    <strong>${money(price)} د.أ</strong>
+                </div>
+                <button type="button" onclick='addToCart(${productId}, 1)'>أضف للسلة</button>
+            </article>
+        `;
+    }).join('');
+
+    const sections = [];
+    const offers = allProducts.filter(p => getProductDiscount(p) > 0 && (p.name + ' ' + (p.description || '')).toLowerCase().includes(query));
+    if (offers.length) {
+        sections.push(`
+            <section class="home-category-row" id="home-offers-section">
+                <div class="home-category-heading"><h2>🔥 العروض والخصومات</h2><button type="button" onclick="selectOffers()">عرض الكل ←</button></div>
+                <div class="home-category-products">${makeCards(offers)}</div>
+            </section>
+        `);
+    }
+
+    allCategories.forEach(c => {
+        const products = allProducts.filter(p =>
+            p.category === c.name &&
+            (p.name + ' ' + (p.description || '')).toLowerCase().includes(query)
+        );
+        if (!products.length) return;
+        const sectionId = 'home-category-' + c.name;
+        sections.push(`
+            <section class="home-category-row" id="${esc(sectionId)}">
+                <div class="home-category-heading">
+                    <h2>${esc(c.name)}</h2>
+                    <button type="button" onclick="selectCategory('${esc(c.name).replace(/'/g, '&#39;')}')">عرض الكل ←</button>
+                </div>
+                <div class="home-category-products">${makeCards(products)}</div>
+            </section>
+        `);
+    });
+
+    host.innerHTML = sections.length ? sections.join('') : '<p class="home-category-empty">لا توجد منتجات ضمن التصنيفات حالياً.</p>';
 }
 
 
@@ -530,7 +591,7 @@ function addOfferToCart(id) {
     renderCart();
     saveCart();
 
-    input.value = '1';
+    if (input) input.value = '1';
     showToast('🔥 تمت إضافة العرض إلى السلة');
 }
 
@@ -605,12 +666,12 @@ function changeOfferQty(id, delta) {
 
 
 // إضافة منتج للسلة
-function addToCart(id) {
+function addToCart(id, quantityOverride) {
     const p = allProducts.find(x => x.id === id);
     if (!p) return;
 
     const input = document.getElementById('qty-' + id);
-    const qty = Number(input?.value);
+    const qty = quantityOverride === undefined ? Number(input?.value) : Number(quantityOverride);
 
     if (!Number.isInteger(qty) || qty < 1) {
         alert('أدخل كمية صحيحة لا تقل عن 1.');
@@ -912,7 +973,7 @@ setInterval(updateOfferCountdowns, 1000);
 updateOfferCountdowns();
 
 // البحث والتصنيف
-document.getElementById('search').addEventListener('input', renderProducts);
+document.getElementById('search').addEventListener('input', () => { renderProducts(); renderHomeCategorySections(); });
 document.getElementById('category').addEventListener('change', renderProducts);
 document.getElementById('redeemPointsInput')?.addEventListener('input', renderCart);
 document.getElementById('discountCodeInput')?.addEventListener('input', renderCart);
