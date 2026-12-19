@@ -3545,3 +3545,38 @@ body{padding-bottom:105px!important}
     text-align:center !important;
   }
 }
+
+
+/* إعادة شبكة التصنيفات إلى أربعة مربعات في كل صف */
+@media (max-width:600px) {
+  #categoriesPage .categories-grid {
+    display:grid !important;
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    gap:9px 6px !important;
+    overflow:visible !important;
+    padding:6px 0 10px !important;
+  }
+  #categoriesPage .category-card.category-shortcut {
+    min-width:0 !important;
+    width:100% !important;
+    min-height:0 !important;
+    padding:6px 3px !important;
+    border-radius:14px !important;
+  }
+  #categoriesPage .category-card.category-shortcut img,
+  #categoriesPage .category-card.category-shortcut .category-icon-fallback {
+    width:100% !important;
+    height:68px !important;
+    min-height:68px !important;
+    padding:5px !important;
+    object-fit:contain !important;
+    font-size:30px !important;
+  }
+  #categoriesPage .category-card.category-shortcut h3 {
+    margin:6px 0 1px !important;
+    padding:0 1px !important;
+    font-size:10px !important;
+    line-height:1.35 !important;
+    text-align:center !important;
+  }
+}
