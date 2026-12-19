@@ -4082,3 +4082,32 @@ html[dir="ltr"] .section-heading,html[dir="ltr"] .cart-heading,html[dir="ltr"] .
 /* Keep Arabic product and category names readable when the interface is English */
 html[dir="ltr"] .product-card,html[dir="ltr"] .product-item,html[dir="ltr"] .category-card,html[dir="ltr"] .category-item{direction:rtl}
 html[dir="ltr"] .product-name,html[dir="ltr"] .category-name{direction:rtl;text-align:right}
+
+
+/* Improve notification subscription message contrast */
+#accountSection #pushSubscriptionStatus{
+  display:block!important;
+  margin:12px 0 0!important;
+  padding:14px 16px!important;
+  border:1px solid #3b91c8!important;
+  border-radius:14px!important;
+  background:linear-gradient(135deg,#103f68,#082b4b)!important;
+  color:#ffffff!important;
+  font-size:16px!important;
+  font-weight:800!important;
+  line-height:1.9!important;
+  text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+#accountSection .account-accordion-content #enablePushNotifications{
+  display:block!important;
+  width:100%!important;
+  min-height:52px!important;
+  margin-top:10px!important;
+  border:1px solid #ffe16a!important;
+  border-radius:14px!important;
+  background:linear-gradient(180deg,#ffdf39,#ffbd00)!important;
+  color:#08213b!important;
+  font-size:16px!important;
+  font-weight:900!important;
+}
