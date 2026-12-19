@@ -1,11 +1,11 @@
-const CACHE_NAME = 'tawzeeat-essam-v43';
+const CACHE_NAME = 'tawzeeat-essam-v44';
 const IMAGE_CACHE_NAME = 'tawzeeat-essam-images-v1';
 const FILES_TO_CACHE = [
     './',
     './index.html',
-    './style.css?v=36',
+    './style.css?v=40',
     './config.js',
-    './store.js?v=19',
+    './store.js?v=25',
     './language.js?v=4',
     './manifest.json',
     './icon-192.png',
