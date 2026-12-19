@@ -1357,58 +1357,57 @@ async function loadCustomerLoyaltyPoints(userId) {
 // تحميل كود الخصم الخاص بزبون المفرق
 async function loadCustomerDiscountCode(profile) {
     const card = document.getElementById('myDiscountCodeCard');
-    const codeEl = document.getElementById('myDiscountCodeValue');
-    const statusEl = document.getElementById('myDiscountCodeStatus');
+    const list = document.getElementById('myDiscountCodeList');
     const checkoutBox = document.getElementById('customerDiscountCodeBox');
-    const accountCodeSection = document.getElementById('discountCodeAccordion');
-    const input = document.getElementById('discountCodeInput');
     const codeMessage = document.getElementById('discountCodeMessage');
-    if (!card) return;
+    if (!card || !list) return;
     if (checkoutBox) checkoutBox.hidden = false;
-
-    // أكواد الحملات متاحة للمفرق والجملة، والبطاقة الشخصية القديمة للمفرق فقط.
-    if (profile?.account_type === 'wholesale') {
-        card.hidden = true;
-        if (accountCodeSection) accountCodeSection.hidden = true;
-        if (input) {
-            input.value = '';
-            input.disabled = false;
-            delete input.dataset.validCode;
-            delete input.dataset.discountPercent;
-        }
-        if (codeMessage) codeMessage.textContent = 'أدخل كود الخصم المخصص لتجار الجملة ثم اضغط تطبيق.';
-        return;
-    }
 
     const { data, error } = await sb.rpc('get_my_discount_code');
-    if (error || !data?.length) {
+    if (error) {
         card.hidden = true;
-        if (accountCodeSection) accountCodeSection.hidden = true;
-        if (codeMessage) codeMessage.textContent = 'أدخل كود الخصم المخصص لحسابك ثم اضغط تطبيق.';
-        console.error('Discount code load:', error);
+        console.error('Discount codes load:', error);
         return;
     }
-    const item = data[0];
-    card.hidden = false;
-    if (accountCodeSection) accountCodeSection.hidden = false;
-    if (checkoutBox) checkoutBox.hidden = false;
-    codeEl.textContent = item.code;
-    statusEl.textContent = item.used_at ? 'تم استخدام الكود مسبقاً.' : 'كودك جاهز! تم إدخاله تلقائياً ويمكن استخدامه مرة واحدة.';
-    if (input) {
-        input.dataset.validCode = String(item.code || '').trim().toUpperCase();
-        input.dataset.discountPercent = String(Number(item.discount_percent || 0));
-        input.value = item.used_at ? '' : item.code;
-        input.disabled = false;
+    const codes = data || [];
+    if (!codes.length) {
+        card.hidden = true;
+        list.innerHTML = '<p>لا توجد أكواد خصم متاحة لحسابك حالياً.</p>';
+        if (codeMessage) codeMessage.textContent = 'إذا وصلك كود خصم، أدخله هنا واضغط تطبيق.';
+        return;
     }
-    if (codeMessage) codeMessage.textContent = item.used_at
-        ? 'تم استخدام الكود الشخصي مسبقاً. يمكنك إدخال كود حملة آخر.'
-        : 'تم تفعيل كودك الشخصي تلقائياً بخصم ' + Number(item.discount_percent || 0) + '%.';
-    const copy = document.getElementById('copyMyDiscountCode');
-    if (copy) copy.onclick = async () => {
-        try { await navigator.clipboard.writeText(item.code); copy.textContent = 'تم نسخ الكود'; }
-        catch (_) { alert('الكود: ' + item.code); }
-    };
-    renderCart();
+
+    card.hidden = false;
+    list.replaceChildren();
+    codes.forEach((item, index) => {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'my-discount-code-item';
+        wrapper.style.cssText = 'background:#102f53;border:1px solid #4b91c4;border-radius:14px;padding:14px;margin:12px 0;text-align:center';
+        const title = document.createElement('h3');
+        title.textContent = '🎁 كود الخصم ' + (index + 1);
+        const code = document.createElement('p');
+        code.dir = 'ltr';
+        code.style.cssText = 'background:#e8f1ff;color:#15365c;border-radius:10px;padding:16px;font-size:21px;font-weight:800;overflow-wrap:anywhere';
+        code.textContent = item.code;
+        const status = document.createElement('p');
+        status.textContent = item.used_at ? 'تم استخدام هذا الكود بتاريخ ' + new Date(item.used_at).toLocaleDateString('ar-JO') : 'متاح للاستخدام عند الطلب — خصم ' + Number(item.discount_percent || 0) + '%';
+        const copy = document.createElement('button');
+        copy.type = 'button';
+        copy.textContent = '📋 نسخ الكود';
+        copy.addEventListener('click', async () => {
+            try {
+                await navigator.clipboard.writeText(item.code);
+                copy.textContent = '✅ تم نسخ الكود';
+            } catch (_) {
+                window.prompt('انسخ كود الخصم:', item.code);
+            }
+        });
+        wrapper.append(title, code, status, copy);
+        list.appendChild(wrapper);
+    });
+
+    // لا نضع كوداً عاماً تلقائياً في السلة؛ الزبون يختار الكود الذي يريد استخدامه.
+    if (codeMessage) codeMessage.textContent = 'أدخل أحد الأكواد الظاهرة أعلاه في السلة واضغط تطبيق.';
 }
 
 async function applyDiscountCode() {
