@@ -303,7 +303,13 @@ function renderHomeCategorySections() {
                     ${discount > 0 ? `<span class="home-old-price">${money(Number(p.price || 0))} د.أ</span><span class="home-discount">خصم ${discount}%</span>` : hasWholesalePrice(p) ? '<span class="home-wholesale">سعر الجملة</span>' : ''}
                     <strong>${money(price)} د.أ</strong>
                 </div>
-                <button type="button" onclick='addToCart(${productId}, 1)'>أضف للسلة</button>
+                <label class="home-quantity-label" for="home-qty-${esc(String(p.id))}">الكمية المطلوبة</label>
+                <div class="home-quantity-control">
+                    <button type="button" aria-label="تقليل الكمية" onclick="changeHomeProductQty(${productId}, -1)">−</button>
+                    <input id="home-qty-${esc(String(p.id))}" type="number" min="1" step="1" value="1" inputmode="numeric" aria-label="الكمية المطلوبة">
+                    <button type="button" aria-label="زيادة الكمية" onclick="changeHomeProductQty(${productId}, 1)">+</button>
+                </div>
+                <button type="button" onclick='addHomeProductToCart(${productId})'>أضف للسلة</button>
             </article>
         `;
     }).join('');
@@ -664,6 +670,26 @@ function changeOfferQty(id, delta) {
     input.value = qty;
 }
 
+
+// تعديل كمية المنتج داخل بطاقة التصنيف في الصفحة الرئيسية
+function changeHomeProductQty(id, delta) {
+    const input = document.getElementById('home-qty-' + id);
+    if (!input) return;
+    const current = Math.max(1, parseInt(input.value, 10) || 1);
+    input.value = Math.max(1, current + Number(delta));
+}
+
+// إضافة الكمية المختارة من بطاقة التصنيف إلى السلة
+function addHomeProductToCart(id) {
+    const input = document.getElementById('home-qty-' + id);
+    const qty = parseInt(input?.value, 10);
+    if (!Number.isInteger(qty) || qty < 1) {
+        alert('أدخل كمية صحيحة لا تقل عن 1.');
+        return;
+    }
+    addToCart(id, qty);
+    if (input) input.value = '1';
+}
 
 // إضافة منتج للسلة
 function addToCart(id, quantityOverride) {
