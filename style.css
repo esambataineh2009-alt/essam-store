@@ -3197,3 +3197,13 @@ body{padding-bottom:105px!important}
     padding: 8px 4px !important;
   }
 }
+
+
+/* إخفاء قائمة اختيار كل الأصناف والاكتفاء بالبحث */
+.toolbar .category-wrap {
+  display: none !important;
+}
+.toolbar .search-wrap {
+  width: 100%;
+  flex: 1 1 100%;
+}
