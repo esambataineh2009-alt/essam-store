@@ -32,7 +32,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=40">
+<link rel="stylesheet" href="style.css?v=41">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
@@ -110,51 +110,24 @@
 
 <!-- صفحة السلة وإرسال الطلب -->
 <section id="specialOrderPage" class="store-page" hidden><section class="section-heading"><div><span class="eyebrow dark">📝 طلب خاص</span><h2>ابعث طلبية خاصة</h2><p>اكتب شو محتاج وارفق صور الأصناف، حتى لو مش موجودة بالمتجر.</p></div></section><aside class="cartbox" style="max-width:760px;margin:auto"><form id="specialOrderForm" style="display:grid;gap:12px"><label>اسمك</label><input name="customer_name" required maxlength="120" placeholder="اكتب اسمك"><label>رقم الهاتف</label><input name="phone" type="tel" required maxlength="30" placeholder="07xxxxxxxx"><label>تفاصيل الطلبية</label><textarea name="description" required maxlength="3000" rows="5" placeholder="اكتب أسماء الأصناف والمواصفات المطلوبة..."></textarea><label>الكمية المطلوبة (اختياري)</label><input name="quantity" maxlength="100" placeholder="مثلاً: 5 قطع"><label>صور الطلبية (حتى 5 صور)</label><input id="specialOrderImages" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>حجم الصورة الواحدة حتى 5 ميغابايت.</small><div id="specialOrderPreview" style="display:flex;gap:8px;flex-wrap:wrap"></div><label>ملاحظات إضافية</label><textarea name="notes" rows="3" maxlength="1500"></textarea><button type="submit" id="specialOrderSubmit">📨 إرسال الطلبية</button><p id="specialOrderMessage" role="status"></p></form></aside></section>
-<section id="cartPage" class="store-page" hidden>
-<section class="section-heading">
-<div><span class="eyebrow dark">🛒 مشترياتك</span><h2>سلة مشترياتك</h2><p>راجع المنتجات والكميات قبل إرسال الطلب</p></div>
+<section id="cartPage" class="store-page cart-page" hidden>
+  <div class="cart-brand-banner"><div class="cart-brand-mark">⚡</div><div class="cart-brand-copy"><strong>توزيعات عصام البطاينه</strong><span>للأدوات الكهربائية والإنارة</span></div><div class="cart-brand-art" aria-hidden="true">💡 🔌</div></div>
+  <div class="cart-steps" aria-label="خطوات إتمام الطلب"><div class="cart-step active"><span>🛒</span><b>السلة</b></div><i></i><div class="cart-step"><span>▤</span><b>البيانات</b></div><i></i><div class="cart-step"><span>✓</span><b>التأكيد</b></div></div>
+  <section class="cart-design-panel"><div class="cart-design-heading"><div><span class="cart-design-icon">🛒</span><h2>سلة المشتريات</h2></div><span class="cart-items-count"><b id="cartItemsCount">0</b> منتجات</span></div><div id="cart" class="cart-items-list"><p class="cart-empty-state">سلتك فارغة حالياً، تصفح المنتجات وأضف ما تحتاجه.</p></div></section>
+  <div class="cart-tools-grid">
+    <div id="redeemPointsBox" class="cart-tool-card cart-points-card" hidden><div class="cart-tool-heading"><span>🎁</span><div><strong>استخدام النقاط</strong><small>رصيدك: <b id="cartPointsBalance">0</b> نقطة</small></div></div><label for="redeemPointsInput">عدد النقاط المراد استخدامها</label><input id="redeemPointsInput" type="number" min="0" step="100" value="0" inputmode="numeric"><small>كل 100 نقطة تخصم ديناراً واحداً.</small><p id="redeemPointsMessage" class="cart-tool-message"></p></div>
+    <div id="customerDiscountCodeBox" class="cart-tool-card cart-code-card" hidden><div class="cart-tool-heading"><span>％</span><div><strong>كود الخصم</strong><small>خصم خاص على المنتجات المؤهلة</small></div></div><div class="cart-code-entry"><input id="discountCodeInput" type="text" placeholder="أدخل كود الخصم" autocomplete="off"><button type="button" onclick="renderCart()">تطبيق</button></div><small>يُطبق على المنتجات التي لا يوجد عليها خصم مسبق، ويُستخدم مرة واحدة.</small><p id="discountCodeMessage" class="cart-tool-message"></p></div>
+  </div>
+  <section class="cart-summary-card"><div class="cart-summary-heading"><span>🧾</span><h3>ملخص الطلب</h3></div><div class="cart-summary-row"><span>المجموع قبل الخصم</span><strong id="cartSubtotal">0.00 د.أ</strong></div><div class="cart-summary-row discount"><span>خصم المنتجات</span><strong id="cartProductDiscount">-0.00 د.أ</strong></div><div class="cart-summary-row discount" id="cartCodeDiscountRow" hidden><span>خصم الكود</span><strong id="cartCodeDiscount">-0.00 د.أ</strong></div><div class="cart-summary-row discount" id="cartPointsDiscountRow" hidden><span>خصم النقاط</span><strong id="cartPointsDiscount">-0.00 د.أ</strong></div><div class="cart-summary-final"><span>المجموع النهائي</span><strong><b id="total">0.00</b> د.أ</strong></div></section>
+  <aside class="cart-checkout-card" id="order-area"><div class="cart-checkout-heading"><span>📋</span><div><h3>بيانات الطلب والتوصيل</h3><small>تأكد من بياناتك قبل إرسال الطلب</small></div></div><form id="orderForm"><div class="cart-form-grid">
+    <label>اسم المحل / الزبون التجاري<input id="orderShopName" name="shop_name" placeholder="اسم المحل / الزبون التجاري" required></label>
+    <label>اسم الشخص المسؤول<input id="orderCustomerName" name="customer_name" placeholder="اسم الشخص المسؤول" required></label>
+    <label>رقم الهاتف<input id="orderPhone" name="phone" type="tel" placeholder="رقم الهاتف" required></label>
+    <label>المنطقة أو عنوان التوصيل<input id="orderAddress" name="address" placeholder="المنطقة أو عنوان التوصيل"></label>
+    <label class="cart-notes-field">ملاحظات إضافية<textarea name="notes" placeholder="أي ملاحظات على الطلب (اختياري)"></textarea></label>
+  </div><button type="submit" class="cart-submit-button">تأكيد وإرسال الطلب <span>➤</span></button><p id="message" role="status"></p></form><p class="secure-note">🔒 بياناتك تستخدم لمتابعة طلبك فقط</p></aside>
+  <button type="button" class="cart-continue-button" onclick="showStorePage('home')">← متابعة التسوق</button>
 </section>
-<aside class="cartbox" id="order-area">
-<div class="cart-heading"><span class="cart-icon">🛒</span><div><h2>سلة مشترياتك</h2><small>راجع طلبك قبل الإرسال</small></div></div>
-<div id="cart"></div>
-<div class="total"><span>المجموع بعد خصم النقاط</span><strong><b id="total">0.00</b> د.أ</strong></div>
-<div id="customerDiscountCodeBox" hidden style="margin:12px 0;padding:14px;border:1px solid #16a34a;border-radius:12px;background:#f0fff5;color:#09294c">
-  <label for="discountCodeInput" style="display:block;font-weight:800;margin-bottom:7px">🎁 كود خصمك الخاص (20%)</label>
-  <input id="discountCodeInput" type="text" placeholder="أدخل كود الخصم" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #9ac9a8;border-radius:8px;font:inherit;text-transform:uppercase">
-  <small>يُطبق على المنتجات التي لا يوجد عليها خصم مسبق، ويُستخدم مرة واحدة.</small>
-  <p id="discountCodeMessage" style="margin:6px 0 0"></p>
-</div>
-<div id="redeemPointsBox" hidden style="margin:12px 0;padding:14px;border:1px solid #d6b64b;border-radius:12px;background:#fffdf4;color:#09294c">
-  <label for="redeemPointsInput" style="display:block;font-weight:800;margin-bottom:7px">⭐ استخدام نقاط الولاء</label>
-  <input id="redeemPointsInput" type="number" min="0" step="100" value="0" style="width:100%;box-sizing:border-box;padding:11px;border:1px solid #c9b36a;border-radius:8px;font:inherit">
-  <small>كل 100 نقطة تخصم ديناراً واحداً من الطلب. يمكنك استخدام مضاعفات 100 نقطة فقط.</small>
-  <p id="redeemPointsMessage" style="margin:6px 0 0;color:#b42318"></p>
-</div>
-<form id="orderForm">
-<h3>بيانات الطلب</h3>
-
-
-
-<input id="orderShopName" name="shop_name" placeholder="اسم المحل / الزبون التجاري" required>
-<input id="orderCustomerName" name="customer_name" placeholder="اسم الشخص المسؤول" required>
-<input id="orderPhone" name="phone" type="tel" placeholder="رقم الهاتف" required>
-<input id="orderAddress" name="address" placeholder="المنطقة أو عنوان التوصيل">
-
-
-
-<textarea name="notes" placeholder="ملاحظات إضافية (اختياري)"></textarea>
-<button type="submit">إرسال الطلب <span>←</span></button>
-<p id="message" role="status"></p>
-</form>
-<p class="secure-note">🔒 بياناتك تستخدم لمتابعة طلبك فقط</p>
-</aside>
-</section>
-
-
-
-
-
-
 
 
 <!-- صفحة حسابي -->
@@ -346,7 +319,7 @@
 <a class="floating-whatsapp" href="https://wa.me/962781399164?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%B9%D9%86%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D9%85%D9%86%D8%AA%D8%AC%D8%A7%D8%AA%20%D8%A7%D9%84%D9%85%D8%AA%D8%AC%D8%B1" target="_blank" rel="noopener" aria-label="تواصل معنا عبر واتساب"><svg class="whatsapp-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.52 3.48A11.8 11.8 0 0 0 12.12 0C5.55 0 .2 5.34.2 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.28-1.65a11.9 11.9 0 0 0 5.84 1.52h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.53-8.47ZM12.13 21.85a9.9 9.9 0 0 1-5.04-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.88 9.88 0 0 1-1.52-5.3c0-5.47 4.45-9.92 9.93-9.92a9.86 9.86 0 0 1 7.02 2.91 9.86 9.86 0 0 1 2.9 7.02c0 5.48-4.45 9.93-9.93 9.93Zm5.45-7.43c-.3-.15-1.77-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.49s1.07 2.89 1.22 3.09c.15.2 2.1 3.2 5.08 4.49.71.31 1.27.5 1.7.64.71.23 1.36.2 1.87.12.57-.09 1.77-.72 2.02-1.42.25-.7.25-1.3.17-1.42-.07-.13-.27-.2-.57-.35Z"/></svg><span>واتساب</span></a>
 
 <script src="config.js"></script>
-<script src="store.js?v=26"></script>
+<script src="store.js?v=27"></script>
 <script src="language.js?v=4"></script>
 
 <script>
