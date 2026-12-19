@@ -159,11 +159,95 @@
 
 <!-- صفحة حسابي -->
 <section id="accountSection" class="store-page account-section" hidden>
-  <div class="account-page-title"><h2>حسابي <span aria-hidden="true">👤</span></h2></div>
+  
   <div class="account-box">
     <p id="accountMessage" role="status"></p>
 
+    <div id="accountProfile" hidden>
+      <div class="account-welcome">
+        <span class="account-avatar">👤</span>
+        <div class="account-welcome-content">
+          <span class="account-eyebrow">مرحباً بك</span>
+          <h3>أهلاً بك في حسابك</h3>
+          <p id="profileEmail"></p>
+          <span class="account-member-badge">🟢 عميل مسجل</span>
+        </div>
+      </div>
+      <div class="account-page-title"><h2>حسابي <span aria-hidden="true">👤</span></h2></div>
+
+      <div class="account-profile-accordions">
+        <details class="account-menu-card account-profile-accordion">
+          <summary class="account-menu-row">
+            <span class="account-menu-icon">⭐</span>
+            <span class="account-menu-copy"><strong>نقاط الولاء</strong><small>رصيد نقاطك وآخر الحركات</small></span>
+            <span class="account-menu-arrow">‹</span>
+          </summary>
+          <div class="account-accordion-content">
+            <div class="account-panel" id="loyaltyPointsCard">
+              <div class="account-points-balance"><strong><span id="loyaltyPointsBalance">0</span> نقطة</strong><span>تعادل <b id="loyaltyPointsValue">0.00</b> د.أ</span></div>
+              <p>كل 1 دينار مشتريات = نقطة، وكل 100 نقطة = دينار رصيد. تُضاف النقاط بعد اكتمال الفاتورة.</p>
+              <h4>آخر حركات النقاط</h4>
+              <div id="loyaltyPointsHistory">جارٍ تحميل الحركات...</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="account-menu-card account-profile-accordion" id="discountCodeAccordion" hidden>
+          <summary class="account-menu-row">
+            <span class="account-menu-icon">🎁</span>
+            <span class="account-menu-copy"><strong>كود الخصم الخاص بك</strong><small>اعرض كودك وانسخه لاستخدامه عند الطلب</small></span>
+            <span class="account-menu-arrow">‹</span>
+          </summary>
+          <div class="account-accordion-content">
+            <div id="myDiscountCodeCard" hidden>
+              <h3>🎁 كود الخصم الخاص بك</h3>
+              <p id="myDiscountCodeValue" dir="ltr"></p>
+              <p id="myDiscountCodeStatus"></p>
+              <button type="button" id="copyMyDiscountCode">📋 نسخ الكود</button>
+            </div>
+          </div>
+        </details>
+
+        <details class="account-menu-card account-profile-accordion">
+          <summary class="account-menu-row">
+            <span class="account-menu-icon">📝</span>
+            <span class="account-menu-copy"><strong>بياناتي الشخصية</strong><small>تعديل الاسم ورقم الهاتف</small></span>
+            <span class="account-menu-arrow">‹</span>
+          </summary>
+          <div class="account-accordion-content">
+            <form id="updateProfileForm">
+              <label for="profileNameInput">الاسم الكامل</label>
+              <input type="text" id="profileNameInput" placeholder="الاسم الكامل" required>
+              <label for="profilePhoneInput">رقم الهاتف</label>
+              <input type="tel" id="profilePhoneInput" placeholder="رقم الهاتف" required>
+              <button type="submit">💾 حفظ التعديلات</button>
+            </form>
+          </div>
+        </details>
+
+        <details class="account-menu-card account-profile-accordion" id="wholesaleSection">
+          <summary class="account-menu-row">
+            <span class="account-menu-icon">🏪</span>
+            <span class="account-menu-copy"><strong>حساب تاجر الجملة</strong><small>إدارة طلب وأسعار الجملة</small></span>
+            <span class="account-menu-arrow">‹</span>
+          </summary>
+          <div class="account-accordion-content">
+            <p id="wholesaleStatus">يمكنك التقديم للحصول على أسعار الجملة.</p>
+            <form id="wholesaleForm">
+              <label for="wholesaleStoreName">اسم المحل</label>
+              <input type="text" id="wholesaleStoreName" placeholder="أدخل اسم المحل" required>
+              <label for="wholesaleCity">المدينة</label>
+              <input type="text" id="wholesaleCity" placeholder="أدخل المدينة" required>
+              <button type="submit">التقديم كتاجر جملة</button>
+            </form>
+          </div>
+        </details>
+      </div>
+      <button type="button" id="logoutBtn" class="account-logout">🚪 تسجيل الخروج</button>
+    </div
+
     <div id="accountLogin" class="account-panel account-login-panel">
+      <div class="account-page-title"><h2>حسابي <span aria-hidden="true">👤</span></h2></div>
       <div class="account-guest-card">
         <div class="account-menu-icon">👤</div>
         <div class="account-guest-copy">
@@ -243,87 +327,7 @@
       <button type="button" id="showLogin" class="account-secondary">عندك حساب؟ تسجيل الدخول</button>
     </div>
 
-    <div id="accountProfile" hidden>
-      <div class="account-welcome">
-        <span class="account-avatar">👤</span>
-        <div class="account-welcome-content">
-          <span class="account-eyebrow">مرحباً بك</span>
-          <h3>أهلاً بك في حسابك</h3>
-          <p id="profileEmail"></p>
-          <span class="account-member-badge">🟢 عميل مسجل</span>
-        </div>
-      </div>
-
-      <div class="account-profile-accordions">
-        <details class="account-menu-card account-profile-accordion">
-          <summary class="account-menu-row">
-            <span class="account-menu-icon">⭐</span>
-            <span class="account-menu-copy"><strong>نقاط الولاء</strong><small>رصيد نقاطك وآخر الحركات</small></span>
-            <span class="account-menu-arrow">‹</span>
-          </summary>
-          <div class="account-accordion-content">
-            <div class="account-panel" id="loyaltyPointsCard">
-              <div class="account-points-balance"><strong><span id="loyaltyPointsBalance">0</span> نقطة</strong><span>تعادل <b id="loyaltyPointsValue">0.00</b> د.أ</span></div>
-              <p>كل 1 دينار مشتريات = نقطة، وكل 100 نقطة = دينار رصيد. تُضاف النقاط بعد اكتمال الفاتورة.</p>
-              <h4>آخر حركات النقاط</h4>
-              <div id="loyaltyPointsHistory">جارٍ تحميل الحركات...</div>
-            </div>
-          </div>
-        </details>
-
-        <details class="account-menu-card account-profile-accordion" id="discountCodeAccordion" hidden>
-          <summary class="account-menu-row">
-            <span class="account-menu-icon">🎁</span>
-            <span class="account-menu-copy"><strong>كود الخصم الخاص بك</strong><small>اعرض كودك وانسخه لاستخدامه عند الطلب</small></span>
-            <span class="account-menu-arrow">‹</span>
-          </summary>
-          <div class="account-accordion-content">
-            <div id="myDiscountCodeCard" hidden>
-              <h3>🎁 كود الخصم الخاص بك</h3>
-              <p id="myDiscountCodeValue" dir="ltr"></p>
-              <p id="myDiscountCodeStatus"></p>
-              <button type="button" id="copyMyDiscountCode">📋 نسخ الكود</button>
-            </div>
-          </div>
-        </details>
-
-        <details class="account-menu-card account-profile-accordion">
-          <summary class="account-menu-row">
-            <span class="account-menu-icon">📝</span>
-            <span class="account-menu-copy"><strong>بياناتي الشخصية</strong><small>تعديل الاسم ورقم الهاتف</small></span>
-            <span class="account-menu-arrow">‹</span>
-          </summary>
-          <div class="account-accordion-content">
-            <form id="updateProfileForm">
-              <label for="profileNameInput">الاسم الكامل</label>
-              <input type="text" id="profileNameInput" placeholder="الاسم الكامل" required>
-              <label for="profilePhoneInput">رقم الهاتف</label>
-              <input type="tel" id="profilePhoneInput" placeholder="رقم الهاتف" required>
-              <button type="submit">💾 حفظ التعديلات</button>
-            </form>
-          </div>
-        </details>
-
-        <details class="account-menu-card account-profile-accordion" id="wholesaleSection">
-          <summary class="account-menu-row">
-            <span class="account-menu-icon">🏪</span>
-            <span class="account-menu-copy"><strong>حساب تاجر الجملة</strong><small>إدارة طلب وأسعار الجملة</small></span>
-            <span class="account-menu-arrow">‹</span>
-          </summary>
-          <div class="account-accordion-content">
-            <p id="wholesaleStatus">يمكنك التقديم للحصول على أسعار الجملة.</p>
-            <form id="wholesaleForm">
-              <label for="wholesaleStoreName">اسم المحل</label>
-              <input type="text" id="wholesaleStoreName" placeholder="أدخل اسم المحل" required>
-              <label for="wholesaleCity">المدينة</label>
-              <input type="text" id="wholesaleCity" placeholder="أدخل المدينة" required>
-              <button type="submit">التقديم كتاجر جملة</button>
-            </form>
-          </div>
-        </details>
-      </div>
-      <button type="button" id="logoutBtn" class="account-logout">🚪 تسجيل الخروج</button>
-    </div>
+    >
   </div>
 </section>
 
