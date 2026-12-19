@@ -3212,3 +3212,50 @@ body{padding-bottom:105px!important}
 /* إخفاء قائمة المنتجات العامة أسفل البحث؛ تبقى المنتجات داخل أقسام تصنيفاتها */
 #products { display: none !important; }
 .shop-layout:has(#products) { display: none !important; }
+
+
+/* محدد الكمية لبطاقات منتجات التصنيفات في الصفحة الرئيسية */
+.home-quantity-label {
+  display:block;
+  margin:9px 0 5px;
+  color:#dceaff !important;
+  font-size:12px;
+  font-weight:800;
+}
+.home-quantity-control {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:100%;
+  margin-bottom:8px;
+}
+.home-quantity-control button {
+  flex:0 0 38px;
+  width:38px !important;
+  height:38px;
+  padding:0 !important;
+  margin:0 !important;
+  border:1px solid #4275a9 !important;
+  border-radius:50% !important;
+  background:#123b69 !important;
+  color:#fff !important;
+  font-size:22px !important;
+  font-weight:900;
+}
+.home-quantity-control input {
+  flex:1 1 auto;
+  width:0;
+  min-width:0;
+  height:38px;
+  border:1px solid #76b8ff;
+  border-radius:10px;
+  background:#0e3159;
+  color:#fff;
+  text-align:center;
+  font-size:16px;
+}
+@media(max-width:600px) {
+  .home-quantity-control button { flex-basis:32px; width:32px !important; height:34px; }
+  .home-quantity-control input { height:34px; }
+}
