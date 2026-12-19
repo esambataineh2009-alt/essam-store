@@ -1467,6 +1467,7 @@ document.getElementById('orderShopName').value =
     await loadCustomerDiscountCode(data);
     await loadCustomerOrders();
     await loadCustomerLoyaltyPoints(user.id);
+    await loadStoreInbox();
 
     accountMessage.textContent = '';
 }
@@ -2203,3 +2204,62 @@ if (localStorage.getItem('store_push_enabled') === '1') {
     if (savedStatus) savedStatus.textContent = 'إشعارات المتجر مفعّلة على هذا الجهاز ✅';
 }
 document.getElementById('enablePushNotifications')?.addEventListener('click', enableStorePushNotifications);
+
+
+/* ==============================
+   إشعارات داخل المتجر
+============================== */
+async function loadStoreInbox() {
+    const list = document.getElementById('storeNotificationList');
+    const badge = document.getElementById('accountUnreadBadge');
+    if (!list || !badge) return;
+    const { data: { user }, error: authError } = await sb.auth.getUser();
+    if (authError || !user) {
+        list.innerHTML = '<p class="store-notification-empty">سجّل الدخول لعرض إشعارات حسابك.</p>';
+        badge.hidden = true;
+        return;
+    }
+    const [{ data: notifications, error }, { data: reads, error: readError }] = await Promise.all([
+        sb.from('store_notifications').select('id,title,body,url,created_at').eq('active', true).order('created_at', { ascending: false }).limit(50),
+        sb.from('store_notification_reads').select('notification_id').eq('user_id', user.id)
+    ]);
+    if (error || readError) {
+        console.error('Store inbox load failed:', error || readError);
+        list.innerHTML = '<p class="store-notification-empty">تعذر تحميل الإشعارات حالياً.</p>';
+        return;
+    }
+    const readIds = new Set((reads || []).map(row => Number(row.notification_id)));
+    const unread = (notifications || []).filter(item => !readIds.has(Number(item.id)));
+    badge.textContent = unread.length > 99 ? '99+' : String(unread.length);
+    badge.hidden = unread.length === 0;
+    if (!notifications?.length) {
+        list.innerHTML = '<p class="store-notification-empty">ما عندك إشعارات حالياً.</p>';
+        return;
+    }
+    list.innerHTML = notifications.map(item => {
+        const isRead = readIds.has(Number(item.id));
+        return '<article class="store-notification-item ' + (isRead ? '' : 'unread') + '">' +
+            '<h4>' + esc(item.title) + (isRead ? '' : ' <span>جديد</span>') + '</h4>' +
+            '<p>' + esc(item.body) + '</p>' +
+            '<small>' + new Date(item.created_at).toLocaleString('ar-JO') + '</small>' +
+            '<div><button type="button" onclick="openStoreNotification(' + Number(item.id) + ', ' + JSON.stringify(item.url || '/') + ')">' +
+            (isRead ? 'فتح الإشعار' : 'عرض الإشعار') + '</button></div></article>';
+    }).join('');
+}
+
+async function openStoreNotification(id, url) {
+    const { data: { user } } = await sb.auth.getUser();
+    if (!user) return;
+    const { error } = await sb.from('store_notification_reads').upsert({
+        notification_id: id, user_id: user.id, read_at: new Date().toISOString()
+    }, { onConflict: 'notification_id,user_id' });
+    if (error) {
+        console.error('Mark notification read failed:', error);
+        return;
+    }
+    await loadStoreInbox();
+    if (typeof url === 'string' && url.startsWith('/')) {
+        window.location.href = url;
+    }
+}
+window.openStoreNotification = openStoreNotification;
