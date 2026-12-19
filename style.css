@@ -2938,3 +2938,44 @@ body{padding-bottom:105px!important}
 .admin-product-title small{color:#60758e;font-size:12px;font-weight:700}
 .admin-no-products{padding:18px;text-align:center;background:#fff;border:1px dashed #aabbd0;border-radius:12px;color:#49627f;font-weight:800}
 @media(max-width:600px){.admin-product-thumb,.admin-product-no-image{width:76px;height:76px;flex-basis:76px}.admin-product-title h3{font-size:15px}}
+
+
+/* ===== شريط تصنيفات أفقي على الهاتف ===== */
+@media (max-width: 600px) {
+    .categories-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 10px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 4px 2px 14px;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+
+    .categories-grid .category-card {
+        flex: 0 0 138px;
+        width: 138px;
+        min-width: 138px;
+        scroll-snap-align: start;
+        padding: 9px;
+    }
+
+    .categories-grid .category-card img {
+        height: 92px;
+    }
+
+    .categories-grid .category-card h3 {
+        font-size: 13px;
+        margin-top: 7px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .categories-grid .category-card > div {
+        padding: 18px !important;
+        font-size: 38px !important;
+    }
+}
