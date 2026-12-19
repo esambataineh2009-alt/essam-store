@@ -1179,7 +1179,7 @@ function goToPanel(panelId) {
 
   const ids = [
  'homePanel','ordersPanel','specialOrdersPanel','productPanel','productsPanel',
- 'categoriesPanel','catalogPanel','wholesalePanel','loyaltyPanel','createMerchantPanel'
+ 'categoriesPanel','catalogPanel','wholesalePanel','loyaltyPanel','createMerchantPanel','pushPanel'
 ];
 
 
@@ -1554,3 +1554,54 @@ async function loadSpecialOrders(){
  host.innerHTML=data.map(o=>'<article class="order"><div class="admin-head"><h3>طلبية خاصة #'+o.id+' — '+esc(o.customer_name)+'</h3><span class="status">'+(labels[o.status]||esc(o.status))+'</span></div><p>📞 الهاتف: '+esc(o.phone)+' | <a href="tel:'+esc(o.phone)+'">اتصال</a> | <a target="_blank" rel="noopener" href="https://wa.me/'+String(o.phone||'').replace(/\\D/g,'').replace(/^0/,'962')+'">واتساب</a></p><p><b>تفاصيل الطلب:</b><br>'+esc(o.description).replace(/\\n/g,'<br>')+'</p><p><b>الكمية:</b> '+esc(o.quantity||'غير محددة')+'</p><p><b>ملاحظات:</b> '+esc(o.notes||'—')+'</p><div style="display:flex;gap:10px;flex-wrap:wrap">'+(o.image_urls||[]).map(url=>'<a href="'+esc(url)+'" target="_blank"><img src="'+esc(url)+'" loading="lazy" style="width:125px;height:125px;object-fit:cover;border-radius:10px"></a>').join('')+'</div><p>'+new Date(o.created_at).toLocaleString('ar-JO')+'</p><label>حالة الطلبية</label><select onchange="updateSpecialOrderStatus('+o.id+',this.value)"><option value="new" '+(o.status==='new'?'selected':'')+'>جديد</option><option value="contacted" '+(o.status==='contacted'?'selected':'')+'>تم التواصل</option><option value="completed" '+(o.status==='completed'?'selected':'')+'>مكتمل</option><option value="cancelled" '+(o.status==='cancelled'?'selected':'')+'>ملغي</option></select></article>').join('');
 }
 async function updateSpecialOrderStatus(id,status){const {error}=await sb.from('special_orders').update({status}).eq('id',id);if(error)alert('تعذر تحديث الحالة: '+error.message);else await loadSpecialOrders();}
+
+
+/* Admin broadcast push notifications */
+const pushSendForm = document.getElementById('pushSendForm');
+if (pushSendForm) {
+  pushSendForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const button = document.getElementById('pushSendButton');
+    const message = document.getElementById('pushSendMessage');
+    const title = document.getElementById('pushTitle').value.trim();
+    const body = document.getElementById('pushBody').value.trim();
+    const url = document.getElementById('pushUrl').value.trim() || '/';
+    if (!url.startsWith('/')) {
+      message.textContent = 'اكتب رابطاً داخلياً يبدأ بعلامة /';
+      return;
+    }
+    button.disabled = true;
+    message.textContent = 'جارٍ إرسال الإشعار...';
+    try {
+      const { data: { session }, error: sessionError } = await sb.auth.getSession();
+      if (sessionError || !session?.access_token) throw new Error('انتهت جلسة المدير. سجّل الدخول من جديد.');
+      const { data, error } = await sb.functions.invoke('push-notifications', {
+        body: { action: 'send', title, body, url },
+        headers: { Authorization: 'Bearer ' + session.access_token }
+      });
+      if (error) {
+        let detail = error.message || 'تعذر إرسال الإشعار';
+        try {
+          if (error.context && typeof error.context.text === 'function') {
+            const responseText = await error.context.text();
+            if (responseText) {
+              const payload = JSON.parse(responseText);
+              detail = payload.error || payload.message || responseText;
+            }
+          }
+        } catch (_) {}
+        throw new Error(detail);
+      }
+      if (data?.error) throw new Error(data.error);
+      message.textContent = 'تم إرسال الإشعار. وصل بنجاح إلى ' + Number(data?.sent || 0) +
+        ' جهاز، وتعذر الإرسال إلى ' + Number(data?.failed || 0) + ' جهاز.';
+      pushSendForm.reset();
+      document.getElementById('pushUrl').value = '/';
+    } catch (error) {
+      console.error('Push send failed:', error);
+      message.textContent = 'تعذر إرسال الإشعار: ' + (error.message || 'حاول مرة أخرى.');
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
